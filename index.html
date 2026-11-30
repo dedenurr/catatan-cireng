@@ -209,9 +209,14 @@ function parseWA(text,cfg,fallbackDate){
   const lines=String(text).split(/\r?\n/);
   const T0=nrm(lines.filter(l=>nrm(l)).slice(0,2).join(' '));
   out.jenis=jenisOf(T0)||jenisOf(T)||'kirim';
-  const md=String(text).match(RX_DATE)||preDate;
-  if(md){let y=+md[3];if(y<100)y+=2000;out.tanggal=y+'-'+String(+md[2]).padStart(2,'0')+'-'+String(+md[1]).padStart(2,'0')}
+  const mdT=String(text).match(RX_DATE),md=mdT||preDate;
+  const isoOf=m=>{let y=+m[3];if(y<100)y+=2000;return y+'-'+String(+m[2]).padStart(2,'0')+'-'+String(+m[1]).padStart(2,'0')};
+  if(md)out.tanggal=isoOf(md);
   out.tanggalAda=!!md;
+  /* jam dari awalan WA hanya dipakai kalau pesannya dikirim di hari yang sama dengan tanggal laporannya */
+  if(preDate&&mdT&&isoOf(preDate)!==isoOf(mdT))out.jam='';
+  /* laporan tutup dikirim lewat tengah malam/pagi tanpa tanggal di teks: anggap laporan kemarin */
+  if(!mdT&&preDate&&out.jenis==='laporan'&&preJam&&preJam<'12:00'){const d=new Date(+out.tanggal.slice(0,4),+out.tanggal.slice(5,7)-1,+out.tanggal.slice(8,10)-1);const kem=d.getFullYear()+'-'+p2j(d.getMonth()+1)+'-'+p2j(d.getDate());out.warnings.push('Laporan tutup dikirim jam '+preJam.replace(':','.')+' tanpa tanggal, jadi dicatat untuk hari sebelumnya ('+kem.split('-').reverse().join('/')+'). Ganti kalau salah.');out.tanggal=kem;out.jam=''}
   let hEnd=Math.min(6,lines.length);for(let i=0;i<hEnd;i++){if(/^(cireng|biasa|kuah|sisa|pendapatan|pengeluaran)\b/.test(nrm(lines[i]))||/\d+\s*(pcs|porsi)/i.test(lines[i])){hEnd=i;break}}
   const head=lines.slice(0,hEnd);out.cabangFound=false;out.penjaga='';
   for(const ln of head){const c=findIn(cfg.cabang.map(c=>({...c,alias:[c.lengkap,c.alias].filter(Boolean).join(',')})),ln,2);if(c){out.cabang=c.id;out.cabangFound=true;break}}
@@ -478,7 +483,7 @@ function ringkas(m){const r=CFG.kat.map(k=>{const t=katPcs(m,k);return t?(pp(k)?
 const keluarOf=e=>(e?.pengeluaran||[]).reduce((a,p)=>a+(+p.jumlah||0),0);
 const masukOf=e=>(+e?.cash||0)+(+e?.qris||0);
 /* pengeluaran diambil dari uang jualan: cash yang dilaporkan sudah dipotong, jadi total jualan = cash + QRIS + pengeluaran */
-const APPVER='1 Des 2026 · cek perlengkapan';
+const APPVER='1 Des 2026 · laporan 23.00';
 const kdj=()=>CFG.kelDariJualan!==false;
 const jualOf=e=>masukOf(e)+(kdj()?keluarOf(e):0);
 const bersihOf=e=>kdj()?masukOf(e):masukOf(e)-keluarOf(e);
@@ -759,9 +764,9 @@ const FMT=[
  {id:'terima',judul:'Terima oper',kapan:'Setelah barang operan diterima dan dihitung',siapa:'Penerima (boleh, untuk mengecek)',
   teks:'Terima oper\nTaman Ibu (Nurul) dari Unsika\nSenin, 30/11/2026\n\nCireng biasa\n* Aym pds 4pcs\n* Keju 4pcs\n* Aym ori 4pcs\nTotal 12pcs\n\nCireng kuah\n* Jando 5pcs (1 porsi)\nTotal 1porsi\n\nKuah & perlengkapan\nKuah keju 1\nRicebowl 1\nChili oil 1\nTutup 1\nSendok 1',
   catatan:['Baris kedua: cabang penerima (nama) dari cabang pengirim. Kata "dari" wajib ada.','Tulis hasil hitungan sendiri, jangan menyalin pesan pengirim.','Barang operan JANGAN ditulis lagi sebagai Tambahan stok. Saat tutup, barang operan yang belum laku ikut dihitung di sisa.']},
- {id:'laporan',judul:'Laporan tutup',kapan:'Saat tutup lapak (paling lambat 21.30)',siapa:'Penjaga',
+ {id:'laporan',judul:'Laporan tutup',kapan:'Hitung saat lapak tutup, kirim paling lambat 23.00',siapa:'Penjaga',
   teks:'Laporan Unsika (Kia)\nSenin, 30/11/2026\n\nPendapatan di luar petty cash\nCash 352.000\nQris 188.000\nTotal 540.000\n\nPengeluaran\nUang makan 10.000\n\nSisa produk\nCireng biasa habis\nCireng kuah\n* Jando 13pcs\n* Aym pds 15pcs\n* Keju 22pcs\nTotal 10porsi\n\nSisa lain-lain\nKuah keju 11\nCreamy habis\nRicebowl 11\nChili oil 11\nTutup 11\nSendok 11\n\nYang mau habis\nTutup\n\nReject\ngak ada',
-  catatan:['Cash = uang yang dipegang SETELAH dipakai untuk pengeluaran (mis. uang makan). Total = cash + QRIS.','Semua kategori cireng wajib ditulis, walaupun habis. Contoh: "Cireng biasa habis".','Sisa lain-lain = sisa kuah & perlengkapan. Keenam barang wajib ditulis, yang habis tulis "habis".','Cireng yang rusak/dibuang tulis di Reject, jangan dimasukkan ke sisa.']}
+  catatan:['Hitung sisa produk, sisa kuah & perlengkapan, dan uang SAAT LAPAK TUTUP. Pesannya boleh diketik dan dikirim nanti, paling lambat jam 23.00.','Baris kedua (tanggal) wajib ditulis, apalagi kalau dikirim lewat tengah malam.','Cash = uang yang dipegang SETELAH dipakai untuk pengeluaran (mis. uang makan). Total = cash + QRIS.','Semua kategori cireng wajib ditulis, walaupun habis. Contoh: "Cireng biasa habis".','Sisa lain-lain = sisa kuah & perlengkapan. Keenam barang wajib ditulis, yang habis tulis "habis".','Cireng yang rusak/dibuang tulis di Reject, jangan dimasukkan ke sisa.']}
 ];
 const ATURAN_KAR=['Baris pertama selalu: jenis laporan, cabang, dan nama. Contoh: "Tambahan stok Unsika (Kia)".','Baris kedua: hari dan tanggal. Contoh: "Senin, 30/11/2026".','Tulis per kategori (Cireng biasa, Cireng kuah). Satu varian satu baris, angkanya dalam pcs.','Tulis "Total" di akhir tiap kategori. Aplikasi mengecek totalnya, jadi salah ketik langsung ketahuan.','Yang habis tetap ditulis "habis". Jangan dilewati.','Kuah & perlengkapan (kuah keju, creamy, ricebowl, chili oil, tutup, sendok) WAJIB ditulis semua di kiriman pagi dan laporan tutup. Yang tidak dibawa tulis 0, yang habis tulis habis. Di tambahan dan oper ditulis kalau ikut.','Tulis "Kuah keju" lengkap, jangan cuma "Keju". "Keju" artinya varian cireng.','1 porsi cireng kuah = 1 kuah + 1 ricebowl + 1 chili oil + 1 tutup + 1 sendok. Pembeli tidak boleh diberi lebih apa pun.','Di pesan Pengiriman, bagian "Sisa kemaren" selalu paling bawah. Semua yang ditulis di bawahnya dianggap sisa.','Memindahkan barang ke cabang lain: kirim pesan Oper stok SAAT ITU JUGA, hanya selama lapak masih buka (sampai 21.30). Penerima tidak menulisnya sebagai tambahan.','Satu laporan satu pesan. Jangan digabung dengan obrolan lain.','Kalau salah ketik, JANGAN edit pesan lama. Kirim ulang pesan lengkap dengan kata REVISI di baris pertama. Contoh: "REVISI Tambahan stok Unsika (Kia)".'];
 const PERL_TBL=[['Kirim pagi','Wajib semua (tidak dibawa = 0)'],['Update stok','Tidak perlu'],['Tambahan stok','Kalau ikut dikirim'],['Oper stok','Kalau ikut dioper'],['Terima oper','Kalau ikut diterima'],['Laporan tutup','Wajib semua (habis = "habis")']];
@@ -1133,6 +1138,11 @@ function synthOper(o,r){
   const who=cabNm(r.cabang)+(r.penjaga?' ('+pjNm(r.penjaga)+')':'');
   return pre+(o.kind==='oper'?'*Oper stok*\n'+who+' ke '+lawan:'*Terima oper*\n'+who+' dari '+lawan)+'\n'+o.lines.join('\n');
 }
+/* istri merekap besok pagi: pesan tanpa tanggal yang ditempel pagi hari (selain kiriman pagi) kemungkinan besar pesan kemarin */
+function tglPagi(r){const t0=today(),W=r.warnings;
+  if(r.tanggalAda||r.jenis==='kirim'||r.tanggal!==t0||new Date().getHours()>=12)return;
+  r.tanggal=addDays(t0,-1);r.jam='';const ix=W.findIndex(w=>/^Tanggal tidak ditulis/.test(w));if(ix>=0)W.splice(ix,1);
+  W.unshift('Tanggal tidak ditulis dan pesan ditempel pagi hari, jadi dicatat untuk KEMARIN ('+tglWA(r.tanggal)+'). Kalau ini pesan hari ini, ganti tanggalnya.')}
 /* pemeriksaan tambahan sebelum form dibuka: cegah salah catat sejak awal */
 function cekTambahan(r){
   const W=r.warnings,t0=today(),jt=String(CFG.jamTutup||'21:30').replace('.',':').padStart(5,'0');
@@ -1141,8 +1151,6 @@ function cekTambahan(r){
   if(OPJ.includes(r.jenis)&&r.lawan){
     const tuj=r.jenis==='oper'?r.lawan:r.cabang,jm=r.jam?r.jam.padStart(5,'0'):'';
     if(jm&&jm>jt)W.push('Oper ini dikirim jam '+jm.replace(':','.')+', lewat jam tutup ('+jt.replace(':','.')+'). Oper hanya untuk barang yang dijual hari itu. Kalau barangnya baru dipakai besok, jangan dicatat sebagai oper: biarkan jadi sisa pengirim dan pindahkan lewat kiriman pagi.');
-    const lp=E['laporan_'+tuj+'_'+r.tanggal],lj=lp&&jam(lp.waktu)?jam(lp.waktu).replace('.',':'):'';
-    if(lp&&jm&&lj&&lj<jm)W.push('Laporan tutup '+cabNm(tuj)+' sudah masuk jam '+lj.replace(':','.')+', sebelum oper ini. Kalau barangnya tidak dijual hari ini, jangan dicatat sebagai oper.');
     const g=operGroups(r.tanggal).find(x=>x.asal===(r.jenis==='oper'?r.cabang:r.lawan)&&x.tujuan===tuj);
     if(g&&r.jenis==='terima'&&g.kirim.length){const sm=srtMap(g.kI)===srtMap(r.items)&&srtMap(g.kP)===srtMap(r.perl);W.push(sm?'Cocok dengan laporan oper dari pengirim.':'Beda dengan laporan oper dari pengirim. Setelah disimpan, aplikasi memakai angka penerima dan menandainya di Hari ini.')}
   }
@@ -1244,7 +1252,7 @@ document.addEventListener('click',async ev=>{
   if(a==='copyfmturl'){copy(fmtUrl());return}
   if(a==='copyfmt'){const f=FMT[+t.dataset.i];if(f)copy(f.teks);return}
   if(a==='excel'){t.disabled=true;await unduhExcel();t.disabled=false;return}
-  if(a==='parse'){const msgs=splitWA(S.wa||'');if(!msgs.length)return toast('Tempel chat dulu');let r=null,i=0,skip=0;for(;i<msgs.length;i++){r=parseWA(msgs[i],CFG,S.tgl);if(!isEmptyWA(r))break;skip++;r=null}S.waLast=r?msgs[i]:'';S.wa=msgs.slice(i+1).join('\n');if(!r){S.view='wa';render();return toast('Tidak ada angka yang bisa dibaca di pesan itu')}if(skip)r.warnings.unshift(skip+' pesan tanpa angka dilewati (mis. "siap", "ok").');if(r.cabangFound)S.waCtx={cabang:r.cabang,penjaga:r.penjaga,tanggal:r.tanggal};else tebakCabang(r);if(!r.penjaga){r.penjaga=pjDefault(r.tanggal,r.cabang);if(r.penjaga)r.warnings.push('Nama '+(r.jenis==='oper'?'pengirim':r.jenis==='terima'?'penerima':'penjaga')+' tidak ditulis, dipakai '+pjNm(r.penjaga)+' (penjaga terakhir di '+cabNm(r.cabang)+'). Ganti kalau salah.')}if((r.jenis==='kirim'||r.jenis==='laporan')&&E[r.jenis+'_'+r.cabang+'_'+r.tanggal])r.warnings.unshift(TITLE[r.jenis]+' untuk tanggal ini sudah ada. Kalau disimpan, yang lama diganti.');cekTambahan(r);let revId=null;
+  if(a==='parse'){const msgs=splitWA(S.wa||'');if(!msgs.length)return toast('Tempel chat dulu');let r=null,i=0,skip=0;for(;i<msgs.length;i++){r=parseWA(msgs[i],CFG,S.tgl);if(!isEmptyWA(r))break;skip++;r=null}S.waLast=r?msgs[i]:'';S.wa=msgs.slice(i+1).join('\n');if(!r){S.view='wa';render();return toast('Tidak ada angka yang bisa dibaca di pesan itu')}if(skip)r.warnings.unshift(skip+' pesan tanpa angka dilewati (mis. "siap", "ok").');tglPagi(r);if(r.cabangFound)S.waCtx={cabang:r.cabang,penjaga:r.penjaga,tanggal:r.tanggal};else tebakCabang(r);if(!r.penjaga){r.penjaga=pjDefault(r.tanggal,r.cabang);if(r.penjaga)r.warnings.push('Nama '+(r.jenis==='oper'?'pengirim':r.jenis==='terima'?'penerima':'penjaga')+' tidak ditulis, dipakai '+pjNm(r.penjaga)+' (penjaga terakhir di '+cabNm(r.cabang)+'). Ganti kalau salah.')}if((r.jenis==='kirim'||r.jenis==='laporan')&&E[r.jenis+'_'+r.cabang+'_'+r.tanggal])r.warnings.unshift(TITLE[r.jenis]+' untuk tanggal ini sudah ada. Kalau disimpan, yang lama diganti.');cekTambahan(r);let revId=null;
     if(r.revisi&&!['kirim','laporan'].includes(r.jenis)){const old=Object.values(E).filter(e=>e.jenis===r.jenis&&e.cabang===r.cabang&&e.tanggal===r.tanggal&&(!OPJ.includes(r.jenis)||e.lawan===r.lawan)).sort((a,b)=>(a.waktu||'')<(b.waktu||'')?1:-1)[0];
       if(old){revId=old.id;r.warnings.unshift('Pesan REVISI: catatan ini MENGGANTIKAN '+TITLE[r.jenis].toLowerCase()+(jam(old.waktu)?' jam '+jam(old.waktu):'')+' (isi lama: '+ringkasOp(old)+'). Kalau bukan pengganti, tekan Kembali.')}else r.warnings.unshift('Pesan REVISI, tapi catatan lama yang mau diganti tidak ditemukan. Disimpan sebagai catatan baru.')}
     else if(r.revisi)r.warnings.unshift('Pesan REVISI: kalau disimpan, '+TITLE[r.jenis].toLowerCase()+' yang lama untuk cabang dan tanggal ini diganti.');
