@@ -736,6 +736,7 @@ const FMT=[
 ];
 const ATURAN_KAR=['Baris pertama selalu: jenis laporan, cabang, dan nama. Contoh: "Tambahan stok Unsika (Kia)".','Baris kedua: hari dan tanggal. Contoh: "Senin, 30/11/2026".','Tulis per kategori (Cireng biasa, Cireng kuah). Satu varian satu baris, angkanya dalam pcs.','Tulis "Total" di akhir tiap kategori. Aplikasi mengecek totalnya, jadi salah ketik langsung ketahuan.','Yang habis tetap ditulis "habis". Jangan dilewati.','Memindahkan barang ke cabang lain: kirim pesan Oper stok SAAT ITU JUGA. Penerima tidak menulisnya sebagai tambahan.','Oper hanya selama lapak masih buka (sampai 21.30). Sisa malam tetap jadi sisa sendiri, dipindah lewat kiriman pagi.','Satu laporan satu pesan. Jangan digabung dengan obrolan lain.','Kalau salah ketik, JANGAN edit pesan lama. Kirim ulang pesan lengkap dengan kata REVISI di baris pertama. Contoh: "REVISI Tambahan stok Unsika (Kia)".'];
 const PESAN_KAR='Mulai hari ini, laporan di grup tolong pakai aturan ini ya, supaya rekapnya rapi dan tidak ada yang salah hitung:\n\n'+ATURAN_KAR.map((a,i)=>(i+1)+'. '+a).join('\n')+'\n\nContoh format tiap laporan menyusul. Terima kasih 🙏';
+const fmtUrl=()=>{try{return new URL('format.html',location.href.split('#')[0]).href}catch(e){return'format.html'}};
 function vPanduan(){
   const st=[['Salin dari grup WA','Tekan lama pesan karyawan, lalu ketuk <b>Salin</b>. Paling aman: tekan lama satu pesan, ketuk pesan-pesan lainnya, lalu Salin. Dengan cara ini jam dan tanggal pesan ikut terbaca.'],
     ['Tempel di sini','Buka Catatan Cireng → ketuk <b>Tempel chat dari grup WA</b> → tekan lama kotak kosong → <b>Tempel</b>.'],
@@ -764,6 +765,7 @@ function vPanduan(){
   ${st.map(([t,d],i)=>`<section class="card stepc"><span class="dot">${i+1}</span><div><h3>${t}</h3><p>${d}</p></div></section>`).join('')}
   <section class="card"><h2>Aturan supaya tidak salah catat</h2>${aturan.map(([a,b])=>`<div class="jr"><b>${a}</b><span class="mute">${b}</span></div>`).join('')}</section>
   <section class="card"><h2>Aturan oper stok</h2><ol class="rules">${oper.map(x=>`<li>${x}</li>`).join('')}</ol></section>
+  ${!db&&/^https?:$/.test(location.protocol)?`<section class="card" style="border-color:var(--gold)"><h2>Halaman format untuk karyawan</h2><p class="mute">Halaman terpisah yang bisa dibagikan ke grup. Isinya hanya cara menulis laporan, tanpa data penjualan.</p><pre class="wa" style="margin-top:10px">${esc(fmtUrl())}</pre><div class="gap"><button class="btn" data-act="copyfmturl" style="flex:1">Salin link</button><a class="btn ghost" href="${esc(fmtUrl())}" target="_blank" rel="noopener" style="flex:1;text-decoration:none;display:flex;align-items:center;justify-content:center">Buka halaman</a></div></section>`:''}
   <section class="card"><h2>Format pesan WA untuk karyawan</h2><p class="mute">Enam jenis pesan. Ketuk untuk melihat contoh, lalu salin dan kirim ke grup supaya karyawan meniru formatnya.</p>
   ${FMT.map((f,i)=>`<details class="fmt"><summary><b>${i+1}. ${esc(f.judul)}</b><span class="mute">${esc(f.kapan)} · ${esc(f.siapa)}</span></summary><pre class="wa">${esc(f.teks)}</pre><ul class="rules">${f.catatan.map(c=>`<li>${esc(c)}</li>`).join('')}</ul><button class="btn ghost wide" data-act="copyfmt" data-i="${i}">Salin contoh ${esc(f.judul)}</button></details>`).join('')}
   </section>
@@ -1195,6 +1197,7 @@ document.addEventListener('click',async ev=>{
   if(a==='copydone'){copy(S.doneText);return}
   if(a==='copyrekap'){copy(rekapText());return}
   if(a==='copykar'){copy(PESAN_KAR);return}
+  if(a==='copyfmturl'){copy(fmtUrl());return}
   if(a==='copyfmt'){const f=FMT[+t.dataset.i];if(f)copy(f.teks);return}
   if(a==='excel'){t.disabled=true;await unduhExcel();t.disabled=false;return}
   if(a==='parse'){const msgs=splitWA(S.wa||'');if(!msgs.length)return toast('Tempel chat dulu');let r=null,i=0,skip=0;for(;i<msgs.length;i++){r=parseWA(msgs[i],CFG,S.tgl);if(!isEmptyWA(r))break;skip++;r=null}S.waLast=r?msgs[i]:'';S.wa=msgs.slice(i+1).join('\n');if(!r){S.view='wa';render();return toast('Tidak ada angka yang bisa dibaca di pesan itu')}if(skip)r.warnings.unshift(skip+' pesan tanpa angka dilewati (mis. "siap", "ok").');if(r.cabangFound)S.waCtx={cabang:r.cabang,penjaga:r.penjaga,tanggal:r.tanggal};else tebakCabang(r);if(!r.penjaga){r.penjaga=pjDefault(r.tanggal,r.cabang);if(r.penjaga)r.warnings.push('Nama '+(r.jenis==='oper'?'pengirim':r.jenis==='terima'?'penerima':'penjaga')+' tidak ditulis, dipakai '+pjNm(r.penjaga)+' (penjaga terakhir di '+cabNm(r.cabang)+'). Ganti kalau salah.')}if((r.jenis==='kirim'||r.jenis==='laporan')&&E[r.jenis+'_'+r.cabang+'_'+r.tanggal])r.warnings.unshift(TITLE[r.jenis]+' untuk tanggal ini sudah ada. Kalau disimpan, yang lama diganti.');cekTambahan(r);let revId=null;

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Format Laporan WA · Cireng</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Halaman untuk karyawan: cara menulis laporan di grup WA. Tidak menyimpan data apa pun. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf9,#15100d);--card:light-dark(#ffffff,#211915);--ink:light-dark(#2a1d16,#f7ece3);--mute:light-dark(#7d6b5f,#b9a596);
+--line:light-dark(#eee1d4,#3a2d25);--chili:light-dark(#b8321a,#e8603f);--band:light-dark(#b8321a,#8c2311);--gold:#f2b134;--goldsoft:light-dark(#fff3d6,#3a2c12);--soft:light-dark(#fbf3ea,#1c1511);
+--okbg:light-dark(#e3f4e7,#16301d);--okink:light-dark(#1d6b34,#8fd6a3);--nobg:light-dark(#fde4dd,#3d1a12)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Plus Jakarta Sans',system-ui,sans-serif}
+.band{background:var(--band);color:#fff;padding:18px max(4vw,16px) 22px}
+.wrap,main{max-width:720px;margin:auto}
+.brand{font-weight:800;font-size:15px;opacity:.95}
+h1{font-size:clamp(28px,7.5vw,40px);line-height:1.08;margin:10px 0 8px;font-weight:800;text-wrap:balance}
+.band p{margin:0;opacity:.92}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.nav a{min-height:40px;display:inline-flex;align-items:center;border-radius:99px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:14px;padding:0 14px;text-decoration:none}
+main{padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 16px;scroll-margin-top:12px}
+h2{font-size:22px;line-height:1.2;margin:0 0 6px}
+h3{font-size:17px;margin:14px 0 6px}
+.mute{color:var(--mute)}
+.small{font-size:14.5px}
+ol.rules,ul.rules{margin:8px 0 0;padding-left:22px}
+.rules li{margin:9px 0}
+.rules li::marker{font-weight:800;color:var(--chili)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--goldsoft);margin:2px 6px 2px 0}
+.tag.red{background:var(--nobg);color:var(--chili)}
+pre.wa{white-space:pre-wrap;background:light-dark(#e7f6dd,#1d2a17);border-radius:12px 12px 12px 4px;padding:14px 16px;font:16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;margin:10px 0;border:1px solid light-dark(#cfe8bf,#2e4424)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border-radius:12px;border:0;background:var(--chili);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn.done{background:#2e7d4a}
+.cmp{display:grid;gap:10px;margin-top:12px}
+@media(min-width:600px){.cmp{grid-template-columns:1fr 1fr}}
+.no,.yes{border-radius:12px;padding:12px 14px;font-size:15px}
+.no{background:var(--nobg)}.yes{background:var(--okbg)}
+.no b,.yes b{display:block;margin-bottom:4px}
+.no b{color:var(--chili)}.yes b{color:var(--okink)}
+.no pre,.yes pre{margin:0;white-space:pre-wrap;font:15px/1.45 'Plus Jakarta Sans',system-ui,sans-serif}
+.meta{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 2px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#3a2300;font-weight:800;font-size:15px;margin-right:8px;vertical-align:2px}
+table{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:6px}
+td{padding:8px 6px;border-top:1px dashed var(--line);vertical-align:top}
+td:first-child{font-weight:700;width:38%}
+.faq{border-top:1px solid var(--line);padding:12px 0}
+.faq:first-of-type{border-top:0}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin:8px 0 0}
+a{color:var(--chili);font-weight:700}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:8px 16px 40px}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="brand">Cireng · Grup laporan</div>
+  <h1>Cara menulis laporan di grup WA</h1>
+  <p>Laporan di grup dibaca otomatis untuk merekap stok dan setoran. Kalau formatnya rapi, tidak ada yang salah hitung dan tidak ada yang perlu ditanya ulang.</p>
+  <nav class="nav" aria-label="Lompat ke">
+    <a href="#aturan">Aturan</a><a href="#nama">Nama barang</a><a href="#kirim">Kirim pagi</a><a href="#update">Update</a><a href="#tambah">Tambahan</a><a href="#oper">Oper</a><a href="#terima">Terima oper</a><a href="#laporan">Laporan tutup</a><a href="#kalau">Kalau…</a>
+  </nav>
+</div></header>
+<main>
+
+<section class="card" id="aturan">
+  <h2>9 aturan utama</h2>
+  <ol class="rules">
+    <li><b>Baris pertama:</b> jenis laporan, cabang, dan nama. Contoh: <i>Tambahan stok Unsika (Kia)</i>.</li>
+    <li><b>Baris kedua:</b> hari dan tanggal. Contoh: <i>Senin, 30/11/2026</i>.</li>
+    <li>Tulis per kategori (<b>Cireng biasa</b>, <b>Cireng kuah</b>). <b>Satu varian satu baris</b>, angkanya dalam <b>pcs</b>.</li>
+    <li>Tulis <b>Total</b> di akhir tiap kategori. Totalnya dicek otomatis, jadi salah ketik langsung ketahuan.</li>
+    <li>Yang habis <b>tetap ditulis "habis"</b>. Jangan dilewati.</li>
+    <li>Memindahkan barang ke cabang lain: kirim pesan <b>Oper stok saat itu juga</b>. Penerima tidak menulisnya sebagai tambahan.</li>
+    <li>Oper hanya selama lapak masih buka (<b>sampai 21.30</b>). Sisa malam tetap jadi sisa sendiri, dipindah lewat kiriman pagi.</li>
+    <li><b>Satu laporan satu pesan.</b> Jangan digabung dengan obrolan lain.</li>
+    <li>Salah ketik? <b>Jangan edit pesan lama.</b> Kirim ulang pesan lengkap dengan kata <b>REVISI</b> di baris pertama.</li>
+  </ol>
+</section>
+
+<section class="card" id="nama">
+  <h2>Nama barang yang dipakai</h2>
+  <p class="mute small">Singkatan di kolom kanan juga terbaca. Nama lain di luar daftar ini bisa tidak terbaca.</p>
+  <h3>Kategori</h3>
+  <table><tr><td>Cireng biasa</td><td>dijual per porsi (4 pcs) atau satuan</td></tr><tr><td>Cireng kuah</td><td>dijual per porsi (5 pcs)</td></tr></table>
+  <h3>Varian (sama untuk cireng biasa dan cireng kuah)</h3>
+  <table>
+    <tr><td>Ayam pedas</td><td>Aym pds, Aym pdes, Pdes</td></tr>
+    <tr><td>Ayam ori</td><td>Aym ori, ORI</td></tr>
+    <tr><td>Jando</td><td>Jando</td></tr>
+    <tr><td>Ati</td><td>Ati</td></tr>
+    <tr><td>Keju</td><td>Keju</td></tr>
+  </table>
+  <h3>Kuah &amp; perlengkapan</h3>
+  <table>
+    <tr><td>Kuah keju</td><td>Kuah keju, Saus keju</td></tr>
+    <tr><td>Creamy</td><td>Creamy, Kuah creamy</td></tr>
+    <tr><td>Ricebowl</td><td>Ricebowl, Rice bowl</td></tr>
+    <tr><td>Chili oil</td><td>Chili oil, Chilioil</td></tr>
+    <tr><td>Tutup</td><td>Tutup</td></tr>
+    <tr><td>Sendok</td><td>Sendok</td></tr>
+  </table>
+  <h3>Cabang</h3>
+  <table><tr><td>Kp</td><td>Karangpawitan</td></tr><tr><td>Taman Ibu</td><td>Tmn Ibu</td></tr><tr><td>Unsika</td><td></td></tr><tr><td>Koramil</td><td></td></tr><tr><td>Maja</td><td></td></tr></table>
+</section>
+
+<section class="card" id="kirim">
+  <h2><span class="num">1</span>Kirim pagi</h2>
+  <div class="meta"><span class="tag">Tiap pagi, saat barang sampai</span><span class="tag">Yang kirim: penjaga</span></div>
+<pre class="wa" id="f-kirim">Pengiriman Unsika (Kia)
+Senin, 30/11/2026
+
+Cireng biasa
+* Aym pds 24pcs
+* Jando 20pcs
+* Keju 16pcs
+Total 60pcs
+
+Cireng kuah
+* Keju 35pcs (7 porsi)
+* Aym pds 50pcs (10 porsi)
+Total 17porsi
+
+Kuah keju 20
+Creamy 10
+Ricebowl 30
+
+Sisa kemaren
+Cireng kuah
+* Jando 5pcs</pre>
+  <button class="btn" data-copy="f-kirim">Salin contoh Kirim pagi</button>
+  <ul class="rules small">
+    <li>Bagian <b>Sisa kemaren</b> = sisa semalam yang masih ada di lapak. Kalau tidak ada, tulis <i>Sisa kemaren habis</i>.</li>
+    <li>Kuah dan perlengkapan yang ikut dikirim ditulis di bawah, satu baris satu barang.</li>
+  </ul>
+</section>
+
+<section class="card" id="update">
+  <h2><span class="num">2</span>Update stok</h2>
+  <div class="meta"><span class="tag">Sore hari</span><span class="tag">Yang kirim: penjaga</span></div>
+<pre class="wa" id="f-update">Update stok Unsika (Kia)
+Senin, 30/11/2026 jam 16.00
+
+Cireng biasa
+* Aym pds 10pcs
+* Keju 6pcs
+
+Cireng kuah
+* Jando 15pcs
+* Keju 20pcs</pre>
+  <button class="btn" data-copy="f-update">Salin contoh Update stok</button>
+  <ul class="rules small"><li>Hitung barang yang <b>masih ada</b>, lalu tulis semua varian. Varian yang habis boleh ditulis "habis".</li></ul>
+</section>
+
+<section class="card" id="tambah">
+  <h2><span class="num">3</span>Tambahan stok</h2>
+  <div class="meta"><span class="tag">Setiap ada kiriman tambahan dari pusat</span><span class="tag">Yang kirim: penjaga</span></div>
+<pre class="wa" id="f-tambah">Tambahan stok Unsika (Kia)
+Senin, 30/11/2026
+
+Cireng biasa
+* Aym pds 12pcs
+* Ati 4pcs
+Total 16pcs
+
+Cireng kuah
+* Keju 10pcs (2 porsi)
+Total 2porsi
+
+Kuah keju 5</pre>
+  <button class="btn" data-copy="f-tambah">Salin contoh Tambahan stok</button>
+  <div class="cmp">
+    <div class="no"><b>✗ Salah</b><pre>Tambahan stok Taman Ibu (Nurul)
+dari Unsika
+* Aym pds 4pcs</pre></div>
+    <div class="yes"><b>✓ Benar</b>Barang dari cabang lain bukan tambahan. Pengirim melapor dengan format <a href="#oper">Oper stok</a>, penerima boleh mengecek dengan <a href="#terima">Terima oper</a>.</div>
+  </div>
+</section>
+
+<section class="card" id="oper">
+  <h2><span class="num">4</span>Oper stok</h2>
+  <div class="meta"><span class="tag red">Saat itu juga</span><span class="tag">Yang kirim: pengirim (wajib)</span></div>
+  <p>Dikirim setiap kali memindahkan barang ke cabang lain. Boleh berkali-kali dalam sehari, <b>satu oper satu pesan</b>.</p>
+<pre class="wa" id="f-oper">Oper stok
+Unsika (Kia) ke Taman Ibu
+Senin, 30/11/2026
+
+Cireng biasa
+* Aym pds 4pcs
+* Keju 4pcs
+* Aym ori 4pcs
+Total 12pcs
+
+Kuah keju 1</pre>
+  <button class="btn" data-copy="f-oper">Salin contoh Oper stok</button>
+  <ul class="rules small">
+    <li>Baris kedua: <b>cabang sendiri (nama) ke cabang penerima</b>. Kata <b>"ke"</b> wajib ada.</li>
+    <li><b>Kirim sebelum barang diserahkan.</b> Jangan ditunda sampai tutup, nanti variannya lupa.</li>
+    <li>Kuah, ricebowl, dan perlengkapan yang ikut dioper juga ditulis.</li>
+    <li>Barang yang dioper <b>tidak termasuk setoranmu</b>. Setorannya dihitung di cabang penerima.</li>
+  </ul>
+  <div class="cmp">
+    <div class="no"><b>✗ Salah</b><pre>Oper ke Taman Ibu
+Cireng biasa
+Total 12pcs</pre><div style="margin-top:6px">Variannya tidak ditulis, jadi stoknya tidak bisa dihitung.</div></div>
+    <div class="yes"><b>✓ Benar</b><pre>Oper stok
+Unsika (Kia) ke Taman Ibu
+Cireng biasa
+* Aym pds 4pcs
+* Keju 4pcs
+* Aym ori 4pcs
+Total 12pcs</pre></div>
+  </div>
+</section>
+
+<section class="card" id="terima">
+  <h2><span class="num">5</span>Terima oper</h2>
+  <div class="meta"><span class="tag">Setelah barang operan dihitung</span><span class="tag">Yang kirim: penerima (boleh, untuk mengecek)</span></div>
+<pre class="wa" id="f-terima">Terima oper
+Taman Ibu (Nurul) dari Unsika
+Senin, 30/11/2026
+
+Cireng biasa
+* Aym pds 4pcs
+* Keju 4pcs
+* Aym ori 4pcs
+Total 12pcs
+
+Kuah keju 1</pre>
+  <button class="btn" data-copy="f-terima">Salin contoh Terima oper</button>
+  <ul class="rules small">
+    <li>Baris kedua: <b>cabang sendiri (nama) dari cabang pengirim</b>. Kata <b>"dari"</b> wajib ada.</li>
+    <li><b>Hitung sendiri</b> barangnya, jangan menyalin pesan pengirim. Pesan ini gunanya untuk mengecek.</li>
+    <li>Barang operan <b>jangan ditulis lagi sebagai Tambahan stok</b>.</li>
+    <li>Saat tutup, barang operan yang belum laku <b>ikut dihitung di sisa</b> seperti barang lain.</li>
+  </ul>
+</section>
+
+<section class="card" id="laporan">
+  <h2><span class="num">6</span>Laporan tutup</h2>
+  <div class="meta"><span class="tag">Saat tutup, paling lambat 21.30</span><span class="tag">Yang kirim: penjaga</span></div>
+<pre class="wa" id="f-laporan">Laporan Unsika (Kia)
+Senin, 30/11/2026
+
+Pendapatan di luar petty cash
+Cash 352.000
+Qris 188.000
+Total 540.000
+
+Pengeluaran
+Uang makan 10.000
+
+Sisa produk
+Cireng biasa habis
+Cireng kuah
+* Jando 13pcs
+* Aym pds 15pcs
+* Keju 22pcs
+Total 10porsi
+
+Sisa lain-lain
+Kuah keju 11
+Creamy habis
+Ricebowl 11
+Tutup 11
+Sendok 11
+Chili oil 11
+
+Yang mau habis
+Tutup
+
+Reject
+gak ada</pre>
+  <button class="btn" data-copy="f-laporan">Salin contoh Laporan tutup</button>
+  <ul class="rules small">
+    <li><b>Cash</b> = uang yang dipegang <b>setelah</b> dipakai untuk pengeluaran (misalnya uang makan). <b>Total</b> = cash + QRIS.</li>
+    <li><b>Semua kategori dan semua kuah wajib ditulis</b>, walaupun habis. Contoh: <i>Cireng biasa habis</i>, <i>Creamy habis</i>.</li>
+    <li>Cireng yang rusak atau dibuang ditulis di <b>Reject</b>, jangan dimasukkan ke sisa.</li>
+    <li>Ada oper hari ini yang belum dilaporkan? Kirim dulu pesan <a href="#oper">Oper stok</a> sebelum laporan tutup.</li>
+  </ul>
+  <div class="cmp">
+    <div class="no"><b>✗ Salah</b><pre>Sisa produk
+Cireng kuah
+* Jando 13</pre><div style="margin-top:6px">Cireng biasa tidak ditulis, jadi dianggap habis semua. Kalau ternyata masih ada sisa, setoran terlihat kurang.</div></div>
+    <div class="yes"><b>✓ Benar</b><pre>Sisa produk
+Cireng biasa habis
+Cireng kuah
+* Jando 15pcs
+Total 3porsi</pre></div>
+  </div>
+</section>
+
+<section class="card" id="kalau">
+  <h2>Kalau…</h2>
+  <details class="faq"><summary>Salah ketik di pesan yang sudah terkirim</summary><p>Jangan edit pesan lama. Kirim ulang <b>pesan lengkap</b> dengan kata <b>REVISI</b> di depan, misalnya <i>REVISI Tambahan stok Unsika (Kia)</i>. Pesan lama otomatis diganti.</p></details>
+  <details class="faq"><summary>Lupa melapor oper</summary><p>Kirim pesan Oper stok sekarang juga, lengkap dengan tanggal oper. Kalau lupa variannya, tanyakan ke penerima. Kalau tetap tidak ingat, tulis perkiraan dan beri tahu di grup bahwa variannya perkiraan.</p></details>
+  <details class="faq"><summary>Mau memindahkan sisa setelah lapak tutup</summary><p>Itu bukan oper. Barangnya tetap ditulis sebagai sisa di laporan tutupmu, lalu dipindah lewat kiriman pagi besok.</p></details>
+  <details class="faq"><summary>Ada cireng yang rusak, jatuh, atau dibuang</summary><p>Tulis di bagian <b>Reject</b> pada laporan tutup, lengkap dengan varian dan jumlahnya.</p></details>
+  <details class="faq"><summary>Ada pembeli yang diberi diskon atau gratis</summary><p>Tulis di bagian <b>Pengeluaran</b> pada laporan tutup. <b>Tulis nilai uangnya dulu</b>, baru keterangannya. Contoh: <i>Diskon 5.000</i> atau <i>Gratis 11.000 (1 porsi biasa)</i>. Kalau tidak ditulis, setoran terlihat kurang.</p></details>
+  <details class="faq"><summary>Pakai uang jualan untuk keperluan lapak</summary><p>Tulis di <b>Pengeluaran</b> dengan nama dan jumlahnya, misalnya <i>Uang makan 10.000</i> atau <i>Plastik 5.000</i>. Cash yang ditulis adalah sisa uang setelah dipakai.</p></details>
+  <details class="faq"><summary>Tidak ada tambahan atau oper hari ini</summary><p>Tidak perlu mengirim apa-apa. Pesan hanya dikirim kalau memang ada kejadiannya.</p></details>
+</section>
+
+</main>
+<footer>Ada yang kurang jelas? Tanyakan di grup sebelum mengirim laporan.</footer>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const t=document.getElementById(b.dataset.copy).textContent;
+  let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(_){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{ok=document.execCommand('copy')}catch(__){}a.remove()}
+  const old=b.textContent;b.textContent=ok?'Tersalin. Tempel di WA lalu ganti angkanya':'Tidak bisa menyalin, tekan lama teks di atas';b.classList.toggle('done',ok);setTimeout(()=>{b.textContent=old;b.classList.remove('done')},2500)});
+</script>
+</body>
+</html>
