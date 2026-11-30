@@ -406,6 +406,7 @@ function ringkas(m){const r=CFG.kat.map(k=>{const t=katPcs(m,k);return t?(pp(k)?
 const keluarOf=e=>(e?.pengeluaran||[]).reduce((a,p)=>a+(+p.jumlah||0),0);
 const masukOf=e=>(+e?.cash||0)+(+e?.qris||0);
 /* pengeluaran diambil dari uang jualan: cash yang dilaporkan sudah dipotong, jadi total jualan = cash + QRIS + pengeluaran */
+const APPVER='1 Des 2026 · uang makan dari jualan';
 const kdj=()=>CFG.kelDariJualan!==false;
 const jualOf=e=>masukOf(e)+(kdj()?keluarOf(e):0);
 const bersihOf=e=>kdj()?masukOf(e):masukOf(e)-keluarOf(e);
@@ -891,6 +892,7 @@ function vAtur(){
   ${C.perl.map((p,i)=>`<label class="f">${esc(p.nama)} (Rp)<input inputmode="numeric" data-c="perl.${i}.harga" value="${+p.harga||''}" placeholder="bukan kuah"></label>`).join('')}</section>
   <section class="card"><h3>Pengeluaran cabang</h3><label class="ck"><input type="checkbox" data-c="kelDariJualan" ${C.kelDariJualan!==false?'checked':''}> Pengeluaran (mis. uang makan) diambil dari uang jualan</label><p class="mute">Dicentang: cash yang dilaporkan sudah dipotong pengeluaran, jadi total jualan = cash + QRIS + pengeluaran, dan bersih = cash + QRIS. Tidak dicentang: bersih = cash + QRIS − pengeluaran.</p></section>
   <button class="btn wide" data-act="savecfg" ${readOnly?'disabled':''}>Simpan pengaturan</button>
+  <p class="mute" style="text-align:center;margin-top:10px">Versi aplikasi: ${APPVER}</p>
   <section class="card" style="margin-top:14px"><h3>Cadangan data</h3><p class="mute">${db?'Simpan semua catatan dan pengaturan ke satu file, untuk arsip atau pindah ke aplikasi lain.':'Data hanya ada di HP ini. Simpan cadangan tiap minggu, supaya aman kalau HP ganti atau data browser terhapus.'} ${lastBackup()?'Terakhir dicadangkan: '+esc(lastBackup()):'Belum pernah dicadangkan.'}</p>
   ${S.restore?`<div class="warn" style="margin-top:10px"><b>Pulihkan ${S.restore.n} catatan dari cadangan ${esc(S.restore.tgl)}?</b><div>Catatan yang sama akan ditimpa, catatan lain tetap ada. Pengaturan ikut dipulihkan.</div><div class="gap"><button class="btn" data-act="restoreok">Ya, pulihkan</button><button class="btn ghost" data-act="restorecancel">Batal</button></div></div>`:''}
   <div class="gap"><button class="btn gold" data-act="backup">Cadangkan data</button><button class="btn ghost" data-act="restore" ${readOnly?'disabled':''}>Pulihkan dari file</button></div><input type="file" id="restoreFile" accept=".json,application/json" hidden></section>
