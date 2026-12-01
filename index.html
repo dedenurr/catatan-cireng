@@ -248,6 +248,8 @@ function parseWA(text,cfg,fallbackDate){
   const cekTotal=raw=>{
     if(sec==='pend'||sec==='keluar'){const r=parseRp(raw);if(!r||/[·,].*\d.*[·,]/.test(raw))return;const t=sec==='pend'?out.cash+out.qris:out.pengeluaran.reduce((a,p)=>a+p.jumlah,0);
       if(t&&r.v!==t)out.warnings.push(`Total di pesan ${raw.replace(/^total\W*/i,'')} tidak sama dengan jumlah ${sec==='pend'?'cash + QRIS':'pengeluaran'} (${t.toLocaleString('id-ID')}). Cek lagi angkanya.`);return}
+    const mk=raw.match(/(\d+)\s*porsi\s*(kurang|krg|lebih|lbh|\+|-)\s*(\d+)\s*(pcs|pc)?/i);
+    if(mk){const kk=Object.values(blk);if(kk.length===1&&+kk[0].k.isi){const tg=+mk[1]*kk[0].k.isi+(/kurang|krg|-/i.test(mk[2])?-1:1)*(+mk[3]);if(tg!==kk[0].n)out.warnings.push(`Total di pesan ${mk[0]} (${tg} pcs), tapi jumlah per varian di atasnya ${kk[0].n} pcs. Ada angka yang salah ketik atau terlewat.`)}blk={};return}
     const ns=raw.match(/\d+/g);if(!ns||ns.length!==1||/[·]/.test(raw)){blk={};return}
     const n=+ns[0],isP=/porsi|\bp\b/i.test(raw),pcs=Object.values(blk).reduce((a,x)=>a+x.n,0);if(!pcs){blk={};return}
     const por=Object.values(blk).reduce((a,x)=>a+(+x.k.isi?x.n/x.k.isi:0),0);
@@ -256,9 +258,10 @@ function parseWA(text,cfg,fallbackDate){
     blk={}};
   const secHead=L=>/sisa lain|lain lain/.test(L)||/pendapatan|pengeluaran/.test(L)||/mau (abis|habis)/.test(L)||/^(reject|riject|rijek|rusak)\b/.test(L)&&!/\d/.test(L)||/^sisa\b/.test(L)&&!/\d/.test(L);
   for(const raw0 of lines){
-    const raw=raw0.replace(/^[\s*•\-–·>]+/,'').replace(/\*/g,' ').trim();
+    let raw=raw0.replace(/^[\s*•\-–·>]+/,'').replace(/\*/g,' ').trim();
     const L=nrm(raw);
     if(!L)continue;
+    let rejOne=false;
     /* bagian oper di dalam laporan/update: dipisah jadi catatan oper sendiri */
     if(!isOp&&/^(oper|operan|oper stok|pindah stok)\b/.test(L)){opBuf={kind:'oper',head:raw,lines:[]};continue}
     if(!isOp&&/^(terima|dapat|dapet) (oper|operan|stok dari|dari)\b/.test(L)){opBuf={kind:'terima',head:raw,lines:[]};continue}
@@ -274,6 +277,7 @@ function parseWA(text,cfg,fallbackDate){
     if(/pengeluaran/.test(L)){sec='keluar';continue}
     if(/mau (abis|habis)/.test(L)){sec='mau';continue}
     if(/^(reject|riject|rijek|reject|rusak)\b/.test(L)&&!/\d/.test(L)){sec='rej';kat=null;blk={};continue}
+    if(/^(reject|riject|rijek|rusak)\b/.test(L)&&/\d/.test(L)){rejOne=true;raw=raw.replace(/^\W*(reject|riject|rijek|rusak)\W*/i,'')}
     if(/^sisa\b/.test(L)&&!/\d/.test(L)){sec='sisa';blk={};bareKuah=false;po='';if(out.jenis==='kirim'){out.adaSisaAwal=true;if(/\b(abis|habis|kosong|nihil)\b/.test(L))out.sisaHabisSemua=true}kat=/kuah/.test(L)?'kuah':/biasa/.test(L)?'biasa':null;continue}
     let katHit=kats.find(k=>L===nrm(k.nama)||L===nrm(k.nama).replace(/^cireng /,'')||L.startsWith(nrm(k.nama)+' '));
     if(!katHit&&!/\d/.test(L)){const tk=L.split(' ');if(lev(tk[0],'cireng')<=1&&tk.length<=4)katHit=kats.find(k=>{const kw=nrm(k.nama).replace(/^cireng /,'');return tk.slice(1).some(t=>t===kw||(kw.length>=4&&t.length>=3&&lev(t,kw)<=1))})}
@@ -299,11 +303,12 @@ function parseWA(text,cfg,fallbackDate){
     if(sec==='rej'&&/\b(gk|gak|ga|g|tidak|tdk|nggak|enggak|ngga)\s+ada\b|nihil|^kosong$|^aman$/.test(L))continue;
     const q=parseQty(raw);
     const p=findIn(cfg.perl,q.name,2);
-    if(p&&sec==='rej'&&q.pcs!=null){out.warnings.push(`Reject "${raw}": perlengkapan rusak tidak mengubah sisa, jadi nanti terlihat sebagai pemakaian lebih. Tulis alasannya di catatan.`);continue}
+    if(p&&(sec==='rej'||rejOne)&&q.pcs!=null){out.warnings.push(`Reject "${raw}": perlengkapan rusak tidak mengubah sisa, jadi nanti terlihat sebagai pemakaian lebih. Tulis alasannya di catatan.`);continue}
     if(p&&(q.pcs!=null||q.habis)){(out.jenis==='kirim'&&sec==='sisa'?out.sisaAwalPerl:out.perl)[p.id]=q.habis&&q.pcs==null?0:q.pcs;continue}
     if(!p&&sec==='lain'&&/^keju$/.test(nrm(q.name))&&(q.pcs!=null||q.habis)){const pk=cfg.perl.find(x=>/keju/.test(nrm(x.nama)));if(pk){out.perl[pk.id]=q.habis&&q.pcs==null?0:q.pcs;out.warnings.push(`"${raw}" di Sisa lain-lain dibaca sebagai ${pk.nama}. Minta penjaga menulis "${pk.nama}" lengkap.`);continue}}
     if(q.pcs==null&&q.porsi==null)continue;
-    let k=kats.find(x=>x.id===kat),v=k?findIn(k.varian,q.name):null;
+    const kwK=kats.find(x=>{const w=nrm(x.nama).replace(/^cireng /,'');return w&&(' '+nrm(q.name)+' ').includes(' '+w+' ')});
+    let k=kwK||kats.find(x=>x.id===kat),v=k?findIn(k.varian,kwK?(' '+nrm(q.name)+' ').replace(' '+nrm(kwK.nama).replace(/^cireng /,'')+' ',' '):q.name):null;
     if(!k){const kk=kats.find(x=>(' '+nrm(q.name)+' ').includes(' '+nrm(x.nama).replace(/^cireng /,'')+' '));if(kk){k=kk;v=findIn(k.varian,(' '+nrm(q.name)+' ').replace(' '+nrm(kk.nama).replace(/^cireng /,'')+' ',' '))}}
     if(!k){
       const hits=kats.map(x=>[x,findIn(x.varian,q.name)]).filter(h=>h[1]);
@@ -314,7 +319,7 @@ function parseWA(text,cfg,fallbackDate){
     if(q.pcs!=null&&q.porsi!=null&&k.isi&&q.porsi*k.isi!==q.pcs)out.warnings.push(`"${raw}": ${q.pcs} pcs ≠ ${q.porsi} porsi × ${k.isi}`);
     const key=k.id+':'+v.id;
     if(bareKuah&&k.id===kat&&/keju/.test(v.id)&&cfg.perl.some(x=>/keju/.test(nrm(x.nama))))out.warnings.push(`"${raw}" di bawah judul "Kuah" dibaca sebagai cireng kuah keju ${n} pcs. Kalau maksudnya kuah keju (cup), pindahkan angkanya ke Kuah keju di form.`);
-    const tgt=sec==='rej'?out.reject:(out.jenis==='kirim'&&sec==='sisa')?out.sisaAwal:out.items;
+    const tgt=(sec==='rej'||rejOne)?out.reject:(out.jenis==='kirim'&&sec==='sisa')?out.sisaAwal:out.items;
     tgt[key]=(tgt[key]||0)+n;
     if(po==='lama'&&tgt===out.items&&(out.jenis==='kirim'||out.jenis==='tambah'))out.poLama[key]=(out.poLama[key]||0)+n;
     const b=blk[k.id]=blk[k.id]||{k,n:0};b.n+=n;
@@ -486,7 +491,7 @@ function ringkas(m){const r=CFG.kat.map(k=>{const t=katPcs(m,k);return t?(pp(k)?
 const keluarOf=e=>(e?.pengeluaran||[]).reduce((a,p)=>a+(+p.jumlah||0),0);
 const masukOf=e=>(+e?.cash||0)+(+e?.qris||0);
 /* pengeluaran diambil dari uang jualan: cash yang dilaporkan sudah dipotong, jadi total jualan = cash + QRIS + pengeluaran */
-const APPVER='1 Des 2026 · rekap kemarin';
+const APPVER='1 Des 2026 · reject satu baris';
 const kdj=()=>CFG.kelDariJualan!==false;
 const jualOf=e=>masukOf(e)+(kdj()?keluarOf(e):0);
 const bersihOf=e=>kdj()?masukOf(e):masukOf(e)-keluarOf(e);
