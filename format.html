@@ -64,7 +64,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:8px 16px 40px}
   <h1>Cara menulis laporan di grup WA</h1>
   <p>Laporan di grup dibaca otomatis untuk merekap stok dan setoran. Kalau formatnya rapi, tidak ada yang salah hitung dan tidak ada yang perlu ditanya ulang.</p>
   <nav class="nav" aria-label="Lompat ke">
-    <a href="#aturan">Aturan</a><a href="#nama">Nama barang</a><a href="#kuah">Kuah &amp; perlengkapan</a><a href="#kirim">Kirim pagi</a><a href="#update">Update</a><a href="#tambah">Tambahan</a><a href="#oper">Oper</a><a href="#terima">Terima oper</a><a href="#laporan">Laporan tutup</a><a href="#kalau">Kalau…</a>
+    <a href="#aturan">Aturan</a><a href="#nama">Nama barang</a><a href="#kuah">Kuah &amp; perlengkapan</a><a href="#kirim">Pengiriman awal</a><a href="#update">Update</a><a href="#tambah">Tambahan</a><a href="#oper">Oper</a><a href="#terima">Terima oper</a><a href="#laporan">Laporan tutup</a><a href="#kalau">Kalau…</a>
   </nav>
 </div></header>
 <main>
@@ -77,7 +77,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:8px 16px 40px}
     <li>Tulis per kategori (<b>Cireng biasa</b>, <b>Cireng kuah</b>). <b>Satu varian satu baris</b>, angkanya dalam <b>pcs</b>.</li>
     <li>Tulis <b>Total</b> di akhir tiap kategori. Totalnya dicek otomatis, jadi salah ketik langsung ketahuan.</li>
     <li>Yang habis <b>tetap ditulis "habis"</b>. Jangan dilewati.</li>
-    <li><b>Kuah &amp; perlengkapan wajib ditulis semua</b> di kiriman pagi dan laporan tutup: kuah keju, creamy, ricebowl, chili oil, tutup, sendok. Yang tidak dibawa tulis <b>0</b>, yang habis tulis <b>habis</b>. Di tambahan dan oper ditulis kalau ikut.</li>
+    <li><b>Kuah &amp; perlengkapan wajib ditulis semua</b> di pengiriman awal dan laporan tutup: kuah keju, creamy, ricebowl, chili oil, tutup, sendok. Yang tidak dibawa tulis <b>0</b>, yang habis tulis <b>habis</b>. Di tambahan dan oper ditulis kalau ikut.</li>
     <li>Tulis <b>"Kuah keju"</b> lengkap, jangan cuma "Keju". "Keju" artinya varian cireng.</li>
     <li><b>1 porsi cireng kuah = 1 kuah + 1 ricebowl + 1 chili oil + 1 tutup + 1 sendok.</b> Pembeli tidak boleh diberi lebih apa pun.</li>
     <li>Di pesan Pengiriman, bagian <b>"Sisa kemaren" selalu paling bawah</b>. Semua yang ditulis di bawahnya dianggap sisa.</li>
@@ -121,7 +121,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:8px 16px 40px}
   <p>Pembeli <b>tidak boleh</b> diberi lebih. Jumlah yang terpakai dicek otomatis dan harus sama dengan porsi cireng kuah yang laku.</p>
   <h3>Kapan ditulis</h3>
   <table>
-    <tr><td>Kirim pagi</td><td><b>Wajib semua</b> (yang tidak dibawa tulis 0)</td></tr>
+    <tr><td>Pengiriman awal</td><td><b>Wajib semua</b> (yang tidak dibawa tulis 0)</td></tr>
     <tr><td>Update stok</td><td class="mute">Tidak perlu</td></tr>
     <tr><td>Tambahan stok</td><td>Kalau ikut dikirim</td></tr>
     <tr><td>Oper stok</td><td>Kalau ikut dioper</td></tr>
@@ -139,19 +139,25 @@ Creamy 10</pre></div>
 </section>
 
 <section class="card" id="kirim">
-  <h2><span class="num">1</span>Kirim pagi</h2>
-  <div class="meta"><span class="tag">Tiap pagi, saat barang sampai</span><span class="tag">Yang kirim: penjaga</span></div>
+  <h2><span class="num">1</span>Pengiriman awal</h2>
+  <div class="meta"><span class="tag">Saat barang pertama sampai (pagi atau siang)</span><span class="tag">Yang kirim: penjaga</span></div>
 <pre class="wa" id="f-kirim">Pengiriman Unsika (Kia)
 Senin, 30/11/2026
 
+Po lama
 Cireng biasa
+* Ati 4pcs
+Po baru
 * Aym pds 24pcs
-* Jando 20pcs
+* Jando 16pcs
 Total 44pcs
 
+Po lama
 Cireng kuah
+* Jando 10pcs (2 porsi)
+Po baru
 * Keju 35pcs (7 porsi)
-* Aym pds 50pcs (10 porsi)
+* Aym pds 40pcs (8 porsi)
 Total 17porsi
 
 Kuah &amp; perlengkapan
@@ -173,8 +179,10 @@ Ricebowl 1
 Chili oil 1
 Tutup 1
 Sendok 1</pre>
-  <button class="btn" data-copy="f-kirim">Salin contoh Kirim pagi</button>
+  <button class="btn" data-copy="f-kirim">Salin contoh Pengiriman awal</button>
   <ul class="rules small">
+    <li>Barang dari <b>stok lama</b> ditulis di bawah judul <b>Po lama</b>, barang baru di bawah <b>Po baru</b>. Dua-duanya dihitung sebagai kiriman (<b>Total = Po lama + Po baru</b>), dan Po lama dicatat terpisah supaya kelihatan stok lama sudah keluar. Kalau tidak ada Po lama, judulnya tidak perlu ditulis.</li>
+    <li><b>Sisa kemaren</b> beda dengan Po lama: sisa kemaren adalah barang yang kemarin sudah dibawa ke lapak tapi belum laku.</li>
     <li><b>Kuah &amp; perlengkapan</b> yang dibawa wajib ditulis semua (6 barang). Yang tidak dibawa tulis <b>0</b>.</li>
     <li>Bagian <b>Sisa kemaren selalu paling bawah</b>. Semua yang ditulis di bawahnya dianggap sisa semalam, termasuk kuah dan perlengkapan.</li>
     <li>Kalau tidak ada sisa sama sekali, cukup tulis <i>Sisa kemaren habis</i>.</li>
@@ -367,7 +375,7 @@ Total 3porsi</pre></div>
   <h2>Kalau…</h2>
   <details class="faq"><summary>Salah ketik di pesan yang sudah terkirim</summary><p>Jangan edit pesan lama. Kirim ulang <b>pesan lengkap</b> dengan kata <b>REVISI</b> di depan, misalnya <i>REVISI Tambahan stok Unsika (Kia)</i>. Pesan lama otomatis diganti.</p></details>
   <details class="faq"><summary>Lupa melapor oper</summary><p>Kirim pesan Oper stok sekarang juga, lengkap dengan tanggal oper. Kalau lupa variannya, tanyakan ke penerima. Kalau tetap tidak ingat, tulis perkiraan dan beri tahu di grup bahwa variannya perkiraan.</p></details>
-  <details class="faq"><summary>Mau memindahkan sisa setelah lapak tutup</summary><p>Itu bukan oper. Barangnya tetap ditulis sebagai sisa di laporan tutupmu, lalu dipindah lewat kiriman pagi besok.</p></details>
+  <details class="faq"><summary>Mau memindahkan sisa setelah lapak tutup</summary><p>Itu bukan oper. Barangnya tetap ditulis sebagai sisa di laporan tutupmu, lalu dipindah lewat pengiriman awal besok.</p></details>
   <details class="faq"><summary>Ada cireng yang rusak, jatuh, atau dibuang</summary><p>Tulis di bagian <b>Reject</b> pada laporan tutup, lengkap dengan varian dan jumlahnya.</p></details>
   <details class="faq"><summary>Ada ricebowl, sendok, atau perlengkapan lain yang rusak atau jatuh</summary><p>Tulis di bagian <b>Reject</b> pada laporan tutup, misalnya <i>Sendok 1 jatuh</i>. Sisanya tetap ditulis sesuai hitungan. Pemakaiannya nanti terlihat lebih 1 dari porsi, dan alasannya sudah jelas.</p></details>
   <details class="faq"><summary>Ada pembeli yang diberi diskon atau gratis</summary><p>Tulis di bagian <b>Pengeluaran</b> pada laporan tutup. <b>Tulis nilai uangnya dulu</b>, baru keterangannya. Contoh: <i>Diskon 5.000</i> atau <i>Gratis 11.000 (1 porsi biasa)</i>. Kalau tidak ditulis, setoran terlihat kurang.</p></details>
