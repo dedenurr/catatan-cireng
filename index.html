@@ -271,6 +271,9 @@ function parseWA(text,cfg,fallbackDate){
     if(!isOp&&/^(terima|dapat|dapet) (oper|operan|stok dari|dari)\b/.test(L)){opBuf={kind:'terima',head:raw,lines:[]};continue}
     if(opBuf&&!secHead(L)){opBuf.lines.push(raw0);continue}
     if(opBuf){(out.operSub=out.operSub||[]).push(opBuf);opBuf=null}
+    /* "Dari Po lama:" (teks WA dari aplikasi) = rincian bagian dari kiriman di atas, bukan barang tambahan */
+    if(/^dari p\s?o\s*(lama|lm)\b/.test(L)&&!/\d/.test(L)){po='sub';continue}
+    if(po==='sub'&&/perlengkapan/.test(L)&&!/\d/.test(L))po='';
     if(/^p\s?o\s*(lama|lm)\b/.test(L)&&!/\d/.test(L)){po='lama';continue}
     if(/^p\s?o\s*(baru|br)\b/.test(L)&&!/\d/.test(L)){po='baru';continue}
     if(RX_DATE.test(raw)&&!/pcs|porsi/i.test(raw))continue;
@@ -320,10 +323,12 @@ function parseWA(text,cfg,fallbackDate){
     }
     if(!k||!v){out.warnings.push(`Tidak dikenali: "${raw}"`);continue}
     let n=q.pcs!=null?q.pcs:q.porsi*(k.isi||1);
-    if(q.pcs!=null&&q.porsi!=null&&k.isi&&q.porsi*k.isi!==q.pcs)out.warnings.push(`"${raw}": ${q.pcs} pcs ≠ ${q.porsi} porsi × ${k.isi}`);
+    const plus=raw.match(/porsi\s*\+\s*(\d+)\s*(?:pcs|pc)?/i),ekstra=plus?+plus[1]:0;
+    if(q.pcs!=null&&q.porsi!=null&&k.isi&&q.porsi*k.isi+ekstra!==q.pcs)out.warnings.push(`"${raw}": ${q.pcs} pcs ≠ ${q.porsi} porsi × ${k.isi}`);
     const key=k.id+':'+v.id;
     if(bareKuah&&k.id===kat&&/keju/.test(v.id)&&cfg.perl.some(x=>/keju/.test(nrm(x.nama))))out.warnings.push(`"${raw}" di bawah judul "Kuah" dibaca sebagai cireng kuah keju ${n} pcs. Kalau maksudnya kuah keju (cup), pindahkan angkanya ke Kuah keju di form.`);
     const tgt=(sec==='rej'||rejOne)?out.reject:(out.jenis==='kirim'&&sec==='sisa')?out.sisaAwal:out.items;
+    if(po==='sub'&&tgt===out.items){if(out.jenis==='kirim'||out.jenis==='tambah')out.poLama[key]=(out.poLama[key]||0)+n;continue}
     tgt[key]=(tgt[key]||0)+n;
     if(po==='lama'&&tgt===out.items&&(out.jenis==='kirim'||out.jenis==='tambah'))out.poLama[key]=(out.poLama[key]||0)+n;
     const b=blk[k.id]=blk[k.id]||{k,n:0};b.n+=n;
@@ -498,7 +503,7 @@ function ringkas(m){const r=CFG.kat.map(k=>{const t=katPcs(m,k);return t?(pp(k)?
 const keluarOf=e=>(e?.pengeluaran||[]).reduce((a,p)=>a+(+p.jumlah||0),0);
 const masukOf=e=>(+e?.cash||0)+(+e?.qris||0);
 /* pengeluaran diambil dari uang jualan: cash yang dilaporkan sudah dipotong, jadi total jualan = cash + QRIS + pengeluaran */
-const APPVER='2 Des 2026 · harga per tanggal & pilih periode';
+const APPVER='2 Des 2026 · selisih kuah & status setoran';
 const kdj=()=>CFG.kelDariJualan!==false;
 const jualOf=e=>masukOf(e)+(kdj()?keluarOf(e):0);
 const bersihOf=e=>kdj()?masukOf(e):masukOf(e)-keluarOf(e);
@@ -586,7 +591,7 @@ function perlCek(d){
   return{por,rows,awalNol:rows.some(x=>x.si!=null&&x.aw==null),beda:rows.filter(x=>x.selisih!=null&&Math.abs(x.selisih)>=1),kosong:rows.filter(x=>x.si==null)};
 }
 function perlCekHtml(d){const c=perlCek(d);if(!c)return'';const P=fmtP(c.por),nm=x=>x.p.nama.toLowerCase();let h='';
-  if(c.beda.length)h+=`<div class="cek kurang" style="margin-top:8px"><b>Perlengkapan tidak cocok</b> (seharusnya ${esc(P)}, sama dengan porsi cireng kuah): ${esc(c.beda.map(x=>nm(x)+' '+x.pakai+' ('+(x.selisih>0?'lebih '+fmtP(x.selisih):'kurang '+fmtP(-x.selisih))+')').join(', '))}. Pembeli tidak boleh diberi lebih, jadi tanyakan ke penjaga.</div>`;
+  if(c.beda.length){const allK=c.beda.every(x=>x.selisih<0),allL=c.beda.every(x=>x.selisih>0);h+=`<div class="cek kurang" style="margin-top:8px"><b>Perlengkapan tidak cocok</b> (seharusnya ${esc(P)}, sama dengan porsi cireng kuah): ${esc(c.beda.map(x=>nm(x)+' '+x.pakai+' ('+(x.selisih>0?'lebih '+fmtP(x.selisih):'kurang '+fmtP(-x.selisih))+')').join(', '))}. ${allK?'Terpakai lebih sedikit dari porsi cireng kuah yang terjual menurut stok. Biasanya karena ada cireng kuah sisa yang tidak ditulis di laporan, jadi tanyakan sisanya ke penjaga.':allL?'Pembeli tidak boleh diberi lebih, jadi tanyakan ke penjaga.':'Tanyakan ke penjaga.'}</div>`}
   const ok=c.rows.filter(x=>x.selisih!=null&&Math.abs(x.selisih)<1);
   if(ok.length&&!c.beda.length)h+=`<div class="cek" style="margin-top:8px">Perlengkapan cocok dengan porsi cireng kuah: ${esc(ok.map(nm).join(', '))} masing-masing ${esc(P)}.</div>`;
   else if(ok.length)h+=`<p class="mute" style="margin-top:6px">Cocok: ${esc(ok.map(nm).join(', '))}.</p>`;
@@ -746,7 +751,7 @@ function lakuCard(d){
   if(l.kuah&&l.kuah.lengkap)for(const it of l.kuah.items)rows.push([nmKuah(it.p),it.pakai+' porsi']);
   if(l.kuahPorsi!=null)rows.push(['Total cireng kuah',fmtP(l.kuahPorsi)+' porsi']);
   if(!rows.length)return'';
-  const cek=l.cocok==null?(l.kuah&&!l.kuah.lengkap?`<p class="mute" style="margin-top:8px">Isi sisa ${esc(kuahList().map(p=>p.nama).join(' dan '))} di laporan tutup supaya laku per jenis kuah bisa dihitung.</p>`:(!d.terjual?'<p class="mute" style="margin-top:8px">Total cireng kuah dan cireng biasa muncul kalau ada catatan pengiriman awal hari ini.</p>':'')):l.cocok?'<div class="cek">Kuah terpakai cocok dengan porsi cireng kuah yang terjual.</div>':`<div class="cek kurang">Kuah terpakai ${l.kuah.total} cup, porsi cireng kuah terjual ${esc(fmtP(l.kuahPorsi))}. Cek kuah di kiriman, tambahan, atau sisa.</div>`;
+  const cek=l.cocok==null?(l.kuah&&!l.kuah.lengkap?`<p class="mute" style="margin-top:8px">Isi sisa ${esc(kuahList().map(p=>p.nama).join(' dan '))} di laporan tutup supaya laku per jenis kuah bisa dihitung.</p>`:(!d.terjual?'<p class="mute" style="margin-top:8px">Total cireng kuah dan cireng biasa muncul kalau ada catatan pengiriman awal hari ini.</p>':'')):l.cocok?'<div class="cek">Kuah terpakai cocok dengan porsi cireng kuah yang terjual.</div>':(()=>{const df=Math.round((l.kuahPorsi-l.kuah.total)*10)/10;return`<div class="cek kurang"><b>Kuah tidak cocok dengan stok: ${df>0?'stok lebih '+esc(fmtP(df))+' porsi':'kuah lebih '+esc(fmtP(-df))+' cup'}</b><br>Kuah terpakai ${l.kuah.total} cup, cireng kuah terjual menurut stok ${esc(fmtP(l.kuahPorsi))} porsi. ${df>0?'Kemungkinan ada cireng kuah sisa yang tidak ditulis di laporan, atau kuah tambahan yang tidak dicatat.':'Kemungkinan ada kuah di kiriman atau tambahan yang tidak dicatat, atau sisa kuah salah hitung.'}</div>`})();
   return `<section class="card nota"><h2>Laku hari ini</h2>${rows.map(([a,b])=>`<div class="ln"><span>${esc(a)}</span><i></i><b>${esc(b)}</b></div>`).join('')}${cek}${perlCekHtml(d)}${(()=>{const nt=[...(l.kuah&&l.kuah.notes||[])];if(d.terjual&&d.lap.habisKat)for(const k of CFG.kat)if(!d.lap.habisKat[k.id]&&!Object.keys(d.lap.items||{}).some(x=>x.startsWith(k.id+':')&&+d.lap.items[x]>0))nt.push('laporan tidak menulis sisa '+k.nama.toLowerCase()+', jadi dianggap habis semua');return nt.length?`<p class="mute" style="margin-top:8px">Catatan: ${esc(nt.join('; '))}.</p>`:''})()}</section>`;
 }
 function uangCard(d){
@@ -758,7 +763,7 @@ function uangCard(d){
   ${kdj()?`${k?`<div class="ln"><span>Uang diterima (cash + QRIS)</span><i></i><b>${rp(m)}</b></div>${(l.pengeluaran||[]).map(p=>`<div class="ln"><span>${esc(p.nama)} <small class="mute">dari uang jualan</small></span><i></i><b>${esc(rp(p.jumlah))}</b></div>`).join('')}<div class="ln"><span>Total jualan</span><i></i><b>${rp(j)}</b></div>`:''}
   <div class="ln big"><span>Bersih</span><i></i><b>${rp(m)}</b></div>`:`${(l.pengeluaran||[]).map(p=>`<div class="ln"><span>${esc(p.nama)}</span><i></i><b>−${esc(rp(p.jumlah))}</b></div>`).join('')}
   <div class="ln big"><span>Bersih</span><i></i><b>${rp(m-k)}</b></div>`}
-  ${d.terjual?(hargaLengkap(S.tgl)?`<div class="cek ${sel<0?'kurang':''}"><b>${sel===0?'Setoran sesuai':sel<0?'Setoran kurang '+rp(-sel):'Setoran lebih '+rp(sel)}</b><br>${kdj()&&k?'Total jualan '+rp(j)+' (uang diterima + pengeluaran), ':''}Produk terjual bernilai ${esc(rng(v))}. ${v.exact?'Cireng kuah dihitung dari kuah yang terpakai; rentangnya karena cireng biasa bisa laku per porsi atau satuan.':'Rentangnya karena cireng biasa bisa laku per porsi atau satuan, dan harga cireng kuah tergantung kuahnya.'}</div>`:`<p class="mute" style="margin-top:8px">Isi harga ${esc(kurangHarga(S.tgl).join(', '))} di Atur untuk mengecek setoran.</p>`):''}
+  ${d.terjual?(hargaLengkap(S.tgl)?`<div class="cek ${sel<0?'kurang':''}"><b>${sel===0?'Setoran sesuai':sel<0?'Setoran kurang '+rp(-sel):'Setoran lebih '+rp(sel)}</b><br>${kdj()&&k?'Total jualan '+rp(j)+' (uang diterima + pengeluaran), ':''}Produk terjual bernilai ${esc(rng(v))}. ${v.exact?'Cireng kuah dihitung dari kuah yang terpakai; rentangnya karena cireng biasa bisa laku per porsi atau satuan.':'Rentangnya karena cireng biasa bisa laku per porsi atau satuan, dan harga cireng kuah tergantung kuahnya.'+(kp&&kp.lengkap&&d.terjual&&Math.abs(pt-kp.total)>=0.5?' Kuah tidak cocok dengan stok, jadi rentangnya lebar dan cek setoran hari ini kurang tajam.':'')}</div>`:`<p class="mute" style="margin-top:8px">Isi harga ${esc(kurangHarga(S.tgl).join(', '))} di Atur untuk mengecek setoran.</p>`):''}
   ${perl?`<p class="mute" style="margin-top:8px">Sisa lain-lain: ${esc(perl)}</p>`:''}${l.mauHabis?`<p class="mute">Mau habis: ${esc(l.mauHabis)}</p>`:''}</section>`;
 }
 function hint(v,k){return pp(k)&&+v>0?porsiTxt(+v,k.isi):''}
@@ -1076,12 +1081,12 @@ function buildLaporan(){
   /* ===== Harian ===== */
   const EX=kuahExactOK()?1:0,satNm=satK.map(k=>k.nama).join(' + ')||'Cireng satuan';
   const HC=[['tgl','Tanggal',11],['hari','Hari',9],['cab','Cabang',10],['pj','Penjaga',10],['cash','Cash',13],['qris','QRIS',13],['masuk','Total pendapatan',14],['kel','Pengeluaran',13],['bersih','Bersih',13],['jual','Total jualan',13],
-    ['bpcs',satNm+' laku (pcs)',12],['bpor',satNm+' laku (porsi)',12],['kpor','Cireng kuah laku (porsi)',12],...kuahs.map((p,i)=>['k'+i,nmKuah(p)+' laku (porsi)',13]),['cocok','Kuah vs stok',11],
-    ['mn','Nilai jual min',13],['mx','Nilai jual maks',13],['sel','Selisih setoran',13],['lap','Laporan',9],['mau','Mau habis',18],['cat','Catatan',18]];
+    ['bpcs',satNm+' laku (pcs)',12],['bpor',satNm+' laku (porsi)',12],['kpor','Cireng kuah laku (porsi)',12],...kuahs.map((p,i)=>['k'+i,nmKuah(p)+' laku (porsi)',13]),['cocok','Kuah vs stok',11],['ckSel','Selisih kuah (porsi)',11],
+    ['mn','Nilai jual min',13],['mx','Nilai jual maks',13],['sel','Selisih setoran',13],['stt','Status setoran',12],['lap','Laporan',9],['mau','Mau habis',18],['cat','Catatan',18]];
   const X={};HC.forEach(([k],i)=>{X[k]=XL.col(i)});
   const sh2={name:'Harian',cols:HC.map(x=>x[2]),freeze:4,rows:[]};
   sh2.rows[0]=[{v:'Laporan harian',s:1}];
-  sh2.rows[1]=[{v:'Pendapatan di luar petty cash. Total jualan = cash + QRIS + pengeluaran kalau pengeluaran diambil dari uang jualan (lihat sheet Harga); selisih setoran membandingkan total jualan dengan nilai produk terjual. Cireng kuah per jenis = kuah yang terpakai (1 cup = 1 porsi). Kalau kuah terpakai cocok dengan porsi dari stok, nilai cireng kuah dihitung pakai harga kuahnya. Selisih setoran: minus = di bawah nilai jual minimal, plus = di atas maksimal, 0 = dalam rentang.',s:13}];
+  sh2.rows[1]=[{v:'Pendapatan di luar petty cash. Total jualan = cash + QRIS + pengeluaran kalau pengeluaran diambil dari uang jualan (lihat sheet Harga); selisih setoran membandingkan total jualan dengan nilai produk terjual. Cireng kuah per jenis = kuah yang terpakai (1 cup = 1 porsi). Kalau kuah terpakai cocok dengan porsi dari stok, nilai cireng kuah dihitung pakai harga kuahnya. Selisih setoran: minus = di bawah nilai jual minimal, plus = di atas maksimal, 0 (tampil -) = dalam rentang; kolom Status setoran menuliskannya: Kurang, Lebih, atau Sesuai. Selisih kuah = porsi cireng kuah terjual menurut stok − kuah terpakai: plus = stok lebih banyak dari kuah (kemungkinan sisa cireng kuah tidak ditulis), minus = kuah lebih banyak dari stok.',s:13}];
   sh2.rows[3]=HC.map(x=>Hd(x[1]));
   r=5;const HR=[];
   for(const{t,c,d,pj}of days){const l=d.lap,cash=l?+l.cash||0:0,qris=l?+l.qris||0:0,m=cash+qris,kel=PR.filter(p=>p.t===t&&p.c===c).reduce((a,p)=>a+p.j,0);
@@ -1097,6 +1102,8 @@ function buildLaporan(){
       bpcs:{f:`SUMIFS(${SS('M')},${SS('A')},${X.tgl}${r},${SS('B')},${X.cab}${r},${SS('S')},"pcs")`,v:bpcs,s:6},
       bpor:{f:`SUMIFS(${SS('T')},${SS('A')},${X.tgl}${r},${SS('B')},${X.cab}${r},${SS('S')},"pcs")`,v:bpor,s:7},
       kpor:{f:`SUMIFS(${SS('N')},${SS('A')},${X.tgl}${r},${SS('B')},${X.cab}${r})`,v:kpor,s:7},
+      ckSel:{f:`IF(${X.cocok}${r}="","",ROUND(${X.kpor}${r}-(${kSum}),1))`,v:ck?Math.round((kpor-kt)*10)/10:'',s:7},
+      stt:{f:`IF(${X.sel}${r}="","",IF(${X.sel}${r}<0,"Kurang",IF(${X.sel}${r}>0,"Lebih","Sesuai")))`,v:sel==null?'':sel<0?'Kurang':sel>0?'Lebih':'Sesuai',s:3},
       cocok:{f:`IF(OR(${X.kpor}${r}=0,COUNTIFS(${KS('A')},${X.tgl}${r},${KS('B')},${X.cab}${r},${KS('K')},">0",${KS('J')},">=0")=0),"",IF(ABS(${X.kpor}${r}-(${kSum}))<0.5,"Cocok","Beda"))`,v:ck,s:3},
       mn:{f:`IF(AND(${EX}=1,${X.cocok}${r}="Cocok"),SUMIFS(${SS('Q')},${SS('A')},${X.tgl}${r},${SS('B')},${X.cab}${r},${SS('S')},"pcs")+SUMIFS(${KS('L')},${KS('A')},${X.tgl}${r},${KS('B')},${X.cab}${r}),SUMIFS(${SS('Q')},${SS('A')},${X.tgl}${r},${SS('B')},${X.cab}${r}))`,v:mn,s:5},
       mx:{f:`IF(AND(${EX}=1,${X.cocok}${r}="Cocok"),SUMIFS(${SS('R')},${SS('A')},${X.tgl}${r},${SS('B')},${X.cab}${r},${SS('S')},"pcs")+SUMIFS(${KS('L')},${KS('A')},${X.tgl}${r},${KS('B')},${X.cab}${r}),SUMIFS(${SS('R')},${SS('A')},${X.tgl}${r},${SS('B')},${X.cab}${r}))`,v:mx,s:5},
@@ -1104,7 +1111,7 @@ function buildLaporan(){
       lap:T(l?'Ya':'Belum'),mau:T(l?.mauHabis||''),cat:T([l?.catatan,...d.kirim.map(e=>e.catatan)].filter(Boolean).join('; '))};
     kuahs.forEach((p,i)=>{row['k'+i]={f:`SUMIFS(${KS('J')},${KS('A')},${X.tgl}${r},${KS('B')},${X.cab}${r},${KS('D')},"${p.nama.replace(/"/g,'')}")`,v:kq[i],s:6}});
     sh2.rows[r-1]=HC.map(([k])=>row[k]??null);
-    HR.push({t,c,pj,cash,qris,m,kel,jl,bs:kdj()?m:m-kel,bpcs,bpor,kpor,kq,mn,mx,sel,lap:!!l});r++}
+    HR.push({t,c,pj,cash,qris,m,kel,jl,bs:kdj()?m:m-kel,bpcs,bpor,kpor,kq,mn,mx,sel,lap:!!l,ck,ckSel:ck?Math.round((kpor-kt)*10)/10:0});r++}
   const dF=5,dL=Math.max(dF,r-1),dT=dL+1,hs=f=>HR.reduce((a,x)=>a+(+x[f]||0),0);
   const tots={cash:[hs('cash'),8],qris:[hs('qris'),8],masuk:[hs('m'),8],kel:[hs('kel'),8],bersih:[hs('bs'),8],jual:[hs('jl'),8],bpcs:[hs('bpcs'),9],bpor:[hs('bpor'),14],kpor:[hs('kpor'),14],mn:[hs('mn'),8],mx:[hs('mx'),8],sel:[hs('sel'),8]};
   kuahs.forEach((p,i)=>{tots['k'+i]=[HR.reduce((a,x)=>a+x.kq[i],0),9]});
@@ -1245,6 +1252,7 @@ function buildLaporan(){
   L2(satNm+' laku (porsi)',HT('bpor'),hs('bpor'),7,'Pcs dibagi isi per porsi');
   kuahs.forEach((p,i)=>L2(nmKuah(p)+' laku (porsi)',HT('k'+i),HR.reduce((a,x)=>a+x.kq[i],0),6,i===0?'Dari kuah yang terpakai (1 cup = 1 porsi)':''));
   L2('Cireng kuah laku menurut stok (porsi)',HT('kpor'),hs('kpor'),7,'Seharusnya sama dengan jumlah per jenis kuah di atas');
+  L2('Hari kuah tidak cocok dengan stok',`COUNTIF(${HS('cocok')},"Beda")`,HR.filter(x=>x.ck==='Beda').length,6,'Selisihnya per hari ada di sheet Harian, kolom Selisih kuah');
   L2('Nilai jual minimal',HT('mn'),hs('mn'),5,'Kalau cireng biasa semua laku per porsi');
   L2('Nilai jual maksimal',HT('mx'),hs('mx'),5,'Kalau cireng biasa semua laku satuan');
   L2('Hari setoran kurang',`COUNTIF(${HS('sel')},"<0")`,kurH.length,6,'Total jualan di bawah nilai jual minimal');
