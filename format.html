@@ -80,6 +80,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:8px 16px 40px}
     <li><b>Kuah &amp; perlengkapan wajib ditulis semua</b> di pengiriman awal dan laporan tutup: kuah keju, creamy, ricebowl, chili oil, tutup, sendok. Yang tidak dibawa tulis <b>0</b>, yang habis tulis <b>habis</b>. Di tambahan dan oper ditulis kalau ikut.</li>
     <li>Tulis <b>"Kuah keju"</b> lengkap, jangan cuma "Keju". "Keju" artinya varian cireng.</li>
     <li><b>1 porsi cireng kuah = 1 kuah + 1 ricebowl + 1 chili oil + 1 tutup + 1 sendok.</b> Pembeli tidak boleh diberi lebih apa pun.</li>
+    <li><b>1 porsi cireng bojot = 5 pcs cireng kuah tanpa kuah + 1 ricebowl + 1 chili oil + 1 tutup, tanpa sendok.</b> Bojot hanya dijual per porsi dan diambil dari stok cireng kuah. Yang laku ditulis di laporan tutup: <i>Cireng bojot laku 2 porsi</i>.</li>
     <li>Di pesan Pengiriman, bagian <b>"Sisa kemaren" selalu paling bawah</b>. Semua yang ditulis di bawahnya dianggap sisa.</li>
     <li>Memindahkan barang ke cabang lain: kirim pesan <b>Oper stok saat itu juga</b>, hanya selama lapak masih buka (<b>sampai 21.30</b>). Penerima tidak menulisnya sebagai tambahan.</li>
     <li><b>Satu laporan satu pesan.</b> Jangan digabung dengan obrolan lain.</li>
@@ -119,6 +120,9 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:8px 16px 40px}
   <p><b>1 porsi cireng kuah</b> (5 pcs) selalu memakai:</p>
   <ul class="rules"><li>1 kuah (kuah keju <b>atau</b> creamy)</li><li>1 ricebowl</li><li>1 chili oil</li><li>1 tutup</li><li>1 sendok</li></ul>
   <p>Pembeli <b>tidak boleh</b> diberi lebih. Jumlah yang terpakai dicek otomatis dan harus sama dengan porsi cireng kuah yang laku.</p>
+  <p><b>1 porsi cireng bojot</b> diambil dari stok cireng kuah (5 pcs, tanpa kuah) dan memakai:</p>
+  <ul class="rules"><li>1 ricebowl</li><li>1 chili oil</li><li>1 tutup</li><li><b>tanpa</b> kuah dan <b>tanpa</b> sendok</li></ul>
+  <p>Jadi kalau ada bojot yang laku, ricebowl, chili oil, dan tutup terpakai lebih banyak dari sendok. Itu wajar, asal bojotnya ditulis di laporan tutup.</p>
   <h3>Kapan ditulis</h3>
   <table>
     <tr><td>Pengiriman awal</td><td><b>Wajib semua</b> (yang tidak dibawa tulis 0)</td></tr>
@@ -336,12 +340,14 @@ Cireng kuah
 * Keju 22pcs
 Total 10porsi
 
+Cireng bojot laku 2 porsi
+
 Sisa lain-lain
 Kuah keju 11
 Creamy habis
-Ricebowl 11
-Chili oil 11
-Tutup 11
+Ricebowl 9
+Chili oil 9
+Tutup 9
 Sendok 11
 
 Yang mau habis
@@ -356,6 +362,7 @@ gak ada</pre>
     <li><b>Cash</b> = uang yang dipegang <b>setelah</b> dipakai untuk pengeluaran (misalnya uang makan). <b>Total</b> = cash + QRIS.</li>
     <li><b>Semua kategori cireng wajib ditulis</b>, walaupun habis. Contoh: <i>Cireng biasa habis</i>.</li>
     <li><b>Sisa lain-lain</b> = sisa kuah &amp; perlengkapan. <b>Keenam barang wajib ditulis</b>, yang habis tulis "habis". Contoh: <i>Creamy habis</i>.</li>
+    <li><b>Cireng bojot</b> yang laku ditulis satu baris sesudah sisa produk: <i>Cireng bojot laku 2 porsi</i>. Bojot memakai cireng kuah, jadi sisa cireng kuah tetap ditulis seperti biasa (yang masih ada). Kalau tidak ada bojot yang laku, baris ini tidak perlu ditulis.</li>
     <li>Cireng yang rusak atau dibuang ditulis di <b>Reject</b>, jangan dimasukkan ke sisa.</li>
     <li>Ada oper hari ini yang belum dilaporkan? Kirim dulu pesan <a href="#oper">Oper stok</a> sebelum laporan tutup.</li>
   </ul>
