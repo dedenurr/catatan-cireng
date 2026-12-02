@@ -124,6 +124,7 @@ textarea#wa{width:100%;min-height:260px;border:1px solid var(--line);border-radi
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
 @media(max-width:400px){.stp input{width:54px}.stp button{width:40px}.bar{grid-template-columns:minmax(78px,auto) minmax(50px,1fr) auto;font-size:13px}th,td{padding:7px 4px}}
 </style>
+<meta name="robots" content="noindex, nofollow">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#b8321a">
 <link rel="icon" href="icon-192.png">
@@ -182,7 +183,7 @@ function parseQty(raw){
   return {pcs,porsi,habis,name};
 }
 const RX_DATE=/(\d{1,2})\s*[\/\-.]\s*(\d{1,2})\s*[\/\-.]\s*(\d{2,4})/;
-/* awalan pesan WA kalau beberapa pesan disalin sekaligus, mis. "[20.15, 30/11/2026] Bintang: " */
+/* awalan pesan WA kalau beberapa pesan disalin sekaligus, mis. "[20.15, 30/11/2026] Nama: " */
 const RX_PRE=/^\s*\[([^\]]{5,30})\]\s*([^:\n]{1,40}):\s?/;
 function splitWA(text){
   const lines=String(text).split(/\r?\n/),idx=[];lines.forEach((l,i)=>{if(RX_PRE.test(l))idx.push(i)});
@@ -431,12 +432,12 @@ return {build,col};
 const DAY=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
 const BLN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
 const PEDAS='aym pdes, aym pedas, ayam pdes, aym pds, ayam pds, pdes, pds, pedas',ORI='aym ori, ayam original, ori, original';
-const DEF={cabang:[{id:'kp',nama:'Kp',lengkap:'Karangpawitan',alias:'krpwtn'},{id:'tamanibu',nama:'Taman Ibu',lengkap:'',alias:'tmn ibu'},{id:'unsika',nama:'Unsika',lengkap:'',alias:''},{id:'koramil',nama:'Koramil',lengkap:'',alias:''},{id:'maja',nama:'Maja',lengkap:'',alias:''}],
-karyawan:[{id:'nurul',nama:'Nurul',cadangan:false},{id:'pani',nama:'Pani',cadangan:false},{id:'bintang',nama:'Bintang',cadangan:false},{id:'kia',nama:'Kia',cadangan:false},{id:'intan',nama:'Intan',cadangan:false},{id:'salamah',nama:'Salamah',cadangan:true}],
-kat:[{id:'biasa',nama:'Cireng biasa',isi:4,harga:11000,satuan:true,hargaSatuan:3000,pakaiKuah:false,hpp:2125,varian:[{id:'pedas',nama:'Ayam pedas',alias:PEDAS},{id:'ori',nama:'Ayam ori',alias:ORI},{id:'jando',nama:'Jando',alias:''},{id:'ati',nama:'Ati',alias:''},{id:'keju',nama:'Keju',alias:''}]},
-{id:'kuah',nama:'Cireng kuah',isi:5,harga:0,satuan:false,hargaSatuan:0,pakaiKuah:true,hpp:1900,varian:[{id:'pedas',nama:'Ayam pedas',alias:PEDAS},{id:'ori',nama:'Ayam ori',alias:ORI},{id:'jando',nama:'Jando',alias:''},{id:'ati',nama:'Ati',alias:''},{id:'keju',nama:'Keju',alias:''}]}],
-perl:[{id:'kuahkeju',nama:'Kuah keju',alias:'saus keju',harga:15000,hppPcs:2300},{id:'creamy',nama:'Creamy',alias:'kuah creamy',harga:12000,hppPcs:1900},{id:'ricebowl',nama:'Ricebowl',alias:'rice bowl, ricbowl, rice bol',harga:0,perPorsi:true},{id:'chilioil',nama:'Chili oil',alias:'chilioil, chili oil, cili oil, chilli oil',harga:0,perPorsi:true},{id:'tutup',nama:'Tutup',alias:'',harga:0,perPorsi:true},{id:'sendok',nama:'Sendok',alias:'',harga:0,perPorsi:true}]};
-const SAMPLE=[{"id":"laporan_kp_2026-11-29","jenis":"laporan","tanggal":"2026-11-29","cabang":"kp","waktu":"2026-11-29T14:00:00.000Z","contoh":true,"items":{"biasa:keju":12,"biasa:ori":7,"kuah:ori":8,"kuah:pedas":7},"sisaAwal":{},"perl":{"ricebowl":3,"chilioil":3,"tutup":3,"sendok":3,"creamy":0,"kuahkeju":3},"cash":185000,"qris":155000,"pengeluaran":[{"nama":"Makan","jumlah":15000},{"nama":"Minyak","jumlah":40000}],"mauHabis":"","reject":{},"catatan":"","penjaga":"bintang"},{"id":"kirim_kp_2026-11-30","jenis":"kirim","tanggal":"2026-11-30","cabang":"kp","waktu":"2026-11-30T00:00:00.000Z","contoh":true,"items":{"biasa:pedas":20,"biasa:ori":8,"biasa:jando":16,"biasa:ati":4,"kuah:keju":45,"kuah:ori":50,"kuah:pedas":50,"kuah:jando":50},"sisaAwal":{"biasa:keju":12,"biasa:ori":7,"kuah:ori":8,"kuah:pedas":7},"perl":{"kuahkeju":25,"creamy":17},"cash":0,"qris":0,"pengeluaran":[],"mauHabis":"","reject":{},"catatan":"","penjaga":"bintang"},{"id":"update_kp_2026-11-30_contoh1","jenis":"update","tanggal":"2026-11-30","cabang":"kp","waktu":"2026-11-30T08:30:00.000Z","contoh":true,"items":{"biasa:pedas":2,"biasa:ati":3,"biasa:keju":1,"biasa:jando":3,"biasa:ori":11},"sisaAwal":{},"perl":{},"cash":0,"qris":0,"pengeluaran":[],"mauHabis":"","reject":{},"catatan":"","penjaga":"bintang"},{"id":"tambah_kp_2026-11-30_contoh1","jenis":"tambah","tanggal":"2026-11-30","cabang":"kp","waktu":"2026-11-30T09:00:00.000Z","contoh":true,"items":{"kuah:pedas":35,"kuah:jando":20,"kuah:keju":25,"kuah:ori":15,"biasa:ati":4,"biasa:pedas":16,"biasa:jando":8,"kuah:ati":5},"sisaAwal":{},"perl":{},"cash":0,"qris":0,"pengeluaran":[],"mauHabis":"","reject":{},"catatan":"","penjaga":"bintang"}];
+const DEF={cabang:[{id:'cabang1',nama:'Cabang 1',lengkap:'',alias:''}],
+karyawan:[{id:'karyawan1',nama:'Karyawan 1',cadangan:false}],
+kat:[{id:'biasa',nama:'Cireng biasa',isi:4,harga:11000,satuan:true,hargaSatuan:3000,pakaiKuah:false,hpp:0,varian:[{id:'pedas',nama:'Ayam pedas',alias:PEDAS},{id:'ori',nama:'Ayam ori',alias:ORI},{id:'jando',nama:'Jando',alias:''},{id:'ati',nama:'Ati',alias:''},{id:'keju',nama:'Keju',alias:''}]},
+{id:'kuah',nama:'Cireng kuah',isi:5,harga:0,satuan:false,hargaSatuan:0,pakaiKuah:true,hpp:0,varian:[{id:'pedas',nama:'Ayam pedas',alias:PEDAS},{id:'ori',nama:'Ayam ori',alias:ORI},{id:'jando',nama:'Jando',alias:''},{id:'ati',nama:'Ati',alias:''},{id:'keju',nama:'Keju',alias:''}]}],
+perl:[{id:'kuahkeju',nama:'Kuah keju',alias:'saus keju',harga:15000,hppPcs:0},{id:'creamy',nama:'Creamy',alias:'kuah creamy',harga:12000,hppPcs:0},{id:'ricebowl',nama:'Ricebowl',alias:'rice bowl, ricbowl, rice bol',harga:0,perPorsi:true},{id:'chilioil',nama:'Chili oil',alias:'chilioil, chili oil, cili oil, chilli oil',harga:0,perPorsi:true},{id:'tutup',nama:'Tutup',alias:'',harga:0,perPorsi:true},{id:'sendok',nama:'Sendok',alias:'',harga:0,perPorsi:true}]};
+const SAMPLE=[{"id":"laporan_cabang1_2026-11-29","jenis":"laporan","tanggal":"2026-11-29","cabang":"cabang1","waktu":"2026-11-29T14:00:00.000Z","contoh":true,"items":{"biasa:keju":12,"biasa:ori":7,"kuah:ori":8,"kuah:pedas":7},"sisaAwal":{},"perl":{"ricebowl":3,"chilioil":3,"tutup":3,"sendok":3,"creamy":0,"kuahkeju":3},"cash":185000,"qris":155000,"pengeluaran":[{"nama":"Makan","jumlah":15000},{"nama":"Minyak","jumlah":40000}],"mauHabis":"","reject":{},"catatan":"","penjaga":"karyawan1"},{"id":"kirim_cabang1_2026-11-30","jenis":"kirim","tanggal":"2026-11-30","cabang":"cabang1","waktu":"2026-11-30T00:00:00.000Z","contoh":true,"items":{"biasa:pedas":20,"biasa:ori":8,"biasa:jando":16,"biasa:ati":4,"kuah:keju":45,"kuah:ori":50,"kuah:pedas":50,"kuah:jando":50},"sisaAwal":{"biasa:keju":12,"biasa:ori":7,"kuah:ori":8,"kuah:pedas":7},"perl":{"kuahkeju":25,"creamy":17},"cash":0,"qris":0,"pengeluaran":[],"mauHabis":"","reject":{},"catatan":"","penjaga":"karyawan1"},{"id":"update_cabang1_2026-11-30_contoh1","jenis":"update","tanggal":"2026-11-30","cabang":"cabang1","waktu":"2026-11-30T08:30:00.000Z","contoh":true,"items":{"biasa:pedas":2,"biasa:ati":3,"biasa:keju":1,"biasa:jando":3,"biasa:ori":11},"sisaAwal":{},"perl":{},"cash":0,"qris":0,"pengeluaran":[],"mauHabis":"","reject":{},"catatan":"","penjaga":"karyawan1"},{"id":"tambah_cabang1_2026-11-30_contoh1","jenis":"tambah","tanggal":"2026-11-30","cabang":"cabang1","waktu":"2026-11-30T09:00:00.000Z","contoh":true,"items":{"kuah:pedas":35,"kuah:jando":20,"kuah:keju":25,"kuah:ori":15,"biasa:ati":4,"biasa:pedas":16,"biasa:jando":8,"kuah:ati":5},"sisaAwal":{},"perl":{},"cash":0,"qris":0,"pengeluaran":[],"mauHabis":"","reject":{},"catatan":"","penjaga":"karyawan1"}];
 const TITLE={kirim:'Pengiriman awal',update:'Update sisa',tambah:'Tambah stok',laporan:'Laporan tutup',oper:'Oper stok',terima:'Terima oper'};
 const OPJ=['oper','terima'];
 const STEPS=[['kirim','Pengiriman awal','Produk yang dibawa ke cabang'],['update','Update sisa','Hitungan stok dari cabang'],['tambah','Tambah stok','Kiriman tambahan'],['laporan','Laporan tutup','Pendapatan, pengeluaran, dan sisa']];
@@ -503,7 +504,7 @@ function ringkas(m){const r=CFG.kat.map(k=>{const t=katPcs(m,k);return t?(pp(k)?
 const keluarOf=e=>(e?.pengeluaran||[]).reduce((a,p)=>a+(+p.jumlah||0),0);
 const masukOf=e=>(+e?.cash||0)+(+e?.qris||0);
 /* pengeluaran diambil dari uang jualan: cash yang dilaporkan sudah dipotong, jadi total jualan = cash + QRIS + pengeluaran */
-const APPVER='2 Des 2026 · selisih setoran plus/minus';
+const APPVER='2 Des 2026 · PIN & tanpa data bawaan';
 const kdj=()=>CFG.kelDariJualan!==false;
 const jualOf=e=>masukOf(e)+(kdj()?keluarOf(e):0);
 const bersihOf=e=>kdj()?masukOf(e):masukOf(e)-keluarOf(e);
@@ -697,7 +698,7 @@ function vBiaya(){const B=S.B,opt=(l,v)=>l.map(([id,nm])=>`<option value="${esc(
   <div class="card"><p class="mute" style="margin-bottom:10px">Untuk biaya yang tidak ada di chat karyawan, mis. iuran, sewa, atau belanja besar. Satu pembayaran dicatat satu kali. Gaji karyawan hanya dicatat pemilik atau akuntan.</p>
   <label class="f">Tanggal dibayar<input type="date" data-b="tanggal" value="${esc(B.tanggal)}"></label>
   <div class="two"><label class="f">Cabang<select data-b="cabang">${opt(CFG.cabang.map(c=>[c.id,c.nama]),B.cabang)}</select></label><label class="f">Jenis<select data-b="kategori">${opt(BKAT.map(x=>[x,x]),B.kategori)}</select></label></div>
-  <label class="f">Keterangan<input data-b="nama" value="${esc(B.nama)}" placeholder="mis. Gaji Nurul bulan Oktober"></label>
+  <label class="f">Keterangan<input data-b="nama" value="${esc(B.nama)}" placeholder="mis. Gaji karyawan bulan Oktober"></label>
   <label class="f">Jumlah (Rp)<input inputmode="numeric" data-b="jumlah" value="${+B.jumlah||''}" placeholder="0"></label></div></main>
   <div class="savebar"><div class="wrap">${B.id&&E[B.id]?'<button class="btn ghost" data-act="bdel" style="flex:0 0 auto">Hapus</button>':''}<button class="btn" data-act="bsave">Simpan</button></div></div>`}
 async function saveBiaya(){if(readOnly)return toast('Akunmu hanya bisa melihat.');const B=S.B;if(!B)return;
@@ -1380,6 +1381,7 @@ function vAtur(){
   <section class="card"><h3>Jam tutup lapak</h3><label class="f">Jam tutup (mis. 21:30)<input data-c="jamTutup" value="${esc(C.jamTutup||'21:30')}" inputmode="numeric"></label><p class="mute">Oper stok yang dikirim lewat jam ini diberi peringatan, karena oper hanya boleh selama lapak masih buka.</p></section>
   <section class="card"><h3>Pengeluaran cabang</h3><label class="ck"><input type="checkbox" data-c="kelDariJualan" ${C.kelDariJualan!==false?'checked':''}> Pengeluaran (mis. uang makan) diambil dari uang jualan</label><p class="mute">Dicentang: cash yang dilaporkan sudah dipotong pengeluaran, jadi total jualan = cash + QRIS + pengeluaran, dan bersih = cash + QRIS. Tidak dicentang: bersih = cash + QRIS − pengeluaran.</p></section>
   <section class="card"><h3>Saldo awal kas per cabang</h3><p class="mute">Diisi sekali saja: saldo kas sebelum transaksi di tanggal yang dipilih (mis. sisa saldo akhir bulan lalu, tanggal 1). Sesudahnya saldo dihitung sendiri dari laporan, pembelian ke PH, dan biaya lain. Dipakai di Rekap dan sheet Perubahan modal.</p>${C.cabang.map((c,i)=>`<div class="two" style="margin-top:8px"><label class="f">${esc(c.nama||'Cabang baru')} · saldo awal (Rp)<input inputmode="numeric" data-c="cabang.${i}.saldoAwal" value="${+c.saldoAwal||''}" placeholder="belum diisi"></label><label class="f">Mulai tanggal<input type="date" data-c="cabang.${i}.saldoTgl" value="${esc(c.saldoTgl||'')}"></label></div>`).join('')}</section>
+  ${PINH?`<section class="card"><h3>PIN aplikasi</h3><p class="mute">PIN dipasang di aplikasinya dan sama untuk semua HP. Untuk mengganti PIN, aplikasinya perlu diperbarui.</p><label class="ck"><input type="checkbox" id="pinTiapCb" ${pinTiap()?'checked':''}> Minta PIN setiap kali aplikasi dibuka di HP ini</label><button class="btn ghost sm" data-act="pinkunci" style="margin-top:8px">Kunci sekarang</button></section>`:''}
   <section class="card"><h3>Perubahan harga</h3><p class="mute">Kalau harga jual atau harga beli dari PH berubah, cukup ganti angkanya di atas lalu Simpan. Aplikasi akan menanyakan mulai tanggal berapa harga baru berlaku. Harga lama tetap dipakai untuk tanggal sebelumnya, jadi laporan bulan lalu tidak ikut berubah.</p>
   ${(C.riwayat||[]).length?(C.riwayat||[]).map((r,i)=>({r,i})).sort((x,y)=>x.r.key<y.r.key?-1:x.r.key>y.r.key?1:x.r.sampai<y.r.sampai?-1:1).map(({r,i})=>`<div class="ent"><span>${esc(hNama(r.key))}: <b>${esc(rp(r.nilai))}</b> sampai ${esc(tglPdk(r.sampai)+' '+r.sampai.slice(0,4))}</span>${readOnly?'':`<button class="btn sm ghost" data-act="rmhist" data-i="${i}">Hapus</button>`}</div>`).join(''):'<p class="mute" style="margin-top:6px">Belum ada perubahan harga.</p>'}</section>
   ${S.hUbah?`<div class="warn" id="hPanel"><b>Harga berubah</b><ul>${S.hUbah.chg.map(x=>`<li>${esc(hNama(x.key))}: ${esc(rp(x.lama))} → ${esc(rp(x.baru))}</li>`).join('')}</ul><label class="f" style="margin-top:8px">Harga baru berlaku mulai tanggal<input type="date" id="hTgl" value="${esc(S.hUbah.tgl)}"></label><div>Sebelum tanggal ini tetap memakai harga lama.</div><div class="gap"><button class="btn" data-act="hok">Simpan, berlaku mulai tanggal ini</button><button class="btn ghost" data-act="hkoreksi">Ini salah ketik, pakai untuk semua tanggal</button><button class="btn ghost" data-act="hbatal">Batal</button></div></div>`:''}
@@ -1492,7 +1494,8 @@ function updHints(map,key){const k=CFG.kat.find(x=>key.startsWith(x.id+':'));if(
 function updMoney(){const a=$('#totMasuk'),b=$('#totKeluar');if(a)a.textContent='Total '+rp(masukOf(S.F));if(b)b.textContent='Total '+rp(keluarOf(S.F))}
 function setC(path,val){const p=path.split('.');let o=S.C;for(let i=0;i<p.length-1;i++)o=o[p[i]];o[p[p.length-1]]=val}
 
-document.addEventListener('change',ev=>{const t=ev.target;if(t.id==='restoreFile'&&t.files&&t.files[0]){const fr=new FileReader();fr.onload=()=>{try{const d=JSON.parse(fr.result);if(d.app!=='catatan-cireng'||!Array.isArray(d.E))throw 0;d.E=d.E.filter(e=>e&&typeof e.id==='string'&&typeof e.jenis==='string'&&/^[A-Za-z0-9_\-.:@+~]+$/.test(e.id));S.restore={n:d.E.length,tgl:d.dibuat?tglWA(isoD(new Date(d.dibuat))):'?',data:d};S.keepY=true;render()}catch(e){toast('File ini bukan cadangan Catatan Cireng')}};fr.readAsText(t.files[0]);t.value='';return}if(t.id==='rkSel'){S.rk=t.value;const td=today();if(S.rk==='tgl'&&!S.rkTgl)S.rkTgl=td;if(S.rk==='bln'&&!S.rkBln)S.rkBln=td.slice(0,7);if(S.rk==='rentang'){S.rkDari=S.rkDari||addDays(td,-6);S.rkSampai=S.rkSampai||td}render();return}
+document.addEventListener('change',ev=>{const t=ev.target;if(t.id==='restoreFile'&&t.files&&t.files[0]){const fr=new FileReader();fr.onload=()=>{try{const d=JSON.parse(fr.result);if(d.app!=='catatan-cireng'||!Array.isArray(d.E))throw 0;d.E=d.E.filter(e=>e&&typeof e.id==='string'&&typeof e.jenis==='string'&&/^[A-Za-z0-9_\-.:@+~]+$/.test(e.id));S.restore={n:d.E.length,tgl:d.dibuat?tglWA(isoD(new Date(d.dibuat))):'?',data:d};S.keepY=true;render()}catch(e){toast('File ini bukan cadangan Catatan Cireng')}};fr.readAsText(t.files[0]);t.value='';return}if(t.id==='pinTiapCb'){try{localStorage.setItem(PINT,t.checked?'1':'0');if(t.checked){sessionStorage.setItem(PINK,PINH);localStorage.removeItem(PINK)}else localStorage.setItem(PINK,PINH)}catch(e){}toast(t.checked?'PIN akan diminta setiap kali aplikasi dibuka':'PIN cukup sekali di HP ini');return}
+if(t.id==='rkSel'){S.rk=t.value;const td=today();if(S.rk==='tgl'&&!S.rkTgl)S.rkTgl=td;if(S.rk==='bln'&&!S.rkBln)S.rkBln=td.slice(0,7);if(S.rk==='rentang'){S.rkDari=S.rkDari||addDays(td,-6);S.rkSampai=S.rkSampai||td}render();return}
 if(t.id==='rkCabSel'){S.rkCab=t.value;render();return}
 if(t.id==='rkBln'){S.rkBln=t.value;render();return}
 if((t.id==='rkTgl'||t.id==='rkDari'||t.id==='rkSampai')&&t.value){S[t.id]=t.value;if(S.rkDari&&S.rkSampai&&S.rkDari>S.rkSampai)[S.rkDari,S.rkSampai]=[S.rkSampai,S.rkDari];render();return}
@@ -1556,6 +1559,8 @@ document.addEventListener('click',async ev=>{
   if(a==='clearwa'){S.wa='';render();return}
   if(a==='addcab'){S.C.cabang.push({id:'',baru:true,nama:'',lengkap:'',alias:''});S.keepY=true;render();return}
   if(a==='rmcab'){S.C.cabang.splice(+t.dataset.i,1);S.keepY=true;render();return}
+  if(a==='pin'){pinTry();return}
+  if(a==='pinkunci'){try{localStorage.removeItem(PINK);sessionStorage.removeItem(PINK)}catch(e){}location.reload();return}
   if(a==='hbatal'){S.hUbah=null;S.keepY=true;render();return}
   if(a==='rmhist'){S.C.riwayat.splice(+t.dataset.i,1);S.keepY=true;render();toast('Tekan Simpan pengaturan supaya tersimpan');return}
   if(a==='savecfg'||a==='hok'||a==='hkoreksi'){const C=S.C;C.cabang=C.cabang.filter(c=>String(c.nama).trim());for(const c of C.cabang)if(c.baru||!c.id){let b=nrm(c.nama).replace(/ /g,'')||'cabang',id=b,i=2;while(C.cabang.some(x=>x!==c&&x.id===id))id=b+i++;c.id=id;delete c.baru}
@@ -1579,7 +1584,18 @@ document.addEventListener('click',async ev=>{
   if(a==='rmsample'){try{for(const e of Object.values(E).filter(e=>e.contoh))await del(e.id)}catch(err){return writeErr(err)}S.C=clone(CFG);render();toast('Data contoh dihapus');return}
 });
 
+/* PIN masuk (versi web): hash PIN ditanam saat build; kosong = tanpa PIN */
+const PINH='b78e5ad483713ce1f29dfe978bc2ccd07fa06f5894e6f578529d87e8d9848dd6',PINK='cireng-pin-ok',PINT='cireng-pin-tiap';let pinSalah=0,pinTunggu=0;
+function pinTiap(){try{return localStorage.getItem(PINT)==='1'}catch(e){return false}}
+function pinOk(){if(!PINH)return true;try{return(pinTiap()?sessionStorage.getItem(PINK):localStorage.getItem(PINK))===PINH}catch(e){return false}}
+async function sha256(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function showPin(msg){$('#nav').style.display='none';$('#app').innerHTML=`<main><div class="card" style="text-align:center;margin-top:48px"><h2>Catatan Cireng</h2><p class="mute">Masukkan PIN untuk membuka catatan.</p><input id="pinIn" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="PIN" style="text-align:center;font-size:24px;letter-spacing:8px;margin-top:14px"><div style="min-height:22px;color:var(--chili);margin-top:8px">${esc(msg||'')}</div><button class="btn wide" data-act="pin" style="margin-top:8px">Buka</button></div></main>`;const el=$('#pinIn');if(el)el.focus()}
+async function pinTry(){const el=$('#pinIn');if(!el)return;if(Date.now()<pinTunggu)return showPin('Terlalu banyak salah. Tunggu '+Math.ceil((pinTunggu-Date.now())/1000)+' detik lagi.');
+  let h='';try{h=await sha256('catatan-cireng|'+el.value.trim())}catch(e){return showPin('Browser ini tidak bisa memeriksa PIN')}
+  if(h===PINH){try{(pinTiap()?sessionStorage:localStorage).setItem(PINK,PINH)}catch(e){}$('#nav').style.display='';init();return}
+  pinSalah++;if(pinSalah>=5){pinSalah=0;pinTunggu=Date.now()+30000}showPin('PIN salah')}
 async function init(){
+  if(!pinOk())return showPin();
   try{if(location.hash==='#panduan')S.view='panduan';else if(!localStorage.getItem('cireng-panduan'))S.view='panduan';localStorage.setItem('cireng-panduan','1')}catch(e){}
   render();
   const c=window.claude;
@@ -1591,6 +1607,7 @@ async function init(){
     try{const u=await c.use('user');if(u&&typeof u.can==='function'){const w=await u.can('data.write');if(w===false){readOnly=true;soft()}}}catch(e){}
   }else{loadLocal();ready=true;S.cab=CFG.cabang.some(x=>x.id===S.cab)?S.cab:CFG.cabang[0].id;render()}
 }
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='pinIn'){e.preventDefault();pinTry()}});
 window.addEventListener('hashchange',()=>{if(location.hash==='#panduan'&&S.view!=='panduan'){S.view='panduan';render()}});
 init();
 try{if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
