@@ -424,9 +424,9 @@ const BLN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','De
 const PEDAS='aym pdes, aym pedas, ayam pdes, aym pds, ayam pds, pdes, pds, pedas',ORI='aym ori, ayam original, ori, original';
 const DEF={cabang:[{id:'kp',nama:'Kp',lengkap:'Karangpawitan',alias:'krpwtn'},{id:'tamanibu',nama:'Taman Ibu',lengkap:'',alias:'tmn ibu'},{id:'unsika',nama:'Unsika',lengkap:'',alias:''},{id:'koramil',nama:'Koramil',lengkap:'',alias:''},{id:'maja',nama:'Maja',lengkap:'',alias:''}],
 karyawan:[{id:'nurul',nama:'Nurul',cadangan:false},{id:'pani',nama:'Pani',cadangan:false},{id:'bintang',nama:'Bintang',cadangan:false},{id:'kia',nama:'Kia',cadangan:false},{id:'intan',nama:'Intan',cadangan:false},{id:'salamah',nama:'Salamah',cadangan:true}],
-kat:[{id:'biasa',nama:'Cireng biasa',isi:4,harga:11000,satuan:true,hargaSatuan:3000,pakaiKuah:false,varian:[{id:'pedas',nama:'Ayam pedas',alias:PEDAS},{id:'ori',nama:'Ayam ori',alias:ORI},{id:'jando',nama:'Jando',alias:''},{id:'ati',nama:'Ati',alias:''},{id:'keju',nama:'Keju',alias:''}]},
-{id:'kuah',nama:'Cireng kuah',isi:5,harga:0,satuan:false,hargaSatuan:0,pakaiKuah:true,varian:[{id:'pedas',nama:'Ayam pedas',alias:PEDAS},{id:'ori',nama:'Ayam ori',alias:ORI},{id:'jando',nama:'Jando',alias:''},{id:'ati',nama:'Ati',alias:''},{id:'keju',nama:'Keju',alias:''}]}],
-perl:[{id:'kuahkeju',nama:'Kuah keju',alias:'saus keju',harga:15000},{id:'creamy',nama:'Creamy',alias:'kuah creamy',harga:12000},{id:'ricebowl',nama:'Ricebowl',alias:'rice bowl, ricbowl, rice bol',harga:0,perPorsi:true},{id:'chilioil',nama:'Chili oil',alias:'chilioil, chili oil, cili oil, chilli oil',harga:0,perPorsi:true},{id:'tutup',nama:'Tutup',alias:'',harga:0,perPorsi:true},{id:'sendok',nama:'Sendok',alias:'',harga:0,perPorsi:true}]};
+kat:[{id:'biasa',nama:'Cireng biasa',isi:4,harga:11000,satuan:true,hargaSatuan:3000,pakaiKuah:false,hpp:2125,varian:[{id:'pedas',nama:'Ayam pedas',alias:PEDAS},{id:'ori',nama:'Ayam ori',alias:ORI},{id:'jando',nama:'Jando',alias:''},{id:'ati',nama:'Ati',alias:''},{id:'keju',nama:'Keju',alias:''}]},
+{id:'kuah',nama:'Cireng kuah',isi:5,harga:0,satuan:false,hargaSatuan:0,pakaiKuah:true,hpp:1900,varian:[{id:'pedas',nama:'Ayam pedas',alias:PEDAS},{id:'ori',nama:'Ayam ori',alias:ORI},{id:'jando',nama:'Jando',alias:''},{id:'ati',nama:'Ati',alias:''},{id:'keju',nama:'Keju',alias:''}]}],
+perl:[{id:'kuahkeju',nama:'Kuah keju',alias:'saus keju',harga:15000,hppPcs:2300},{id:'creamy',nama:'Creamy',alias:'kuah creamy',harga:12000,hppPcs:1900},{id:'ricebowl',nama:'Ricebowl',alias:'rice bowl, ricbowl, rice bol',harga:0,perPorsi:true},{id:'chilioil',nama:'Chili oil',alias:'chilioil, chili oil, cili oil, chilli oil',harga:0,perPorsi:true},{id:'tutup',nama:'Tutup',alias:'',harga:0,perPorsi:true},{id:'sendok',nama:'Sendok',alias:'',harga:0,perPorsi:true}]};
 const SAMPLE=[{"id":"laporan_kp_2026-11-29","jenis":"laporan","tanggal":"2026-11-29","cabang":"kp","waktu":"2026-11-29T14:00:00.000Z","contoh":true,"items":{"biasa:keju":12,"biasa:ori":7,"kuah:ori":8,"kuah:pedas":7},"sisaAwal":{},"perl":{"ricebowl":3,"chilioil":3,"tutup":3,"sendok":3,"creamy":0,"kuahkeju":3},"cash":185000,"qris":155000,"pengeluaran":[{"nama":"Makan","jumlah":15000},{"nama":"Minyak","jumlah":40000}],"mauHabis":"","reject":{},"catatan":"","penjaga":"bintang"},{"id":"kirim_kp_2026-11-30","jenis":"kirim","tanggal":"2026-11-30","cabang":"kp","waktu":"2026-11-30T00:00:00.000Z","contoh":true,"items":{"biasa:pedas":20,"biasa:ori":8,"biasa:jando":16,"biasa:ati":4,"kuah:keju":45,"kuah:ori":50,"kuah:pedas":50,"kuah:jando":50},"sisaAwal":{"biasa:keju":12,"biasa:ori":7,"kuah:ori":8,"kuah:pedas":7},"perl":{"kuahkeju":25,"creamy":17},"cash":0,"qris":0,"pengeluaran":[],"mauHabis":"","reject":{},"catatan":"","penjaga":"bintang"},{"id":"update_kp_2026-11-30_contoh1","jenis":"update","tanggal":"2026-11-30","cabang":"kp","waktu":"2026-11-30T08:30:00.000Z","contoh":true,"items":{"biasa:pedas":2,"biasa:ati":3,"biasa:keju":1,"biasa:jando":3,"biasa:ori":11},"sisaAwal":{},"perl":{},"cash":0,"qris":0,"pengeluaran":[],"mauHabis":"","reject":{},"catatan":"","penjaga":"bintang"},{"id":"tambah_kp_2026-11-30_contoh1","jenis":"tambah","tanggal":"2026-11-30","cabang":"kp","waktu":"2026-11-30T09:00:00.000Z","contoh":true,"items":{"kuah:pedas":35,"kuah:jando":20,"kuah:keju":25,"kuah:ori":15,"biasa:ati":4,"biasa:pedas":16,"biasa:jando":8,"kuah:ati":5},"sisaAwal":{},"perl":{},"cash":0,"qris":0,"pengeluaran":[],"mauHabis":"","reject":{},"catatan":"","penjaga":"bintang"}];
 const TITLE={kirim:'Pengiriman awal',update:'Update sisa',tambah:'Tambah stok',laporan:'Laporan tutup',oper:'Oper stok',terima:'Terima oper'};
 const OPJ=['oper','terima'];
@@ -466,6 +466,8 @@ function fixCfg(d){const c=clone(DEF);if(d&&Array.isArray(d.cabang)&&d.cabang.le
   if(!(d&&d.ver>=2)){const kq=c.kat.find(k=>k.id==='kuah'),df=DEF.kat.find(k=>k.id==='kuah');if(kq&&df&&kq.varian.some(v=>v.id==='campur')&&!kq.varian.some(v=>v.id==='ati'))kq.varian=clone(df.varian)}c.ver=2;
   if(d&&Array.isArray(d.perl))c.perl=d.perl.map(p=>p.harga!==undefined?p:{...p,harga:(DEF.perl.find(x=>x.id===p.id)||{harga:0}).harga});
   for(const p of c.perl)if(p.perPorsi===undefined)p.perPorsi=!!(DEF.perl.find(x=>x.id===p.id)||{}).perPorsi;
+  for(const p of c.perl)if(p.hppPcs===undefined)p.hppPcs=+(DEF.perl.find(x=>x.id===p.id)||{}).hppPcs||0;
+  for(const k of c.kat)if(k.hpp===undefined)k.hpp=+(DEF.kat.find(x=>x.id===k.id)||{}).hpp||0;
   const mergeA=(o,df)=>{if(!df)return;const a=new Set(String(o.alias||'').split(',').map(x=>x.trim()).filter(Boolean));String(df.alias||'').split(',').map(x=>x.trim()).filter(Boolean).forEach(x=>a.add(x));o.alias=[...a].join(', ')};
   for(const k of c.kat){const dk=DEF.kat.find(x=>x.id===k.id);if(dk)for(const v of k.varian)mergeA(v,dk.varian.find(x=>x.id===v.id))}for(const p of c.perl)mergeA(p,DEF.perl.find(x=>x.id===p.id));
   c.kelDariJualan=!(d&&d.kelDariJualan===false);
@@ -491,7 +493,7 @@ function ringkas(m){const r=CFG.kat.map(k=>{const t=katPcs(m,k);return t?(pp(k)?
 const keluarOf=e=>(e?.pengeluaran||[]).reduce((a,p)=>a+(+p.jumlah||0),0);
 const masukOf=e=>(+e?.cash||0)+(+e?.qris||0);
 /* pengeluaran diambil dari uang jualan: cash yang dilaporkan sudah dipotong, jadi total jualan = cash + QRIS + pengeluaran */
-const APPVER='1 Des 2026 · reject satu baris';
+const APPVER='2 Des 2026 · laba rugi & aturan pembukuan';
 const kdj=()=>CFG.kelDariJualan!==false;
 const jualOf=e=>masukOf(e)+(kdj()?keluarOf(e):0);
 const bersihOf=e=>kdj()?masukOf(e):masukOf(e)-keluarOf(e);
@@ -516,7 +518,7 @@ function operGroups(tgl){
   return Object.values(g).sort((a,b)=>a.key<b.key?-1:1);
 }
 function dayData(tgl,c){
-  const es=Object.values(E).filter(e=>e.cabang===c&&e.tanggal===tgl&&!OPJ.includes(e.jenis)&&e.jenis!=='pilih');
+  const es=Object.values(E).filter(e=>e.cabang===c&&e.tanggal===tgl&&!OPJ.includes(e.jenis)&&e.jenis!=='pilih'&&e.jenis!=='biaya');
   const og=operGroups(tgl).filter(x=>x.asal===c||x.tujuan===c),ogIn=og.filter(x=>x.tujuan===c),ogOut=og.filter(x=>x.asal===c);
   const opIn=sum(ogIn.map(x=>x.I)),opOut=sum(ogOut.map(x=>x.I)),opInP=sum(ogIn.map(x=>x.P)),opOutP=sum(ogOut.map(x=>x.P)),opEs=og.flatMap(x=>[...x.kirim,...x.terima]);
   const byW=(a,b)=>(a.waktu||'')<(b.waktu||'')?-1:1;
@@ -598,6 +600,32 @@ function nilaiDay(tgl,c,d){
   return{...v,exact:false};
 }
 
+/* penjualan & pembelian ke PH per produk, cara rekap manual: cireng biasa = paket + satuan, cireng kuah dibagi per jenis kuah menurut kuah yang terpakai.
+   Pembelian ke PH = cireng terjual × harga beli per pcs (sisa kemarin dibayar saat terjual, reject tidak dihitung). */
+function produkHari(t,c,d){
+  if(!d||!d.lap||!d.terjual)return null;
+  const rows=[],kp=kuahPakai(t,c,d),kq=kuahList(),kMin=kq.length?Math.min(...kq.map(p=>+p.harga)):0;
+  for(const k of CFG.kat){const isi=+k.isi||0,pcs=Math.max(0,katPcs(d.terjual,k));if(!pcs)continue;
+    if(!k.pakaiKuah){const paket=isi>0?(k.satuan?Math.floor(pcs/isi):pcs/isi):(k.satuan?0:pcs),sat=k.satuan?pcs-paket*isi:0,hP=+k.harga||0,hS=k.satuan?+k.hargaSatuan||0:0,hb=+k.hpp||0;
+      rows.push({k,p:null,nama:k.nama,pcs,cup:null,paket,sat,hargaPaket:hP,hargaSatuan:hS,nilai:paket*hP+sat*hS,hppPcs:hb,hpp:pcs*hb,note:''});continue}
+    const ada=kp&&kp.lengkap&&kp.total>0?kp.items.filter(x=>x.pakai>0):[];
+    if(ada.length){const tc=ada.reduce((a,x)=>a+x.pakai,0),beda=isi>0&&Math.abs(pcs/isi-tc)>=0.5;
+      for(const x of ada){const q=pcs*x.pakai/tc,po=isi?q/isi:0,hP=+x.p.harga||0,hb=+x.p.hppPcs||0;
+        rows.push({k,p:x.p,nama:nmKuah(x.p),pcs:q,cup:x.pakai,paket:po,sat:0,hargaPaket:hP,hargaSatuan:0,nilai:po*hP,hppPcs:hb,hpp:q*hb,note:beda?'Kuah terpakai '+tc+' cup, cireng kuah laku '+fmtP(pcs/isi)+' porsi: dibagi menurut perbandingan kuah':''})}}
+    else{const po=isi?pcs/isi:0,hb=+k.hpp||0;rows.push({k,p:null,nama:k.nama+' (jenis kuah belum diketahui)',pcs,cup:null,paket:po,sat:0,hargaPaket:kMin,hargaSatuan:0,nilai:po*kMin,hppPcs:hb,hpp:pcs*hb,note:'Jenis kuah tidak bisa dihitung dari sisa kuah: dipakai harga kuah termurah dan harga beli cadangan'})}}
+  return{rows,nilai:rows.reduce((a,x)=>a+x.nilai,0),hpp:rows.reduce((a,x)=>a+x.hpp,0),pcs:rows.reduce((a,x)=>a+x.pcs,0)};
+}
+const BKAT=['Gaji','Iuran & sewa','Belanja','Lainnya'];
+const biayaList=(a,b,c)=>Object.values(E).filter(e=>e.jenis==='biaya'&&e.tanggal>=a&&e.tanggal<=b&&(!c||e.cabang===c)).sort((x,y)=>(x.tanggal+(x.waktu||''))<(y.tanggal+(y.waktu||''))?-1:1);
+/* perubahan kas satu hari: pendapatan (total jualan) − pembelian ke PH − pengeluaran laporan − biaya lain */
+function kasHari(t,c,d){d=d||dayData(t,c);const ph=produkHari(t,c,d),l=d.lap,jual=l?jualOf(l):0,kel=l?keluarOf(l):0,beli=ph?ph.hpp:0,bl=biayaList(t,t,c).reduce((a,e)=>a+(+e.jumlah||0),0);
+  return{jual,kel,beli,biaya:bl,nilai:ph?ph.nilai:0,ph,lap:!!l,beliTahu:!l||!!d.terjual,net:jual-kel-beli-bl}}
+/* saldo kas cabang di awal tanggal a, dihitung dari saldo awal di Atur maju atau mundur */
+function saldoPada(c,a){const cb=cab(c),s0=+cb.saldoAwal||0;let t0=cb.saldoTgl||'';
+  if(!t0){if(!s0)return{ada:false,v:0};t0=Object.values(E).filter(e=>e.cabang===c&&e.tanggal).map(e=>e.tanggal).sort()[0]||a}
+  let v=s0;if(t0<=a){for(let t=t0;t<a;t=addDays(t,1))v+=kasHari(t,c).net}else{for(let t=a;t<t0;t=addDays(t,1))v-=kasHari(t,c).net}
+  return{ada:true,v,t0,s0}}
+
 /* ---------- teks WA ---------- */
 function itemLines(m){const L=[];for(const k of CFG.kat){const rows=k.varian.filter(v=>+(m?.[k.id+':'+v.id])>0);if(!rows.length)continue;L.push(k.nama);for(const v of rows){const n=+m[k.id+':'+v.id];L.push('* '+v.nama+' '+n+'pcs'+(pp(k)?' ('+porsiTxt(n,k.isi)+')':''))}L.push('')}return L}
 function totalTxt(m){const p=porsiOf(m),parts=[];if(p>0)parts.push(fmtP(p)+' porsi');for(const k of CFG.kat)if(!pp(k)){const t=katPcs(m,k);if(t)parts.push(short(k).toLowerCase()+' '+t+' pcs')}return parts.join(' · ')||'0'}
@@ -644,9 +672,23 @@ function vHari(){
     ${multi&&es.length>1&&new Set(es.map(sigOf)).size<es.length?'<div class="cek kurang" style="margin:8px 0">Ada catatan yang isinya sama persis. Kalau tersimpan dobel, tekan Ubah di salah satunya lalu Hapus.</div>':''}
     ${readOnly||(done&&!multi)?'':`<button class="btn ${done?'ghost':''}" data-new="${j}">${done?'+ Catat lagi':'Isi sekarang'}</button>`}</article>`});
   if(!db&&ready&&Object.values(E).some(e=>!e.contoh)&&backupAge()>7)h+=`<div class="warn"><b>${backupAge()===Infinity?'Data belum pernah dicadangkan':'Sudah lebih dari 7 hari belum dicadangkan'}</b><div>Data hanya ada di HP ini. Simpan cadangan supaya aman.</div><div class="gap"><button class="btn gold" data-act="backup">Cadangkan sekarang</button></div></div>`;
-  h+=operCard(d)+lakuCard(d)+uangCard(d)+stokCard(d)+'</main>';
+  h+=operCard(d)+lakuCard(d)+uangCard(d)+stokCard(d)+biayaCard()+'</main>';
   return h;
 }
+function biayaCard(){const bs=biayaList(S.tgl,S.tgl,S.cab);if(!bs.length&&readOnly)return'';
+  return `<section class="card"><h2>Biaya lain</h2><p class="mute">Gaji, iuran, sewa, belanja, dan biaya lain yang tidak ada di chat karyawan. Dicatat sekali saat dibayar. Gaji hanya dicatat pemilik atau akuntan. Pengeluaran harian dari laporan tutup tidak perlu dicatat lagi di sini.</p>${bs.map(e=>`<div class="ent"><span><b>${esc(e.kategori)}</b> · ${esc(e.nama||'-')} · ${esc(rp(+e.jumlah||0))}</span>${readOnly?'':`<button class="btn sm ghost" data-bedit="${esc(e.id)}">Ubah</button>`}</div>`).join('')}${readOnly?'':'<button class="btn ghost sm" data-act="bnew" style="margin-top:8px">+ Catat biaya lain</button>'}</section>`}
+function vBiaya(){const B=S.B,opt=(l,v)=>l.map(([id,nm])=>`<option value="${esc(id)}" ${id===v?'selected':''}>${esc(nm)}</option>`).join('');
+  return `<main><div class="fhead"><button class="back" data-act="bback">‹ Kembali</button><h2>Biaya lain</h2></div>
+  <div class="card"><p class="mute" style="margin-bottom:10px">Untuk biaya yang tidak ada di chat karyawan, mis. iuran, sewa, atau belanja besar. Satu pembayaran dicatat satu kali. Gaji karyawan hanya dicatat pemilik atau akuntan.</p>
+  <label class="f">Tanggal dibayar<input type="date" data-b="tanggal" value="${esc(B.tanggal)}"></label>
+  <div class="two"><label class="f">Cabang<select data-b="cabang">${opt(CFG.cabang.map(c=>[c.id,c.nama]),B.cabang)}</select></label><label class="f">Jenis<select data-b="kategori">${opt(BKAT.map(x=>[x,x]),B.kategori)}</select></label></div>
+  <label class="f">Keterangan<input data-b="nama" value="${esc(B.nama)}" placeholder="mis. Gaji Nurul bulan Oktober"></label>
+  <label class="f">Jumlah (Rp)<input inputmode="numeric" data-b="jumlah" value="${+B.jumlah||''}" placeholder="0"></label></div></main>
+  <div class="savebar"><div class="wrap">${B.id&&E[B.id]?'<button class="btn ghost" data-act="bdel" style="flex:0 0 auto">Hapus</button>':''}<button class="btn" data-act="bsave">Simpan</button></div></div>`}
+async function saveBiaya(){if(readOnly)return toast('Akunmu hanya bisa melihat.');const B=S.B;if(!B)return;
+  const e={id:B.id||'biaya_'+B.cabang+'_'+B.tanggal+'_'+uid(),jenis:'biaya',tanggal:B.tanggal,cabang:B.cabang,kategori:BKAT.includes(B.kategori)?B.kategori:'Lainnya',nama:String(B.nama||'').trim(),jumlah:+B.jumlah||0,waktu:(B.id&&E[B.id]&&E[B.id].waktu)||new Date().toISOString()};
+  if(!e.tanggal)return toast('Isi tanggal dulu');if(!(e.jumlah>0))return toast('Isi jumlahnya dulu');if(!e.nama)e.nama=e.kategori;
+  try{await put(e)}catch(err){return writeErr(err)}S.B=null;S.tgl=S.bFrom==='rekap'?S.tgl:e.tanggal;S.cab=S.bFrom==='rekap'?S.cab:e.cabang;S.view=S.bFrom||'hari';render();window.scrollTo(0,0);toast('Biaya tersimpan')}
 function overview(){
   if(CFG.cabang.length<2||!Object.keys(E).length)return'';
   const rows=CFG.cabang.map(c=>{const d=dayData(S.tgl,c.id),st=[d.kirim.length,d.upd.length,d.tambah.length,d.lap?1:0];
@@ -789,9 +831,10 @@ function vPanduan(){
     ['Simpan','Ketuk <b>Simpan</b>. Kalau tadi menyalin beberapa pesan, ketuk <b>Lanjut pesan berikutnya</b> sampai habis.']];
   const aturan=[['Satu pesan = satu catatan','Jangan menempel pesan yang sama dua kali. Kalau muncul kotak merah "sama persis", pilih <b>Jangan simpan</b>.'],
     ['Perhatikan tanggal','Pesan yang tidak menulis tanggal dicatat di tanggal yang sedang dibuka. Mau mencatat pesan kemarin? Pindah dulu ke tanggal kemarin di Hari ini, atau ganti tanggalnya di form.'],
-    ['Catat di satu HP saja','Data tersimpan di HP ini. Kalau mencatat di HP atau laptop lain, datanya tidak ikut pindah.'],
+    db?['Semua HP melihat data yang sama','Yang diberi akses bisa mencatat dari HP masing-masing. Tetap bagi tugas supaya satu pesan tidak dicatat dua orang.']:['Catat di satu HP saja','Data tersimpan di HP ini. Kalau mencatat di HP atau laptop lain, datanya tidak ikut pindah. Ganti pencatat: pakai HP yang sama, atau Atur → Cadangkan data di HP lama lalu Pulihkan di HP baru, dan sesudah itu hanya HP baru yang dipakai.'],
     ['Tanda merah = tanya hari itu juga','Sisa lebih banyak dari stok, oper beda, atau setoran kurang: tanyakan ke penjaga hari itu juga, selagi masih ingat.'],
     ['Pesan REVISI','Kalau karyawan mengirim pesan dengan kata REVISI, tempel seperti biasa. Aplikasi mengganti catatan lama, bukan menambah catatan baru.'],
+    ['Biaya di luar chat','Iuran, sewa, atau belanja besar dicatat sekali saat dibayar: Hari ini → <b>Biaya lain</b>. Gaji karyawan hanya dicatat pemilik atau akuntan. Pengeluaran harian yang sudah ada di laporan tutup jangan dicatat lagi.'],
     ['Cadangkan tiap minggu','Atur → Cadangkan data. Simpan filenya di Google Drive atau kirim ke WA sendiri.']];
   const oper=['<b>Oper</b> = memindahkan barang dari satu lapak ke lapak lain selama lapak masih buka (sampai '+esc(String(CFG.jamTutup||'21:30').replace(':','.'))+'). Boleh berkali-kali dalam sehari.',
     '<b>Pengirim wajib lapor saat itu juga</b> dengan format Oper stok. Satu catatan oper langsung mengurangi stok pengirim dan menambah stok penerima.',
@@ -800,6 +843,18 @@ function vPanduan(){
     'Uang mengikuti siapa yang menjual: setoran barang operan dihitung di cabang penerima.',
     'Lewat jam tutup bukan oper: barang tetap jadi sisa pengirim dan dipindah lewat pengiriman awal.',
     'Kalau oper ditulis di dalam laporan tutup, aplikasi memisahkannya jadi catatan Oper stok sendiri, tapi rinciannya tetap harus lengkap (varian dan jumlah).'];
+  const hb=k=>rp(+k.hpp||0),kat0=CFG.kat.filter(k=>!k.pakaiKuah),hbTxt=[...kat0.map(k=>esc(k.nama)+' '+hb(k)),...kuahList().map(p=>esc(nmKuah(p))+' '+rp(+p.hppPcs||0))].join(', ');
+  const siapa=[['Pesan karyawan dari grup (pengiriman awal, update, tambah, oper, terima oper, laporan tutup)','Pencatat yang ditugaskan'],
+    ['Biaya lain: iuran, sewa, belanja besar','Pencatat yang ditugaskan, sekali saat dibayar'],
+    ['Gaji karyawan','Hanya pemilik atau akuntan'],
+    ['Atur: harga jual, harga beli dari PH, saldo awal kas, cabang, karyawan','Hanya pemilik']];
+  const buku=['Semua cabang masih milik sendiri, belum franchise. <b>Setiap cireng yang terjual dibayar cabang ke PH</b> dengan harga beli per pcs: '+hbTxt+'. Sisa kemarin dibayar saat terjual, bukan saat dikirim. Reject tidak dibayar.',
+    '<b>Pendapatan = uang yang benar-benar diterima</b>: cash + QRIS'+(kdj()?', ditambah pengeluaran yang diambil dari uang jualan':'')+'. Hitungan paket + satuan cara lama hanya jadi pembanding di Excel.',
+    'Uang makan dan pengeluaran harian lain diambil dari uang jualan dan ditulis karyawan di laporan tutup. <b>Jangan dicatat lagi</b> di Biaya lain.',
+    '<b>Po lama</b> = stok lama yang belum pernah dibawa ke lapak. Ditulis terpisah di pengiriman awal supaya kelihatan sudah keluar, dan tidak menambah jumlah kiriman.',
+    'Satu pembayaran = satu catatan Biaya lain, dengan keterangan jelas: untuk apa dan bulan apa (mis. Iuran RT November).',
+    '<b>Saldo awal kas</b> per cabang diisi sekali oleh pemilik. Kalau saldo di aplikasi beda dengan uang yang ada, jangan ubah saldo awal: cari dulu laporan atau biaya yang belum dicatat.',
+    'Akhir bulan: pastikan semua laporan tutup sudah dicatat dan tanda merah sudah ditanyakan, gaji dan biaya bulan itu sudah masuk, lalu Rekap → <b>Bulan lalu</b> → pilih cabang → <b>Unduh laporan Excel</b>. Excel ini pengganti laporan kas booth yang dulu direkap manual: isinya Penjualan, Pembelian ke PH, Pengeluaran, Biaya lain, Laba rugi, dan Perubahan modal.'];
   const tanda=[['Kotak kuning','Hasil bacaan dan tebakan aplikasi, mis. cabang yang tidak ditulis, sisa yang dianggap habis, total yang tidak cocok. Baca, perbaiki kalau perlu, lalu simpan.'],
     ['Kotak merah "sama persis"','Catatan ini sudah pernah disimpan. Hampir selalu pilih Jangan simpan.'],
     ['"Sisa lebih banyak dari stok"','Ada barang masuk yang belum dicatat (kiriman, tambahan, atau oper), atau sisanya salah hitung.'],
@@ -809,6 +864,9 @@ function vPanduan(){
   <div class="demo"><div class="bub"><small>Kia</small>Oper stok<br>Unsika (Kia) ke Taman Ibu<br>Cireng biasa<br>* Aym pds 4pcs…</div><svg class="ic arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg><div class="okc">${CHECK}<b>Oper stok</b><span>Unsika → Taman Ibu</span></div></div>`)+`<main>
   ${st.map(([t,d],i)=>`<section class="card stepc"><span class="dot">${i+1}</span><div><h3>${t}</h3><p>${d}</p></div></section>`).join('')}
   <section class="card"><h2>Aturan supaya tidak salah catat</h2>${aturan.map(([a,b])=>`<div class="jr"><b>${a}</b><span class="mute">${b}</span></div>`).join('')}</section>
+  <section class="card"><h2>Pembukuan: siapa mencatat apa</h2><p class="mute">Supaya siapa pun yang mencatat nanti hasilnya sama.</p><div style="margin-top:6px">${siapa.map(([a,b])=>`<div class="jr"><b>${a}</b><span class="mute">${b}</span></div>`).join('')}</div>
+  <h3 style="margin-top:14px">Aturan dari pemilik</h3><ol class="rules">${buku.map(x=>`<li>${x}</li>`).join('')}</ol>
+  <p class="mute" style="margin-top:8px">Aplikasi belum punya login per orang, jadi pembagian tugas ini dijalankan dengan kesepakatan. Gaji yang dicatat ikut terlihat di Rekap dan Excel oleh siapa pun yang membuka aplikasi ini.</p></section>
   <section class="card"><h2>Aturan oper stok</h2><ol class="rules">${oper.map(x=>`<li>${x}</li>`).join('')}</ol></section>
   ${!db&&/^https?:$/.test(location.protocol)?`<section class="card" style="border-color:var(--gold)"><h2>Halaman format untuk karyawan</h2><p class="mute">Halaman terpisah yang bisa dibagikan ke grup. Isinya hanya cara menulis laporan, tanpa data penjualan.</p><pre class="wa" style="margin-top:10px">${esc(fmtUrl())}</pre><div class="gap"><button class="btn" data-act="copyfmturl" style="flex:1">Salin link</button><a class="btn ghost" href="${esc(fmtUrl())}" target="_blank" rel="noopener" style="flex:1;text-decoration:none;display:flex;align-items:center;justify-content:center">Buka halaman</a></div></section>`:''}
   <section class="card"><h2>Kuah &amp; perlengkapan</h2><p class="mute">1 porsi cireng kuah memakai 1 kuah (keju atau creamy), 1 ricebowl, 1 chili oil, 1 tutup, dan 1 sendok. Pembeli tidak boleh diberi lebih. Aplikasi mengecek otomatis: yang terpakai harus sama dengan porsi cireng kuah yang laku. Kemasan kertas cireng biasa tidak perlu ditulis.</p>
@@ -819,7 +877,7 @@ function vPanduan(){
   <section class="card"><h2>Pesan aturan untuk karyawan</h2><p class="mute">Kirim sekali ke grup, lalu kirim contoh format di atas.</p><pre class="wa" style="margin-top:10px">${esc(PESAN_KAR)}</pre><button class="btn ghost wide" data-act="copykar">Salin pesan aturan</button></section>
   <section class="card"><h2>Arti tanda di aplikasi</h2>${tanda.map(([a,b])=>`<div class="jr"><b>${a}</b><span class="mute">${b}</span></div>`).join('')}</section>
   <section class="card"><h2>Kalau ada yang salah</h2><p>Buka <b>Hari ini</b>, pilih cabang dan tanggalnya, lalu ketuk <b>Ubah</b> pada catatan itu. Angka bisa diganti, atau catatan dihapus (tekan Hapus dua kali).</p></section>
-  <section class="card"><h2>Akhir minggu atau bulan</h2><p>Buka <b>Rekap</b> → pilih periode → <b>Unduh laporan Excel</b>. Lihat tabel <b>Per penjaga</b> untuk pola setoran kurang.${db?'':' Lalu buka <b>Atur</b> → <b>Cadangkan data</b>, karena data hanya tersimpan di HP ini.'}</p></section>
+  <section class="card"><h2>Akhir minggu atau bulan</h2><p>Buka <b>Rekap</b> → pilih periode dan cabang → <b>Unduh laporan Excel</b>. Lihat kartu <b>Laba rugi</b> dan tabel <b>Per penjaga</b> untuk pola setoran kurang.${db?'':' Lalu buka <b>Atur</b> → <b>Cadangkan data</b>, karena data hanya tersimpan di HP ini.'}</p></section>
   <button class="btn cta wide" data-view="wa">Mulai: tempel chat pertama</button></main>`;
 }
 function vWA(){return band(`<h1>Tempel chat WA</h1><p>Salin pesan dari grup, tempel di sini. Angkanya terisi sendiri, tinggal dicek lalu disimpan.</p>`)+`<main><ol class="mini"><li>Di grup WA, tekan lama pesan karyawan → <b>Salin</b>. Boleh beberapa pesan sekaligus.</li><li>Tekan lama kotak di bawah → <b>Tempel</b>.</li><li>Tekan <b>Baca chat</b>, cek sebentar, lalu <b>Simpan</b>.</li></ol><div class="card"><textarea id="wa" placeholder="Contoh:&#10;Pengiriman Kp(bintang)&#10;Senin,30/11/2026&#10;&#10;Cireng biasa&#10;* Aym pdes 20pcs&#10;* Ati 4pcs&#10;&#10;Cireng kuah&#10;* Keju 45pcs(9porsi)" aria-label="Teks chat WA">${esc(S.wa)}</textarea><div class="gap" style="margin-top:0"><button class="btn" data-act="parse" style="flex:1">Baca chat</button>${S.wa?'<button class="btn ghost" data-act="clearwa">Kosongkan</button>':''}</div></div>
@@ -834,6 +892,12 @@ function rekapData(){
   T.laku={biasa:{},kuah:{},kuahPorsi:0,hariKuah:0};for(const r of rows){const l=lakuOf(r.t,r.c,r.d);if(!l)continue;for(const x of l.biasa){const b=T.laku.biasa[x.k.id]=T.laku.biasa[x.k.id]||{k:x.k,pcs:0};b.pcs+=x.pcs}if(l.kuahPorsi!=null)T.laku.kuahPorsi+=l.kuahPorsi;if(l.kuah&&l.kuah.lengkap){T.laku.hariKuah++;for(const it of l.kuah.items){const q=T.laku.kuah[it.p.id]=T.laku.kuah[it.p.id]||{p:it.p,n:0};q.n+=it.pakai}}}
   T.po={};for(const r of rows)for(const e of[...r.d.kirim,...r.d.tambah])if(e.poLama)for(const[k,v]of Object.entries(e.poLama)){const x=T.po[r.c]=T.po[r.c]||{};x[k]=(x[k]||0)+(+v||0)}
   T.perCab=grp(r=>r.c);T.perPj=grp(r=>r.pj).sort((p,q)=>q.masuk-p.masuk);
+  const BL=biayaList(a,b).filter(e=>cabs.includes(e.cabang)),netC={};
+  const L=T.lr={jual:0,nilai:0,beli:0,kel:0,biaya:0,tanpaBeli:0,kuahTebak:0,bl:BL};
+  for(const e of BL){L.biaya+=+e.jumlah||0;netC[e.cabang]=(netC[e.cabang]||0)-(+e.jumlah||0)}
+  for(const r of rows){if(!r.lap)continue;const k=kasHari(r.t,r.c,r.d);L.jual+=k.jual;L.kel+=k.kel;L.beli+=k.beli;L.nilai+=k.nilai;netC[r.c]=(netC[r.c]||0)+k.jual-k.kel-k.beli;if(!k.beliTahu)L.tanpaBeli++;if(k.ph&&k.ph.rows.some(x=>x.k.pakaiKuah&&!x.p))L.kuahTebak++}
+  L.kotor=L.jual-L.beli;L.bersih=L.kotor-L.kel-L.biaya;
+  T.saldo=cabs.map(c=>{const sp=saldoPada(c,a);return sp.ada?{c,awal:sp.v,akhir:sp.v+(netC[c]||0)}:null}).filter(Boolean);
   return{a,b,label,rows,T};
 }
 function vRekap(){
@@ -841,10 +905,11 @@ function vRekap(){
   const chips=[['kemarin','Kemarin'],['hari','Hari ini'],['7','7 hari'],['30','30 hari'],['bulan','Bulan ini'],['lalu','Bulan lalu'],['semua','Semua']].map(([v,t])=>`<button class="chip" data-rk="${v}" aria-pressed="${S.rk===v}">${t}</button>`).join('');
   const cabChips=CFG.cabang.length>1?`<div class="chips">${[['all','Semua cabang'],...CFG.cabang.map(c=>[c.id,c.nama])].map(([v,t])=>`<button class="chip" data-rkcab="${esc(v)}" aria-pressed="${S.rkCab===v}">${esc(t)}</button>`).join('')}</div>`:'';
   let h=band(`<p style="margin-top:12px">Bersih · ${esc(label)}</p><div class="big-n">${rp(bersih)}</div><p>${T.hari} hari ada laporan</p><div class="chips">${chips}</div>${cabChips}`)+'<main>';
-  if(!rows.length)return h+`<div class="card empty"><h2>Belum ada data di periode ini</h2><p class="mute">Coba pilih periode lain.</p></div></main>`;
+  if(!rows.length&&!T.lr.bl.length)return h+`<div class="card empty"><h2>Belum ada data di periode ini</h2><p class="mute">Coba pilih periode lain.</p></div></main>`;
   h+=`<section class="card nota"><h2>Nota periode</h2><div class="ln"><span>Pendapatan cash</span><i></i><b>${rp(T.cash)}</b></div><div class="ln"><span>Pendapatan QRIS</span><i></i><b>${rp(T.qris)}</b></div>${kdj()?`<div class="ln"><span>Pengeluaran <small class="mute">dari uang jualan</small></span><i></i><b>${rp(T.keluar)}</b></div><div class="ln"><span>Total jualan</span><i></i><b>${rp(masuk+T.keluar)}</b></div>`:`<div class="ln"><span>Pengeluaran cabang</span><i></i><b>−${rp(T.keluar)}</b></div>`}<div class="ln big"><span>Bersih</span><i></i><b>${rp(bersih)}</b></div>
   ${T.lengkap?(hargaLengkap()?`<div class="cek ${T.kurangHari?'kurang':''}"><b>${T.kurangHari?'Setoran kurang di '+T.kurangHari+' hari, total '+rp(T.kurang):'Tidak ada setoran yang kurang'}</b>${T.lebih?' · lebih '+rp(T.lebih):''}<br>Dari ${T.lengkap} hari lengkap: ${kdj()?'total jualan':'setoran'} ${rp(T.setor)}, nilai produk terjual ${esc(rng({mn:T.mn,mx:T.mx}))}.</div>`:`<p class="mute" style="margin-top:8px">Isi harga ${esc(kurangHarga().join(', '))} di Atur untuk mengecek setoran.</p>`):''}
-  <div class="gap"><button class="btn gold" data-act="excel" style="flex:1 1 200px">Unduh laporan Excel</button><button class="btn ghost" data-act="copyrekap" style="flex:1 1 160px">Salin rekap ke WA</button></div><p class="mute" style="margin-top:8px">File Excel berisi 7 sheet: Ringkasan, Harian, Stok, Pengeluaran, Perlengkapan, Oper, Harga. Mengikuti periode${CFG.cabang.length>1?' dan cabang':''} yang dipilih di atas.</p></section>`;
+  <div class="gap"><button class="btn gold" data-act="excel" style="flex:1 1 200px">Unduh laporan Excel</button><button class="btn ghost" data-act="copyrekap" style="flex:1 1 160px">Salin rekap ke WA</button></div><p class="mute" style="margin-top:8px">File Excel berisi 13 sheet: Ringkasan, Harian, Penjualan, Pembelian ke PH, Pengeluaran, Biaya lain, Laba rugi, Perubahan modal, Stok, Perlengkapan, Oper, Po lama, Harga. Mengikuti periode${CFG.cabang.length>1?' dan cabang':''} yang dipilih di atas.</p></section>`;
+  h+=labaCard(T);
   const lb=Object.values(T.laku.biasa),lk=Object.values(T.laku.kuah);
   if(lb.length||lk.length||T.laku.kuahPorsi)h+=`<section class="card nota"><h2>Laku per jenis</h2>${lb.map(b=>`<div class="ln"><span>${esc(b.k.nama)}</span><i></i><b>${b.pcs} pcs${+b.k.isi?' ('+esc(fmtP(b.pcs/b.k.isi))+' porsi)':''}</b></div>`).join('')}${lk.map(q=>`<div class="ln"><span>${esc(nmKuah(q.p))}</span><i></i><b>${q.n} porsi</b></div>`).join('')}${T.laku.kuahPorsi?`<div class="ln"><span>Total cireng kuah (dari stok)</span><i></i><b>${esc(fmtP(T.laku.kuahPorsi))} porsi</b></div>`:''}<p class="mute" style="margin-top:8px">Cireng kuah per jenis dihitung dari kuah yang terpakai (1 cup = 1 porsi)${T.laku.hariKuah<T.hari?`, ada di ${T.laku.hariKuah} dari ${T.hari} hari laporan`:''}.</p></section>`;
   const poC=Object.keys(T.po);if(poC.length){const kv=k=>pp(k)?'porsi':'pcs',cell=(m,k)=>{const t=katPcs(m,k);return t?(pp(k)?fmtP(t/k.isi):t):'–'},tot=sum(Object.values(T.po));
@@ -863,7 +928,23 @@ function vRekap(){
   h+=`<section class="card"><h2>Per hari</h2><div class="scroll"><table><thead><tr><th>Tanggal</th><th>Porsi</th><th>Masuk</th><th>Keluar</th><th>Bersih</th></tr></thead><tbody>${rows.slice().reverse().map(r=>`<tr><td>${esc(tglPdk(r.t))}${CFG.cabang.length>1?' · '+esc(cab(r.c).nama):''}${r.pj?' <small class="mute">'+esc(pjNm(r.pj))+'</small>':''}</td><td>${r.d.terjual?esc(fmtP(porsiOf(r.d.terjual))):'–'}</td><td>${r.lap?rb(r.cash+r.qris):'–'}</td><td>${r.lap?rb(r.keluar):'–'}</td><td>${r.lap?rb(r.bersih):'–'}</td></tr>`).join('')}</tbody></table></div><p class="mute" style="margin-top:6px">rb = ribu rupiah</p></section></main>`;
   return h;
 }
-function rekapText(){const{label,T}=rekapData(),m=T.cash+T.qris;const L=['*Rekap '+label+'*'+(S.rkCab==='all'?'':' · '+cabNm(S.rkCab)),'Pendapatan: '+rp(m)+' (cash '+num(T.cash)+', QRIS '+num(T.qris)+')',...(kdj()?['Pengeluaran (dari uang jualan): '+rp(T.keluar),'Total jualan: '+rp(m+T.keluar),'Bersih: '+rp(m)]:['Pengeluaran: '+rp(T.keluar),'Bersih: '+rp(m-T.keluar)])];if(T.lengkap){L.push('Terjual: '+totalTxt(T.terjual)+' (dari '+T.lengkap+' hari lengkap)');for(const b of Object.values(T.laku.biasa))L.push(b.k.nama+' laku: '+b.pcs+' pcs'+(+b.k.isi?' ('+fmtP(b.pcs/b.k.isi)+' porsi)':''));for(const q of Object.values(T.laku.kuah))L.push(nmKuah(q.p)+' laku: '+q.n+' porsi');if(hargaLengkap())L.push('Nilai produk terjual: '+rng({mn:T.mn,mx:T.mx}),T.kurangHari?'Setoran kurang: '+T.kurangHari+' hari, total '+rp(T.kurang):'Setoran: tidak ada yang kurang')}if(Object.keys(T.po).length)L.push('Po lama keluar: '+Object.entries(T.po).map(([c,m])=>cabNm(c)+' '+ringkas(m)).join('; '));return L.join('\n')}
+function labaCard(T){const L=T.lr,ng=x=>x?'−'+rp(x):rp(0);
+  const hbKurang=[...CFG.kat.filter(k=>!k.pakaiKuah&&!(+k.hpp>0)).map(k=>k.nama),...kuahList().filter(p=>!(+p.hppPcs>0)).map(nmKuah)];
+  return `<section class="card nota"><h2>Laba rugi</h2>
+  <div class="ln"><span>Pendapatan <small class="mute">total jualan, uang nyata</small></span><i></i><b>${rp(L.jual)}</b></div>
+  <div class="ln"><span>Pembelian ke PH <small class="mute">cireng terjual × harga beli</small></span><i></i><b>${ng(L.beli)}</b></div>
+  <div class="ln"><span>Laba kotor</span><i></i><b>${rp(L.kotor)}</b></div>
+  <div class="ln"><span>Operasional <small class="mute">pengeluaran di laporan</small></span><i></i><b>${ng(L.kel)}</b></div>
+  <div class="ln"><span>Biaya lain <small class="mute">gaji, iuran, dll.</small></span><i></i><b>${ng(L.biaya)}</b></div>
+  <div class="ln big"><span>Laba bersih</span><i></i><b>${rp(L.bersih)}</b></div>
+  ${L.nilai?`<p class="mute" style="margin-top:8px">Pembanding: nilai produk cara rekap manual (paket + satuan) ${esc(rp(L.nilai))}, selisih dengan uang nyata ${esc(rp(L.jual-L.nilai))}.</p>`:''}
+  ${hbKurang.length?`<div class="cek kurang" style="margin-top:8px">Harga beli dari PH untuk ${esc(hbKurang.join(', '))} belum diisi di Atur, jadi pembelian ke PH masih kurang.</div>`:''}
+  ${L.tanpaBeli?`<div class="cek kurang" style="margin-top:8px">${L.tanpaBeli} hari ada laporan tapi stok awalnya tidak diketahui, jadi pembelian ke PH hari itu belum terhitung.</div>`:''}
+  ${L.kuahTebak?`<p class="mute" style="margin-top:6px">${L.kuahTebak} hari jenis kuahnya tidak bisa dihitung dari sisa kuah: cireng kuah dihitung pakai harga kuah termurah.</p>`:''}
+  ${T.saldo.length?`<h3 style="margin-top:12px">Saldo kas</h3>${T.saldo.map(x=>`<div class="ln"><span>${esc(cabNm(x.c))} <small class="mute">awal ${esc(rp(x.awal))}</small></span><i></i><b>${esc(rp(x.akhir))}</b></div>`).join('')}`:`<p class="mute" style="margin-top:8px">Isi saldo awal kas di Atur supaya saldo kas per cabang ikut dihitung.</p>`}
+  ${L.bl.length?`<h3 style="margin-top:12px">Biaya lain</h3>${L.bl.map(e=>`<div class="ent"><span>${esc(tglPdk(e.tanggal))}${CFG.cabang.length>1?' · '+esc(cabNm(e.cabang)):''} · <b>${esc(e.kategori)}</b> · ${esc(e.nama||'-')} · ${esc(rp(+e.jumlah||0))}</span>${readOnly?'':`<button class="btn sm ghost" data-bedit="${esc(e.id)}">Ubah</button>`}</div>`).join('')}`:''}
+  </section>`}
+function rekapText(){const{label,T}=rekapData(),m=T.cash+T.qris;const L=['*Rekap '+label+'*'+(S.rkCab==='all'?'':' · '+cabNm(S.rkCab)),'Pendapatan: '+rp(m)+' (cash '+num(T.cash)+', QRIS '+num(T.qris)+')',...(kdj()?['Pengeluaran (dari uang jualan): '+rp(T.keluar),'Total jualan: '+rp(m+T.keluar),'Bersih: '+rp(m)]:['Pengeluaran: '+rp(T.keluar),'Bersih: '+rp(m-T.keluar)])];if(T.lengkap){L.push('Terjual: '+totalTxt(T.terjual)+' (dari '+T.lengkap+' hari lengkap)');for(const b of Object.values(T.laku.biasa))L.push(b.k.nama+' laku: '+b.pcs+' pcs'+(+b.k.isi?' ('+fmtP(b.pcs/b.k.isi)+' porsi)':''));for(const q of Object.values(T.laku.kuah))L.push(nmKuah(q.p)+' laku: '+q.n+' porsi');if(hargaLengkap())L.push('Nilai produk terjual: '+rng({mn:T.mn,mx:T.mx}),T.kurangHari?'Setoran kurang: '+T.kurangHari+' hari, total '+rp(T.kurang):'Setoran: tidak ada yang kurang')}{const R=T.lr;if(R.jual||R.biaya)L.push('Pembelian ke PH: '+rp(R.beli),'Biaya lain: '+rp(R.biaya),'Laba bersih: '+rp(R.bersih));for(const x of T.saldo)L.push('Saldo kas '+cabNm(x.c)+': '+rp(x.akhir))}if(Object.keys(T.po).length)L.push('Po lama keluar: '+Object.entries(T.po).map(([c,m])=>cabNm(c)+' '+ringkas(m)).join('; '));return L.join('\n')}
 /* ---------- laporan Excel ---------- */
 const serial=t=>{const[y,m,d]=t.split('-').map(Number);return Math.round((Date.UTC(y,m-1,d)-Date.UTC(1899,11,30))/864e5)};
 function buildLaporan(){
@@ -875,10 +956,10 @@ function buildLaporan(){
   const lengkap=hargaLengkap();
 
   /* ===== Harga ===== */
-  const sh7={name:'Harga',cols:[22,13,15,12,12,14,14,14,13,13],rows:[]};
+  const sh7={name:'Harga',cols:[22,13,15,12,12,14,14,14,13,13,14],rows:[]};
   sh7.rows[0]=[{v:'Harga jual',s:1}];
   sh7.rows[1]=[{v:'Ubah sel kuning (angka/teks biru). Semua sheet lain ikut menghitung ulang. Isi kolom Ya/Tidak dengan kata Ya atau Tidak.',s:13}];
-  sh7.rows[3]=['Kategori','Isi per porsi (pcs)','Harga per porsi (Rp)','Harga ikut kuah','Bisa dijual satuan','Harga satuan (Rp)','Per pcs, porsi termurah','Per pcs, porsi termahal','Harga per pcs min','Harga per pcs maks'].map(Hd);
+  sh7.rows[3]=['Kategori','Isi per porsi (pcs)','Harga per porsi (Rp)','Harga ikut kuah','Bisa dijual satuan','Harga satuan (Rp)','Per pcs, porsi termurah','Per pcs, porsi termahal','Harga per pcs min','Harga per pcs maks','Harga beli PH per pcs (Rp)'].map(Hd);
   const hF=5,hL=hF+kats.length-1,kT=hL+3,kH=kT+1,kF=kH+1,kL=kF+Math.max(1,kuahs.length)-1,lgR=kL+2;
   const KMIN=`IFERROR(SMALL($B$${kF}:$B$${kL},COUNTIF($B$${kF}:$B$${kL},0)+1),0)`,KMAX=`MAX($B$${kF}:$B$${kL})`;
   kats.forEach((k,i)=>{const r=hF+i,isi=+k.isi||0,hp=+k.harga||0,sat=k.satuan?(+k.hargaSatuan||0):0;
@@ -886,13 +967,14 @@ function buildLaporan(){
     sh7.rows[r-1]=[T(k.nama),N(isi,12),N(hp,11),{v:k.pakaiKuah?'Ya':'Tidak',s:16},{v:k.satuan?'Ya':'Tidak',s:16},N(+k.hargaSatuan||0,11),
       {f:`IF(B${r}>0,IF(D${r}="Ya",${KMIN},C${r})/B${r},IF(E${r}="Ya",0,C${r}))`,v:g,s:5},{f:`IF(B${r}>0,IF(D${r}="Ya",${KMAX},C${r})/B${r},IF(E${r}="Ya",0,C${r}))`,v:h,s:5},
       {f:`IF(AND(G${r}>0,IF(E${r}="Ya",F${r},0)>0),MIN(G${r},IF(E${r}="Ya",F${r},0)),MAX(G${r},IF(E${r}="Ya",F${r},0)))`,v:g>0&&sat>0?Math.min(g,sat):Math.max(g,sat),s:5},
-      {f:`MAX(H${r},IF(E${r}="Ya",F${r},0))`,v:Math.max(h,sat),s:5}]});
+      {f:`MAX(H${r},IF(E${r}="Ya",F${r},0))`,v:Math.max(h,sat),s:5},N(+k.hpp||0,11)]});
   sh7.rows[kT-1]=[{v:'Harga 1 porsi cireng kuah menurut kuahnya',s:15}];
-  sh7.rows[kH-1]=['Kuah','Harga per porsi (Rp)'].map(Hd);
-  if(kuahs.length)kuahs.forEach((p,i)=>{sh7.rows[kF+i-1]=[T(p.nama),N(+p.harga,11)]});else sh7.rows[kF-1]=[T('(belum ada kuah berharga)'),N(0,11)];
+  sh7.rows[kH-1]=['Kuah','Harga per porsi (Rp)','Harga beli PH per pcs cireng kuah (Rp)'].map(Hd);
+  if(kuahs.length)kuahs.forEach((p,i)=>{sh7.rows[kF+i-1]=[T(p.nama),N(+p.harga,11),N(+p.hppPcs||0,11)]});else sh7.rows[kF-1]=[T('(belum ada kuah berharga)'),N(0,11),N(0,11)];
   sh7.rows[lgR-1]=[{v:'Harga semua kategori sudah diisi',s:10},{f:`IF(COUNTIF(J${hF}:J${hL},">0")=ROWS(J${hF}:J${hL}),"Ya","Belum")`,v:lengkap?'Ya':'Belum',s:10}];
   sh7.rows[lgR]=[{v:'Nilai jual dihitung sebagai rentang per pcs: cireng yang bisa dijual satuan bisa laku per porsi atau satuan, dan harga cireng kuah tergantung kuahnya. Selisih setoran hanya dihitung kalau harga sudah lengkap.',s:13}];
   sh7.rows[lgR+2]=[{v:'Pengeluaran diambil dari uang jualan',s:10},{v:kdj()?'Ya':'Tidak',s:16},{v:'Ya = cash yang dilaporkan sudah dipotong pengeluaran, jadi total jualan = cash + QRIS + pengeluaran dan bersih = cash + QRIS. Tidak = bersih = cash + QRIS − pengeluaran.',s:13}];
+  sh7.rows[lgR+4]=[{v:'Harga beli PH = harga cireng dari rumah produksi per pcs (kolom K, dan kolom C di tabel kuah). Pembelian ke PH = cireng terjual × harga beli: sisa kemarin dibayar saat terjual, reject tidak dihitung. Harga beli di kolom K untuk cireng kuah dipakai kalau jenis kuahnya tidak diketahui.',s:13}];
   const KD=`Harga!$B$${lgR+3}`;
   const LG=`Harga!$B$${lgR}`,lk=(col,r,kc)=>`IFERROR(INDEX(Harga!$${col}$${hF}:$${col}$${hL},MATCH(${kc}${r},Harga!$A$${hF}:$A$${hL},0)),0)`;
 
@@ -1012,13 +1094,106 @@ function buildLaporan(){
   if(!PL.length)sh9.rows[dF0-1]=[{v:'-',s:13}];
   const poTot=k=>PL.filter(y=>y.k===k).reduce((a,y)=>a+y.n,0);
 
+  /* ===== Penjualan (cara rekap manual) ===== */
+  const PJ=[];for(const{t,c,d,pj}of days){const ph=produkHari(t,c,d);if(ph)for(const x of ph.rows)PJ.push({t,c,pj,...x})}
+  const jF=5,jL=Math.max(jF,jF+PJ.length-1),jT=jL+1,PJS=col=>`Penjualan!$${col}$${jF}:$${col}$${jL}`,pjSum=(f,fl)=>PJ.filter(fl||(()=>1)).reduce((a,x)=>a+(+x[f]||0),0);
+  const sh10={name:'Penjualan',cols:[11,10,10,34,13,11,10,10,8,9,9,12,11,14,44],freeze:4,rows:[]};
+  sh10.rows[0]=[{v:'Penjualan per produk (cara rekap manual)',s:1}];
+  sh10.rows[1]=[{v:'Terjual dari sheet Stok. Cireng biasa: paket = pcs ÷ isi (dibulatkan ke bawah), sisanya dihitung satuan. Cireng kuah dibagi per jenis kuah menurut kuah yang terpakai (sheet Perlengkapan), 1 porsi = 1 paket. Total di sini pembanding; pendapatan di Laba rugi memakai uang nyata (total jualan).',s:13}];
+  sh10.rows[3]=['Tanggal','Cabang','Penjaga','Produk','Kategori','Kuah','Kuah terpakai (cup)','Terjual (pcs)','Isi per porsi','Paket','Pcs satuan','Harga paket','Harga satuan','Total (Rp)','Catatan'].map(Hd);
+  const KMINH=`IFERROR(SMALL(Harga!$B$${kF}:$B$${kL},COUNTIF(Harga!$B$${kF}:$B$${kL},0)+1),0)`,kuahLk=(col,r)=>`IFERROR(INDEX(Harga!$${col}$${kF}:$${col}$${kL},MATCH(F${r},Harga!$A$${kF}:$A$${kL},0)),0)`;
+  PJ.forEach((x,i)=>{const r=jF+i,kq=!!x.k.pakaiKuah,typ=!!x.p,SAT=lk('E',r,'E');
+    const stokF=`MAX(0,SUMIFS(${SS('M')},${SS('A')},A${r},${SS('B')},B${r},${SS('D')},E${r}))`;
+    sh10.rows[r-1]=[Dt(x.t),T(cab(x.c).nama),T(x.pj),T(x.nama),T(x.k.nama),T(x.p?x.p.nama:''),
+      typ?{f:`SUMIFS(${KS('J')},${KS('A')},A${r},${KS('B')},B${r},${KS('D')},F${r})`,v:x.cup,s:6}:null,
+      typ?{f:`IFERROR(${stokF}*G${r}/SUMIFS($G$${jF}:$G$${jL},$A$${jF}:$A$${jL},A${r},$B$${jF}:$B$${jL},B${r},$E$${jF}:$E$${jL},E${r}),0)`,v:x.pcs,s:7}:{f:stokF,v:x.pcs,s:6},
+      {f:lk('B',r,'E'),v:+x.k.isi||0,s:6},
+      kq?{f:`IF(I${r}>0,H${r}/I${r},0)`,v:x.paket,s:7}:{f:`IF(I${r}>0,IF(${SAT}="Ya",INT(H${r}/I${r}),H${r}/I${r}),IF(${SAT}="Ya",0,H${r}))`,v:x.paket,s:x.k.satuan?6:7},
+      kq?null:{f:`IF(${SAT}="Ya",H${r}-J${r}*I${r},0)`,v:x.sat,s:6},
+      kq?(typ?{f:kuahLk('B',r),v:x.hargaPaket,s:5}:{f:KMINH,v:x.hargaPaket,s:5}):{f:lk('C',r,'E'),v:x.hargaPaket,s:5},
+      kq?null:{f:`IF(${SAT}="Ya",${lk('F',r,'E')},0)`,v:x.hargaSatuan,s:5},
+      {f:`J${r}*L${r}+K${r}*M${r}`,v:x.nilai,s:5},x.note?{v:x.note,s:13}:null]});
+  if(!PJ.length)sh10.rows[jF-1]=[{v:'Belum ada hari dengan laporan tutup dan stok awal yang diketahui di periode ini.',s:13}];
+  sh10.rows[jT-1]=[{v:'Total',s:10},tot(),tot(),tot(),tot(),tot(),{f:`SUM(G${jF}:G${jL})`,v:pjSum('cup'),s:9},{f:`SUM(H${jF}:H${jL})`,v:pjSum('pcs'),s:9},tot(),{f:`SUM(J${jF}:J${jL})`,v:pjSum('paket'),s:14},{f:`SUM(K${jF}:K${jL})`,v:pjSum('sat'),s:9},tot(),tot(),{f:`SUM(N${jF}:N${jL})`,v:pjSum('nilai'),s:8},tot()];
+
+  /* ===== Pembelian ke PH ===== */
+  const sh11={name:'Pembelian ke PH',cols:[11,10,10,34,13,11,12,14,16],freeze:4,rows:[]};
+  sh11.rows[0]=[{v:'Pembelian produk ke PH (rumah produksi)',s:1}];
+  sh11.rows[1]=[{v:'Cireng yang terjual dibayar cabang ke PH: jumlah × harga beli per pcs (sheet Harga). Sisa kemarin ikut dibayar saat terjual, reject tidak dihitung. Baris sama dengan sheet Penjualan.',s:13}];
+  sh11.rows[3]=['Tanggal','Cabang','Penjaga','Produk','Kategori','Kuah','Jumlah (pcs)','Harga beli per pcs','Total pembelian (Rp)'].map(Hd);
+  PJ.forEach((x,i)=>{const r=jF+i;sh11.rows[r-1]=[Dt(x.t),T(cab(x.c).nama),T(x.pj),T(x.nama),T(x.k.nama),T(x.p?x.p.nama:''),{f:`Penjualan!H${r}`,v:x.pcs,s:x.p?7:6},
+    x.p?{f:kuahLk('C',r),v:x.hppPcs,s:5}:{f:lk('K',r,'E'),v:x.hppPcs,s:5},{f:`G${r}*H${r}`,v:x.hpp,s:5}]});
+  if(!PJ.length)sh11.rows[jF-1]=[{v:'Belum ada penjualan yang bisa dihitung di periode ini.',s:13}];
+  sh11.rows[jT-1]=[{v:'Total',s:10},tot(),tot(),tot(),tot(),tot(),{f:`SUM(G${jF}:G${jL})`,v:pjSum('pcs'),s:9},tot(),{f:`SUM(I${jF}:I${jL})`,v:pjSum('hpp'),s:8}];
+  const PBS=col=>`'Pembelian ke PH'!$${col}$${jF}:$${col}$${jL}`;
+
+  /* ===== Biaya lain ===== */
+  const BL=biayaList(a,b).filter(e=>cabs.includes(e.cabang));
+  const sh12={name:'Biaya lain',cols:[11,11,14,34,15],freeze:4,rows:[]};
+  sh12.rows[0]=[{v:'Biaya lain',s:1}];
+  sh12.rows[1]=[{v:'Dicatat di aplikasi (Hari ini → Biaya lain): gaji, iuran, sewa, belanja, dan biaya lain yang tidak ada di chat karyawan.',s:13}];
+  sh12.rows[3]=['Tanggal','Cabang','Jenis','Keterangan','Jumlah (Rp)'].map(Hd);
+  const bF=5,bL=Math.max(bF,bF+BL.length-1),bT=bL+1,BRow={};
+  BL.forEach((e,i)=>{const r=bF+i;BRow[e.id]=r;sh12.rows[r-1]=[Dt(e.tanggal),T(cab(e.cabang).nama),T(e.kategori),T(e.nama||''),N(+e.jumlah||0,5)]});
+  if(!BL.length)sh12.rows[bF-1]=[{v:'Tidak ada biaya lain di periode ini.',s:13}];
+  sh12.rows[bT-1]=[{v:'Total',s:10},tot(),tot(),tot(),{f:`SUM(E${bF}:E${bL})`,v:BL.reduce((x,e)=>x+(+e.jumlah||0),0),s:8}];
+  const BS=col=>`'Biaya lain'!$${col}$${bF}:$${col}$${bL}`;
+
+  /* ===== Laba rugi ===== */
+  const ci=id=>CFG.cabang.findIndex(x=>x.id===id),lrKey=new Map();
+  for(const x of days)if(x.d.lap)lrKey.set(x.t+'|'+x.c,{t:x.t,c:x.c,d:x.d,pj:x.pj});
+  for(const e of BL){const k=e.tanggal+'|'+e.cabang;if(!lrKey.has(k)){const d=dayData(e.tanggal,e.cabang);lrKey.set(k,{t:e.tanggal,c:e.cabang,d,pj:d.penjaga?pjNm(d.penjaga):'-'})}}
+  const LRs=[...lrKey.values()].sort((p,q)=>p.t<q.t?-1:p.t>q.t?1:ci(p.c)-ci(q.c));
+  const sh13={name:'Laba rugi',cols:[11,10,10,15,15,14,15,15,14,14,15,44],freeze:4,rows:[]};
+  sh13.rows[0]=[{v:'Laba rugi',s:1}];
+  sh13.rows[1]=[{v:'Pendapatan = total jualan dari laporan tutup (uang nyata, sheet Harian). Nilai produk = cara rekap manual (sheet Penjualan), hanya pembanding. Laba kotor = pendapatan − pembelian ke PH. Laba bersih = laba kotor − operasional (pengeluaran di laporan) − biaya lain.',s:13}];
+  sh13.rows[3]=['Tanggal','Cabang','Penjaga','Pendapatan (uang nyata)','Nilai produk (cara manual)','Selisih uang vs manual','Pembelian ke PH','Laba kotor','Operasional','Biaya lain','Laba bersih','Catatan'].map(Hd);
+  const lF=5,lL=Math.max(lF,lF+LRs.length-1),lT=lL+1,LRrow={},LV=[];
+  LRs.forEach((x,i)=>{const r=lF+i,k=kasHari(x.t,x.c,x.d);LRrow[x.t+'|'+x.c]=r;LV.push(k);
+    const notes=[];if(!k.lap)notes.push('Belum ada laporan tutup');else if(!k.beliTahu)notes.push('Stok awal tidak diketahui: pembelian ke PH belum bisa dihitung');if(k.ph&&k.ph.rows.some(y=>y.k.pakaiKuah&&!y.p))notes.push('Jenis kuah tidak bisa dihitung dari sisa kuah: dipakai harga kuah termurah');
+    sh13.rows[r-1]=[Dt(x.t),T(cab(x.c).nama),T(x.pj),
+      {f:`SUMIFS(${HS('jual')},${HS('tgl')},A${r},${HS('cab')},B${r})`,v:k.jual,s:5},
+      {f:`SUMIFS(${PJS('N')},${PJS('A')},A${r},${PJS('B')},B${r})`,v:k.nilai,s:5},
+      {f:`D${r}-E${r}`,v:k.jual-k.nilai,s:5},
+      {f:`SUMIFS(${PBS('I')},${PBS('A')},A${r},${PBS('B')},B${r})`,v:k.beli,s:5},
+      {f:`D${r}-G${r}`,v:k.jual-k.beli,s:5},
+      {f:`SUMIFS(${HS('kel')},${HS('tgl')},A${r},${HS('cab')},B${r})`,v:k.kel,s:5},
+      {f:`SUMIFS(${BS('E')},${BS('A')},A${r},${BS('B')},B${r})`,v:k.biaya,s:5},
+      {f:`H${r}-I${r}-J${r}`,v:k.net,s:5},notes.length?{v:notes.join('; '),s:13}:null]});
+  if(!LRs.length)sh13.rows[lF-1]=[{v:'Belum ada laporan tutup atau biaya lain di periode ini.',s:13}];
+  const lv=f=>LV.reduce((x,k)=>x+(+k[f]||0),0),LT={jual:lv('jual'),nilai:lv('nilai'),beli:lv('beli'),kel:lv('kel'),biaya:lv('biaya'),net:lv('net')};
+  sh13.rows[lT-1]=[{v:'Total',s:10},tot(),tot(),...['D','E','F','G','H','I','J','K'].map((col,i)=>({f:`SUM(${col}${lF}:${col}${lL})`,v:[LT.jual,LT.nilai,LT.jual-LT.nilai,LT.beli,LT.jual-LT.beli,LT.kel,LT.biaya,LT.net][i],s:8})),tot()];
+  const LRT=col=>`'Laba rugi'!${col}${lT}`;
+
+  /* ===== Perubahan modal (kas per cabang) ===== */
+  const sh14={name:'Perubahan modal',cols:[6,11,44,16,16,17,40],rows:[]};
+  sh14.rows[0]=[{v:'Perubahan modal (kas per cabang)',s:1}];
+  sh14.rows[1]=[{v:'Debet = uang masuk, Kredit = uang keluar, Saldo = saldo sebelumnya + debet − kredit. Saldo awal diisi sekali di aplikasi (Atur → Saldo awal kas), lalu dihitung sampai awal periode ini. Sel kuning boleh diubah.',s:13}];
+  let r14=4;const SAk=[];
+  for(const c of cabs){const xs=LRs.filter(x=>x.c===c),sp=saldoPada(c,a);if(!xs.length&&!sp.ada)continue;
+    sh14.rows[r14-1]=[{v:cab(c).nama,s:15}];r14++;
+    sh14.rows[r14-1]=['No','Tanggal','Uraian','Debet (masuk)','Kredit (keluar)','Saldo','Catatan'].map(Hd);r14++;
+    const f0=r14;let no=1,sal=0,dS=0,kS=0;
+    const line=(t,ur,de,kr,note)=>{const r=r14;sal+=(de?de.v:0)-(kr?kr.v:0);if(r>f0){dS+=de?de.v:0;kS+=kr?kr.v:0}
+      sh14.rows[r-1]=[N(no++,6),Dt(t),T(ur),de,kr,r===f0?{f:`D${r}`,v:sal,s:5}:{f:`F${r-1}+D${r}-E${r}`,v:sal,s:5},note?{v:note,s:13}:null];r14++};
+    line(a,'Saldo awal',{v:sp.v,s:11},null,sp.ada?(sp.t0===a?'Dari Atur':'Dari Atur: '+rp(sp.s0)+' per '+tglWA(sp.t0)+(sp.t0<a?', ditambah perubahan sampai sebelum ':', dikurangi perubahan sejak ')+tglWA(a)):'Saldo awal kas belum diisi di Atur');
+    for(const x of xs){const lr=LRrow[x.t+'|'+x.c],k=LV[lr-lF];
+      for(const e of BL.filter(e=>e.tanggal===x.t&&e.cabang===c))line(x.t,e.kategori+(e.nama&&e.nama!==e.kategori?': '+e.nama:''),null,{f:`'Biaya lain'!E${BRow[e.id]}`,v:+e.jumlah||0,s:5});
+      if(k.lap){line(x.t,'Pembelian cireng ke PH',null,{f:`'Laba rugi'!G${lr}`,v:k.beli,s:5});
+        line(x.t,'Operasional (pengeluaran di laporan)',null,{f:`'Laba rugi'!I${lr}`,v:k.kel,s:5});
+        line(x.t,'Pendapatan laporan tutup'+(x.pj&&x.pj!=='-'?' ('+x.pj+')':''),{f:`'Laba rugi'!D${lr}`,v:k.jual,s:5},null)}}
+    const fl=r14-1;
+    sh14.rows[r14-1]=[tot(),tot(),{v:'Saldo akhir',s:10},{f:fl>f0?`SUM(D${f0+1}:D${fl})`:'0',v:dS,s:8},{f:fl>f0?`SUM(E${f0+1}:E${fl})`:'0',v:kS,s:8},{f:`F${fl}`,v:sal,s:8},{v:'Debet dan kredit di baris ini = jumlah selama periode, tanpa saldo awal',s:13}];
+    SAk.push({c,r:r14,v:sal,ada:sp.ada});r14+=2}
+  if(r14===4)sh14.rows[3]=[{v:'Belum ada data di periode ini.',s:13}];
+
   /* ===== Ringkasan ===== */
   const nLap=HR.filter(x=>x.lap).length,kurH=HR.filter(x=>x.sel<0),lebH=HR.filter(x=>x.sel>0);
   const sh1={name:'Ringkasan',cols:[34,15,15,15,15,15],rows:[]};
   const cabLbl=S.rkCab==='all'?(CFG.cabang.length>1?'Semua cabang':cab(CFG.cabang[0].id).nama):cab(S.rkCab).nama,now=new Date();
   sh1.rows[0]=[{v:'Laporan Cireng',s:1}];
   sh1.rows[1]=[T(`${cabLbl} · ${label}: ${tglWA(a)} s/d ${tglWA(b)}`)];
-  sh1.rows[2]=[{v:`Dibuat dari aplikasi Catatan Cireng, ${tglWA(isoD(now))} ${jam(now.toISOString())}. Angka di sheet ini dihitung dari sheet Harian, Stok, Pengeluaran, Perlengkapan, dan Harga.`,s:13}];
+  sh1.rows[2]=[{v:`Dibuat dari aplikasi Catatan Cireng, ${tglWA(isoD(now))} ${jam(now.toISOString())}. Angka di sheet ini dihitung dari sheet lain (Harian, Laba rugi, Perubahan modal, Penjualan, Stok, dan seterusnya). Harga jual dan harga beli bisa diubah di sheet Harga.`,s:13}];
   const L=(row,label,f,v,s,note)=>{sh1.rows[row-1]=[T(label),{f,v,s},...(note?[{v:note,s:13}]:[])]};
   sh1.rows[4]=[{v:'Uang',s:15}];
   L(6,'Hari dengan laporan tutup',`COUNTIF(${HS('lap')},"Ya")`,nLap,6);
@@ -1043,6 +1218,15 @@ function buildLaporan(){
   L2('Perlengkapan terpakai lebih dari porsi kuah (pcs)',`SUMIF(${KS('N')},">0")`,KR.reduce((a,x)=>a+(x.sel>0?x.sel:0),0),7,'Jumlah semua barang di semua hari. Rinciannya di sheet Perlengkapan, kolom Selisih');
   kats.forEach((k,i)=>L2('Po lama keluar: '+k.nama+(pp(k)?' (porsi)':' (pcs)'),`SUMIFS(${PS9(pp(k)?'H':'G')},${PS9('E')},"${k.nama.replace(/"/g,'')}")`,pp(k)?poTot(k)/k.isi:poTot(k),pp(k)?7:6,i===0?'Stok lama yang sudah dibawa ke lapak. Per cabang dan per varian ada di sheet Po lama':''));
   L2('Harga sudah lengkap',LG,lengkap?'Ya':'Belum',3,'Kalau Belum, isi harga di sheet Harga');
+  rr++;sh1.rows[rr-1]=[{v:'Laba rugi',s:15}];rr++;
+  L2('Pendapatan (uang nyata)',LRT('D'),LT.jual,5,'Total jualan dari laporan tutup');
+  L2('Nilai produk cara rekap manual',LRT('E'),LT.nilai,5,'Paket + satuan seperti rekap manual, hanya pembanding');
+  L2('Pembelian ke PH',LRT('G'),LT.beli,5,'Cireng terjual × harga beli per pcs');
+  L2('Laba kotor',LRT('H'),LT.jual-LT.beli,5);
+  L2('Operasional (pengeluaran di laporan)',LRT('I'),LT.kel,5);
+  L2('Biaya lain',LRT('J'),LT.biaya,5,'Gaji, iuran, dan biaya lain dari sheet Biaya lain');
+  sh1.rows[rr-1]=[{v:'Laba bersih',s:10},{f:LRT('K'),v:LT.net,s:8}];rr++;
+  for(const x of SAk)L2('Saldo kas akhir: '+cab(x.c).nama,`'Perubahan modal'!F${x.r}`,x.v,5,x.ada?'Rinciannya di sheet Perubahan modal':'Saldo awal belum diisi di Atur, jadi dihitung dari 0');
   r=rr+1;
 
   const pjKeys=[...new Set(HR.map(x=>x.pj))].sort((p,q)=>p==='-'?1:q==='-'?-1:p.localeCompare(q));
@@ -1066,6 +1250,14 @@ function buildLaporan(){
       {f:`SUMIFS(${SS('Q')},${SS('D')},A${r},${SS('E')},B${r})`,v:sS('mn',fl),s:5},{f:`SUMIFS(${SS('R')},${SS('D')},A${r},${SS('E')},B${r})`,v:sS('mx',fl),s:5}];r++}
   const vL=r-1;
   sh1.rows[r-1]=[{v:'Total',s:10},tot(),{f:`SUM(C${vF}:C${vL})`,v:sS('tj'),s:9},{f:`SUM(D${vF}:D${vL})`,v:sS('po'),s:14},{f:`SUM(E${vF}:E${vL})`,v:sS('mn'),s:8},{f:`SUM(F${vF}:F${vL})`,v:sS('mx'),s:8}];
+  r+=2;sh1.rows[r-1]=[{v:'Penjualan & pembelian per produk',s:15}];r++;
+  sh1.rows[r-1]=['Produk','Terjual (pcs)','Paket','Pcs satuan','Nilai (cara manual)','Pembelian ke PH'].map(Hd);r++;const qF=r;
+  const prods=[...new Set(PJ.map(x=>x.nama))];
+  for(const nm of prods){const fl=x=>x.nama===nm,q=`"${nm.replace(/"/g,'')}"`;
+    sh1.rows[r-1]=[T(nm),{f:`SUMIFS(${PJS('H')},${PJS('D')},A${r})`,v:pjSum('pcs',fl),s:6},{f:`SUMIFS(${PJS('J')},${PJS('D')},A${r})`,v:pjSum('paket',fl),s:7},{f:`SUMIFS(${PJS('K')},${PJS('D')},A${r})`,v:pjSum('sat',fl),s:6},{f:`SUMIFS(${PJS('N')},${PJS('D')},A${r})`,v:pjSum('nilai',fl),s:5},{f:`SUMIFS(${PBS('I')},${PBS('D')},A${r})`,v:pjSum('hpp',fl),s:5}];r++}
+  if(!prods.length){sh1.rows[r-1]=[{v:'Belum ada penjualan yang bisa dihitung.',s:13}];r++}
+  const qL=r-1;
+  sh1.rows[r-1]=[{v:'Total',s:10},{f:prods.length?`SUM(B${qF}:B${qL})`:'0',v:pjSum('pcs'),s:9},{f:prods.length?`SUM(C${qF}:C${qL})`:'0',v:pjSum('paket'),s:14},{f:prods.length?`SUM(D${qF}:D${qL})`:'0',v:pjSum('sat'),s:9},{f:prods.length?`SUM(E${qF}:E${qL})`:'0',v:pjSum('nilai'),s:8},{f:prods.length?`SUM(F${qF}:F${qL})`:'0',v:pjSum('hpp'),s:8}];
   r+=2;sh1.rows[r-1]=[{v:'Pengeluaran per keterangan',s:15}];r++;
   sh1.rows[r-1]=['Keterangan','Jumlah (Rp)'].map(Hd);r++;
   const g={};for(const p of PR){const k=p.nama.trim().toLowerCase();g[k]=g[k]||{nama:p.nama.trim(),j:0};g[k].j+=p.j}
@@ -1087,9 +1279,9 @@ function buildLaporan(){
     for(const[kt,br,a1,a2]of lines){sh8.rows[r-1]=[Dt(t),T(cabNm(x.asal)),T(cabNm(x.tujuan)),T(nm(x.kirim)||'-'),T(nm(x.terima)||'-'),T(kt),T(br),x.kirim.length?N(a1,6):null,x.terima.length?N(a2,6):null,N(x.pakai==='penerima'?a2:a1,9),T(STT[x.status]+(x.status==='beda'?' (dipakai angka '+x.pakai+')':'')),T(jm)];r++}}
   if(r===5)sh8.rows[4]=[{v:'Tidak ada oper stok di periode ini.',s:13}];
 
-  const bytes=XL.build([sh1,sh2,sh3,sh4,sh5,sh8,sh9,sh7]);
+  const bytes=XL.build([sh1,sh2,sh10,sh11,sh4,sh12,sh13,sh14,sh3,sh5,sh8,sh9,sh7]);
   const slug=s=>String(s).replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'');
-  return{bytes,name:`Laporan-Cireng_${slug(cabLbl)}_${a}_sd_${b}.xlsx`,days:days.length};
+  return{bytes,name:`Laporan-Cireng_${slug(cabLbl)}_${a}_sd_${b}.xlsx`,days:days.length+BL.length};
 }
 async function unduhExcel(){
   let rep;try{rep=buildLaporan()}catch(e){console.error(e);return toast('Gagal menyusun laporan')}
@@ -1127,14 +1319,18 @@ function vAtur(){
   <label class="ck"><input type="checkbox" data-c="kat.${i}.pakaiKuah" ${k.pakaiKuah?'checked':''}> Harga tergantung jenis kuah</label>
   <label class="ck"><input type="checkbox" data-c="kat.${i}.satuan" ${k.satuan?'checked':''}> Bisa dijual satuan</label>
   ${k.satuan?`<label class="f">Harga satuan per pcs (Rp)<input inputmode="numeric" data-c="kat.${i}.hargaSatuan" value="${+k.hargaSatuan||''}" placeholder="belum diisi"></label>`:''}
+  <label class="f">${k.pakaiKuah?'Harga beli dari PH per pcs, cadangan kalau jenis kuah tidak diketahui (Rp)':'Harga beli dari PH per pcs (Rp)'}<input inputmode="numeric" data-c="kat.${i}.hpp" value="${+k.hpp||''}" placeholder="belum diisi"></label>
   <label class="f">Varian dan singkatannya<textarea rows="${k.varian.length+1}" data-c="kat.${i}.varian">${esc(listTxt(k.varian))}</textarea></label><p class="mute">Satu baris satu varian. Format: Nama = singkatan, singkatan. Yang bisa dijual satuan dicatat per pcs; yang tidak, ditampilkan juga dalam porsi.</p></section>`).join('')}
   <section class="card"><h3>Kuah &amp; perlengkapan</h3><label class="f">Daftar<textarea rows="${C.perl.length+1}" data-c="perl">${esc(listTxt(C.perl))}</textarea></label>
   <h3 style="margin-top:6px">Harga 1 porsi cireng kuah menurut kuahnya</h3><p class="mute" style="margin-bottom:8px">Kosongkan untuk yang bukan kuah. Simpan dulu kalau baru menambah item.</p>
   ${C.perl.map((p,i)=>`<label class="f">${esc(p.nama)} (Rp)<input inputmode="numeric" data-c="perl.${i}.harga" value="${+p.harga||''}" placeholder="bukan kuah"></label>`).join('')}
+  ${C.perl.some(p=>+p.harga>0)?`<h3 style="margin-top:10px">Harga beli dari PH per pcs cireng kuah, menurut kuahnya</h3><p class="mute" style="margin-bottom:8px">Dipakai untuk sheet Pembelian ke PH: cireng kuah yang laku × harga beli ini.</p>
+  ${C.perl.map((p,i)=>+p.harga>0?`<label class="f">Cireng kuah ${esc(p.nama.replace(/^kuah\s*/i,'').toLowerCase())} (Rp per pcs)<input inputmode="numeric" data-c="perl.${i}.hppPcs" value="${+p.hppPcs||''}" placeholder="belum diisi"></label>`:'').join('')}`:''}
   <h3 style="margin-top:10px">Dipakai 1 per porsi cireng kuah</h3><p class="mute" style="margin-bottom:6px">Yang dicentang dicek otomatis: terpakai harus sama dengan porsi cireng kuah yang laku.</p>
   ${C.perl.map((p,i)=>+p.harga>0?'':`<label class="ck"><input type="checkbox" data-c="perl.${i}.perPorsi" ${p.perPorsi?'checked':''}> ${esc(p.nama)}</label>`).join('')}</section>
   <section class="card"><h3>Jam tutup lapak</h3><label class="f">Jam tutup (mis. 21:30)<input data-c="jamTutup" value="${esc(C.jamTutup||'21:30')}" inputmode="numeric"></label><p class="mute">Oper stok yang dikirim lewat jam ini diberi peringatan, karena oper hanya boleh selama lapak masih buka.</p></section>
   <section class="card"><h3>Pengeluaran cabang</h3><label class="ck"><input type="checkbox" data-c="kelDariJualan" ${C.kelDariJualan!==false?'checked':''}> Pengeluaran (mis. uang makan) diambil dari uang jualan</label><p class="mute">Dicentang: cash yang dilaporkan sudah dipotong pengeluaran, jadi total jualan = cash + QRIS + pengeluaran, dan bersih = cash + QRIS. Tidak dicentang: bersih = cash + QRIS − pengeluaran.</p></section>
+  <section class="card"><h3>Saldo awal kas per cabang</h3><p class="mute">Diisi sekali saja: saldo kas sebelum transaksi di tanggal yang dipilih (mis. sisa saldo akhir bulan lalu, tanggal 1). Sesudahnya saldo dihitung sendiri dari laporan, pembelian ke PH, dan biaya lain. Dipakai di Rekap dan sheet Perubahan modal.</p>${C.cabang.map((c,i)=>`<div class="two" style="margin-top:8px"><label class="f">${esc(c.nama||'Cabang baru')} · saldo awal (Rp)<input inputmode="numeric" data-c="cabang.${i}.saldoAwal" value="${+c.saldoAwal||''}" placeholder="belum diisi"></label><label class="f">Mulai tanggal<input type="date" data-c="cabang.${i}.saldoTgl" value="${esc(c.saldoTgl||'')}"></label></div>`).join('')}</section>
   <button class="btn wide" data-act="savecfg" ${readOnly?'disabled':''}>Simpan pengaturan</button>
   <p class="mute" style="text-align:center;margin-top:10px">Versi aplikasi: ${APPVER}</p>
   <section class="card" style="margin-top:14px"><h3>Cadangan data</h3><p class="mute">${db?'Simpan semua catatan dan pengaturan ke satu file, untuk arsip atau pindah ke aplikasi lain.':'Data hanya ada di HP ini. Simpan cadangan tiap minggu, supaya aman kalau HP ganti atau data browser terhapus.'} ${lastBackup()?'Terakhir dicadangkan: '+esc(lastBackup()):'Belum pernah dicadangkan.'}</p>
@@ -1144,8 +1340,8 @@ function vAtur(){
 }
 function render(){
   const y=window.scrollY,v=S.view;
-  $('#app').innerHTML=v==='form'?vForm():v==='panduan'?vPanduan():v==='done'?vDone():v==='wa'?vWA():v==='rekap'?vRekap():v==='atur'?vAtur():vHari();
-  $('#nav').style.display=v==='form'?'none':'';
+  $('#app').innerHTML=v==='biaya'?vBiaya():v==='form'?vForm():v==='panduan'?vPanduan():v==='done'?vDone():v==='wa'?vWA():v==='rekap'?vRekap():v==='atur'?vAtur():vHari();
+  $('#nav').style.display=v==='form'||v==='biaya'?'none':'';
   document.querySelectorAll('#nav [data-view]').forEach(b=>b.toggleAttribute('aria-current',b.dataset.view===v||(v==='done'&&b.dataset.view==='wa')));
   try{const want=v==='panduan'?'#panduan':'';if(location.hash!==want)history.replaceState(null,'',want||location.pathname+location.search)}catch(e){}
   document.querySelectorAll('#nav [aria-current]').forEach(b=>b.setAttribute('aria-current','page'));
@@ -1244,12 +1440,13 @@ function updHints(map,key){const k=CFG.kat.find(x=>key.startsWith(x.id+':'));if(
 function updMoney(){const a=$('#totMasuk'),b=$('#totKeluar');if(a)a.textContent='Total '+rp(masukOf(S.F));if(b)b.textContent='Total '+rp(keluarOf(S.F))}
 function setC(path,val){const p=path.split('.');let o=S.C;for(let i=0;i<p.length-1;i++)o=o[p[i]];o[p[p.length-1]]=val}
 
-document.addEventListener('change',ev=>{const t=ev.target;if(t.id==='restoreFile'&&t.files&&t.files[0]){const fr=new FileReader();fr.onload=()=>{try{const d=JSON.parse(fr.result);if(d.app!=='catatan-cireng'||!Array.isArray(d.E))throw 0;d.E=d.E.filter(e=>e&&typeof e.id==='string'&&typeof e.jenis==='string'&&/^[A-Za-z0-9_\-.:@+~]+$/.test(e.id));S.restore={n:d.E.length,tgl:d.dibuat?tglWA(isoD(new Date(d.dibuat))):'?',data:d};S.keepY=true;render()}catch(e){toast('File ini bukan cadangan Catatan Cireng')}};fr.readAsText(t.files[0]);t.value='';return}if(t.tagName==='SELECT'&&t.dataset.f)onField(t);if(t.type==='checkbox'&&t.dataset.c!=null&&S.C){setC(t.dataset.c,t.checked);S.keepY=true;render()}});
+document.addEventListener('change',ev=>{const t=ev.target;if(t.id==='restoreFile'&&t.files&&t.files[0]){const fr=new FileReader();fr.onload=()=>{try{const d=JSON.parse(fr.result);if(d.app!=='catatan-cireng'||!Array.isArray(d.E))throw 0;d.E=d.E.filter(e=>e&&typeof e.id==='string'&&typeof e.jenis==='string'&&/^[A-Za-z0-9_\-.:@+~]+$/.test(e.id));S.restore={n:d.E.length,tgl:d.dibuat?tglWA(isoD(new Date(d.dibuat))):'?',data:d};S.keepY=true;render()}catch(e){toast('File ini bukan cadangan Catatan Cireng')}};fr.readAsText(t.files[0]);t.value='';return}if(t.tagName==='SELECT'&&t.dataset.b!=null&&S.B){S.B[t.dataset.b]=t.value;return}if(t.tagName==='SELECT'&&t.dataset.f)onField(t);if(t.type==='checkbox'&&t.dataset.c!=null&&S.C){setC(t.dataset.c,t.checked);S.keepY=true;render()}});
 document.addEventListener('input',ev=>{
   const t=ev.target;if(t.tagName==='SELECT')return;
   if(t.id==='wa'){S.wa=t.value;S.waCtx=null;return}
+  if(t.dataset.b!=null&&S.B){const f=t.dataset.b;if(f==='jumlah'){t.value=t.value.replace(/\D/g,'');S.B.jumlah=+t.value||0}else S.B[f]=t.value;return}
   if(t.id==='tgl'&&t.value){S.tgl=t.value;render();return}
-  if(t.dataset.c!=null&&S.C){const f=t.dataset.c;if(t.type==='checkbox')return;if(/\.(isi|harga|hargaSatuan)$/.test(f)){t.value=t.value.replace(/\D/g,'');setC(f,+t.value||0)}else if(/\.varian$/.test(f)||f==='perl')setC(f+'__txt',t.value);else if(f==='kInti'||f==='kCad')S.C[f]=t.value;else setC(f,t.value);return}
+  if(t.dataset.c!=null&&S.C){const f=t.dataset.c;if(t.type==='checkbox')return;if(/\.(isi|harga|hargaSatuan|hpp|hppPcs|saldoAwal)$/.test(f)){t.value=t.value.replace(/\D/g,'');setC(f,+t.value||0)}else if(/\.varian$/.test(f)||f==='perl')setC(f+'__txt',t.value);else if(f==='kInti'||f==='kCad')S.C[f]=t.value;else setC(f,t.value);return}
   if(!S.F)return;
   if(t.dataset.map){const v=t.value.replace(/\D/g,'');if(v!==t.value)t.value=v;const m=S.F[t.dataset.map]||(S.F[t.dataset.map]={});if(v==='')delete m[t.dataset.key];else m[t.dataset.key]=+v;updHints(t.dataset.map,t.dataset.key);return}
   if(t.dataset.pg!=null){const p=S.F.pengeluaran[+t.dataset.pg];if(!p)return;if(t.dataset.pf==='jumlah'){t.value=t.value.replace(/\D/g,'');p.jumlah=+t.value||0}else p.nama=t.value;updMoney();return}
@@ -1271,8 +1468,13 @@ document.addEventListener('click',async ev=>{
   if(t.dataset.rkcab){S.rkCab=t.dataset.rkcab;render();return}
   if(t.dataset.new){openForm(t.dataset.new);return}
   if(t.dataset.edit){openForm(null,t.dataset.edit);return}
+  if(t.dataset.bedit){const e=E[t.dataset.bedit];if(!e)return;S.bFrom=S.view==='rekap'?'rekap':'hari';S.B=clone(e);S.view='biaya';render();window.scrollTo(0,0);return}
   if(t.dataset.copy){const e=E[t.dataset.copy];if(e)copy(waText(e));return}
   const a=t.dataset.act;if(!a)return;
+  if(a==='bnew'){S.bFrom='hari';S.B={id:null,jenis:'biaya',tanggal:S.tgl,cabang:S.cab,kategori:'Gaji',nama:'',jumlah:0};S.view='biaya';render();window.scrollTo(0,0);return}
+  if(a==='bback'){S.B=null;S.view=S.bFrom||'hari';render();window.scrollTo(0,0);return}
+  if(a==='bsave'){t.disabled=true;await saveBiaya();t.disabled=false;return}
+  if(a==='bdel'){if(!t.dataset.armed){t.dataset.armed='1';t.textContent='Yakin hapus?';setTimeout(()=>{t.dataset.armed='';t.textContent='Hapus'},3000);return}try{await del(S.B.id)}catch(err){return writeErr(err)}S.B=null;S.view=S.bFrom||'hari';render();toast('Biaya dihapus');return}
   if(a==='prev'||a==='next'){S.tgl=addDays(S.tgl,a==='prev'?-1:1);render();return}
   if(a==='back'){if(S.F&&S.F.fromWA&&S.waLast){S.wa=[S.waLast,S.wa].filter(x=>x&&x.trim()).join('\n');S.waLast='';S.F=null;S.view='wa';render();return}S.F=null;S.view='hari';render();return}
   if(a==='save'){t.disabled=true;await doSave();t.disabled=false;return}
@@ -1301,7 +1503,7 @@ document.addEventListener('click',async ev=>{
     if(!C.cabang.length)return toast('Minimal satu cabang');
     C.kat.forEach(k=>{if(k.varian__txt!=null){k.varian=parseList(k.varian__txt,k.varian);delete k.varian__txt}});
     if(C.kInti!=null||C.kCad!=null){const old=C.karyawan,used=new Set(),mk=(txt,cad)=>String(txt).split('\n').map(x=>x.trim()).filter(Boolean).map(nama=>{const o=old.find(k=>nrm(k.nama)===nrm(nama));let id=o?o.id:(nrm(nama).replace(/ /g,'')||'k'),b=id,i=2;while(used.has(id))id=b+i++;used.add(id);return{id,nama,cadangan:cad}});C.karyawan=[...mk(C.kInti??old.filter(k=>!k.cadangan).map(k=>k.nama).join('\n'),false),...mk(C.kCad??old.filter(k=>k.cadangan).map(k=>k.nama).join('\n'),true)];delete C.kInti;delete C.kCad}
-    if(C.perl__txt!=null){const old=C.perl;C.perl=parseList(C.perl__txt,old).map(p=>({...p,harga:+(old.find(o=>o.id===p.id)||{}).harga||0,perPorsi:!!(old.find(o=>o.id===p.id)||{}).perPorsi}));delete C.perl__txt}
+    if(C.perl__txt!=null){const old=C.perl;C.perl=parseList(C.perl__txt,old).map(p=>{const o=old.find(o=>o.id===p.id)||{};return{...p,harga:+o.harga||0,perPorsi:!!o.perPorsi,hppPcs:+o.hppPcs||0}});delete C.perl__txt}
     try{await putCfg(clone(C))}catch(err){return writeErr(err)}CFG=fixCfg(C);if(!CFG.cabang.some(c=>c.id===S.cab))S.cab=CFG.cabang[0].id;S.C=clone(CFG);render();toast('Pengaturan tersimpan');return}
   if(a==='sample'){try{for(const e of SAMPLE)await put(clone(e))}catch(err){return writeErr(err)}S.tgl='2026-11-30';S.cab='kp';S.view='hari';render();toast('Data contoh dimuat');return}
   if(a==='backup'){t.disabled=true;await doBackup();t.disabled=false;return}
