@@ -29,6 +29,10 @@ h1{font-size:clamp(28px,7vw,40px);line-height:1.05;margin:12px 0 4px;font-weight
 .band p{margin:0;opacity:.9}
 .dnav{display:flex;align-items:center;gap:10px;margin-top:6px}
 .dnav button,.chip{min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-weight:700;padding:0 14px}
+.rkf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.rkf.one{grid-template-columns:1fr}
+.rkf label{display:block;font-size:13px;font-weight:600;opacity:.92}
+.rkf select,.rkf input{display:block;width:100%;margin-top:4px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;padding:0 10px;font-size:16px;color-scheme:dark}
+.rkf option{color:#222;background:#fff}
 .dnav input{height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;padding:0 10px;font-size:16px;color-scheme:dark}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip[aria-pressed=true]{background:#fff;color:var(--band);border-color:#fff}
@@ -494,7 +498,7 @@ function ringkas(m){const r=CFG.kat.map(k=>{const t=katPcs(m,k);return t?(pp(k)?
 const keluarOf=e=>(e?.pengeluaran||[]).reduce((a,p)=>a+(+p.jumlah||0),0);
 const masukOf=e=>(+e?.cash||0)+(+e?.qris||0);
 /* pengeluaran diambil dari uang jualan: cash yang dilaporkan sudah dipotong, jadi total jualan = cash + QRIS + pengeluaran */
-const APPVER='2 Des 2026 · harga per tanggal';
+const APPVER='2 Des 2026 · harga per tanggal & pilih periode';
 const kdj=()=>CFG.kelDariJualan!==false;
 const jualOf=e=>masukOf(e)+(kdj()?keluarOf(e):0);
 const bersihOf=e=>kdj()?masukOf(e):masukOf(e)-keluarOf(e);
@@ -891,7 +895,11 @@ function vPanduan(){
 }
 function vWA(){return band(`<h1>Tempel chat WA</h1><p>Salin pesan dari grup, tempel di sini. Angkanya terisi sendiri, tinggal dicek lalu disimpan.</p>`)+`<main><ol class="mini"><li>Di grup WA, tekan lama pesan karyawan → <b>Salin</b>. Boleh beberapa pesan sekaligus.</li><li>Tekan lama kotak di bawah → <b>Tempel</b>.</li><li>Tekan <b>Baca chat</b>, cek sebentar, lalu <b>Simpan</b>.</li></ol><div class="card"><textarea id="wa" placeholder="Contoh:&#10;Pengiriman Kp(bintang)&#10;Senin,30/11/2026&#10;&#10;Cireng biasa&#10;* Aym pdes 20pcs&#10;* Ati 4pcs&#10;&#10;Cireng kuah&#10;* Keju 45pcs(9porsi)" aria-label="Teks chat WA">${esc(S.wa)}</textarea><div class="gap" style="margin-top:0"><button class="btn" data-act="parse" style="flex:1">Baca chat</button>${S.wa?'<button class="btn ghost" data-act="clearwa">Kosongkan</button>':''}</div></div>
 <div class="card"><h3>Yang bisa dibaca</h3><p class="mute">Pengiriman (termasuk "Sisa kemaren"), Update stok, Tambahan stok, Oper stok, Terima oper, dan Laporan pendapatan &amp; pengeluaran. Contoh format lengkapnya ada di Cara pakai. Jenisnya dikenali dari kata pertama, tanggal dari format 30/11/2026, cabang dan penjaga dari baris judul (mis. "Pengiriman Kp(bintang)"). Kalau cabang tidak disebut, dipakai cabang tempat penjaga itu bertugas.</p><p class="mute" style="margin-top:8px">Singkatan seperti "aym pdes", "pdes", dan "ori" sudah dikenali. Singkatan lain bisa ditambah di Atur.</p></div></main>`}
-function range(){const t=today();if(S.rk==='hari')return[t,t,'Hari ini · '+tglPdk(t)];if(S.rk==='kemarin'){const y=addDays(t,-1);return[y,y,'Kemarin · '+tglPdk(y)]}if(S.rk==='7')return[addDays(t,-6),t,'7 hari terakhir'];if(S.rk==='30')return[addDays(t,-29),t,'30 hari terakhir'];if(S.rk==='semua'){const ds=Object.values(E).map(e=>e.tanggal).filter(Boolean).sort();return[ds[0]&&ds[0]<t?ds[0]:t,ds.length&&ds[ds.length-1]>t?ds[ds.length-1]:t,'Semua data']}const d=toD(t);if(S.rk==='bulan')return[isoD(new Date(d.getFullYear(),d.getMonth(),1)),t,'Bulan ini'];return[isoD(new Date(d.getFullYear(),d.getMonth()-1,1)),isoD(new Date(d.getFullYear(),d.getMonth(),0)),'Bulan lalu']}
+function range(){const t=today();
+  if(S.rk==='tgl'){const d=S.rkTgl||t;return[d,d,tglPdk(d)+' '+d.slice(0,4)]}
+  if(S.rk==='bln'){const m=S.rkBln||t.slice(0,7),[y,mo]=m.split('-').map(Number);return[m+'-01',isoD(new Date(y,mo,0)),BLN[mo-1]+' '+y]}
+  if(S.rk==='rentang'){let x=S.rkDari||addDays(t,-6),y=S.rkSampai||t;if(x>y)[x,y]=[y,x];return[x,y,tglPdk(x)+' – '+tglPdk(y)+' '+y.slice(0,4)]}
+  if(S.rk==='hari')return[t,t,'Hari ini · '+tglPdk(t)];if(S.rk==='kemarin'){const y=addDays(t,-1);return[y,y,'Kemarin · '+tglPdk(y)]}if(S.rk==='7')return[addDays(t,-6),t,'7 hari terakhir'];if(S.rk==='30')return[addDays(t,-29),t,'30 hari terakhir'];if(S.rk==='semua'){const ds=Object.values(E).map(e=>e.tanggal).filter(Boolean).sort();return[ds[0]&&ds[0]<t?ds[0]:t,ds.length&&ds[ds.length-1]>t?ds[ds.length-1]:t,'Semua data']}const d=toD(t);if(S.rk==='bulan')return[isoD(new Date(d.getFullYear(),d.getMonth(),1)),t,'Bulan ini'];return[isoD(new Date(d.getFullYear(),d.getMonth()-1,1)),isoD(new Date(d.getFullYear(),d.getMonth(),0)),'Bulan lalu']}
 function rekapData(){
   const[a,b,label]=range(),cabs=S.rkCab==='all'?CFG.cabang.map(c=>c.id):[S.rkCab],rows=[];
   for(let t=a;t<=b;t=addDays(t,1))for(const c of cabs){const d=dayData(t,c);if(!d.es.length&&!d.opEs.length)continue;rows.push({t,c,d,pj:d.penjaga,cash:+d.lap?.cash||0,qris:+d.lap?.qris||0,keluar:keluarOf(d.lap),jual:d.lap?jualOf(d.lap):0,bersih:d.lap?bersihOf(d.lap):0,lap:!!d.lap})}
@@ -909,11 +917,18 @@ function rekapData(){
   T.saldo=cabs.map(c=>{const sp=saldoPada(c,a);return sp.ada?{c,awal:sp.v,akhir:sp.v+(netC[c]||0)}:null}).filter(Boolean);
   return{a,b,label,rows,T};
 }
+function rkFilter(){const t=today(),o=(l,v)=>l.map(([id,nm])=>`<option value="${esc(id)}" ${id===v?'selected':''}>${esc(nm)}</option>`).join('');
+  const per=[['hari','Hari ini'],['kemarin','Kemarin'],['7','7 hari terakhir'],['30','30 hari terakhir'],['bulan','Bulan ini'],['lalu','Bulan lalu'],['tgl','Pilih tanggal'],['bln','Pilih bulan'],['rentang','Pilih rentang'],['semua','Semua data']];
+  const multi=CFG.cabang.length>1;
+  let h=`<div class="rkf ${multi?'':'one'}"><label>Periode<select id="rkSel">${o(per,S.rk)}</select></label>${multi?`<label>Cabang<select id="rkCabSel">${o([['all','Semua cabang'],...CFG.cabang.map(c=>[c.id,c.nama])],S.rkCab)}</select></label>`:''}</div>`;
+  if(S.rk==='tgl')h+=`<div class="rkf one"><label>Tanggal<input type="date" id="rkTgl" value="${esc(S.rkTgl||t)}" max="${t}"></label></div>`;
+  if(S.rk==='bln'){const ds=Object.values(E).map(e=>e.tanggal).filter(Boolean).sort(),m0=(ds[0]||t).slice(0,7),m1=[t,ds[ds.length-1]||t].sort()[1].slice(0,7),ms=[];let[y,m]=m1.split('-').map(Number);for(let i=0;i<120;i++){const k=y+'-'+p2(m);ms.push([k,BLN[m-1]+' '+y]);if(k<=m0)break;m--;if(!m){m=12;y--}}
+    h+=`<div class="rkf one"><label>Bulan<select id="rkBln">${o(ms,S.rkBln||t.slice(0,7))}</select></label></div>`}
+  if(S.rk==='rentang')h+=`<div class="rkf"><label>Dari<input type="date" id="rkDari" value="${esc(S.rkDari||addDays(t,-6))}"></label><label>Sampai<input type="date" id="rkSampai" value="${esc(S.rkSampai||t)}"></label></div>`;
+  return h}
 function vRekap(){
   const{label,rows,T}=rekapData(),masuk=T.cash+T.qris,bersih=kdj()?masuk:masuk-T.keluar;
-  const chips=[['kemarin','Kemarin'],['hari','Hari ini'],['7','7 hari'],['30','30 hari'],['bulan','Bulan ini'],['lalu','Bulan lalu'],['semua','Semua']].map(([v,t])=>`<button class="chip" data-rk="${v}" aria-pressed="${S.rk===v}">${t}</button>`).join('');
-  const cabChips=CFG.cabang.length>1?`<div class="chips">${[['all','Semua cabang'],...CFG.cabang.map(c=>[c.id,c.nama])].map(([v,t])=>`<button class="chip" data-rkcab="${esc(v)}" aria-pressed="${S.rkCab===v}">${esc(t)}</button>`).join('')}</div>`:'';
-  let h=band(`<p style="margin-top:12px">Bersih · ${esc(label)}</p><div class="big-n">${rp(bersih)}</div><p>${T.hari} hari ada laporan</p><div class="chips">${chips}</div>${cabChips}`)+'<main>';
+  let h=band(`<p style="margin-top:12px">Bersih · ${esc(label)}</p><div class="big-n">${rp(bersih)}</div><p>${T.hari} hari ada laporan</p>${rkFilter()}`)+'<main>';
   if(!rows.length&&!T.lr.bl.length)return h+`<div class="card empty"><h2>Belum ada data di periode ini</h2><p class="mute">Coba pilih periode lain.</p></div></main>`;
   h+=`<section class="card nota"><h2>Nota periode</h2><div class="ln"><span>Pendapatan cash</span><i></i><b>${rp(T.cash)}</b></div><div class="ln"><span>Pendapatan QRIS</span><i></i><b>${rp(T.qris)}</b></div>${kdj()?`<div class="ln"><span>Pengeluaran <small class="mute">dari uang jualan</small></span><i></i><b>${rp(T.keluar)}</b></div><div class="ln"><span>Total jualan</span><i></i><b>${rp(masuk+T.keluar)}</b></div>`:`<div class="ln"><span>Pengeluaran cabang</span><i></i><b>−${rp(T.keluar)}</b></div>`}<div class="ln big"><span>Bersih</span><i></i><b>${rp(bersih)}</b></div>
   ${T.lengkap?(hargaLengkap()?`<div class="cek ${T.kurangHari?'kurang':''}"><b>${T.kurangHari?'Setoran kurang di '+T.kurangHari+' hari, total '+rp(T.kurang):'Tidak ada setoran yang kurang'}</b>${T.lebih?' · lebih '+rp(T.lebih):''}<br>Dari ${T.lengkap} hari lengkap: ${kdj()?'total jualan':'setoran'} ${rp(T.setor)}, nilai produk terjual ${esc(rng({mn:T.mn,mx:T.mx}))}.</div>`:`<p class="mute" style="margin-top:8px">Isi harga ${esc(kurangHarga().join(', '))} di Atur untuk mengecek setoran.</p>`):''}
@@ -1463,7 +1478,11 @@ function updHints(map,key){const k=CFG.kat.find(x=>key.startsWith(x.id+':'));if(
 function updMoney(){const a=$('#totMasuk'),b=$('#totKeluar');if(a)a.textContent='Total '+rp(masukOf(S.F));if(b)b.textContent='Total '+rp(keluarOf(S.F))}
 function setC(path,val){const p=path.split('.');let o=S.C;for(let i=0;i<p.length-1;i++)o=o[p[i]];o[p[p.length-1]]=val}
 
-document.addEventListener('change',ev=>{const t=ev.target;if(t.id==='restoreFile'&&t.files&&t.files[0]){const fr=new FileReader();fr.onload=()=>{try{const d=JSON.parse(fr.result);if(d.app!=='catatan-cireng'||!Array.isArray(d.E))throw 0;d.E=d.E.filter(e=>e&&typeof e.id==='string'&&typeof e.jenis==='string'&&/^[A-Za-z0-9_\-.:@+~]+$/.test(e.id));S.restore={n:d.E.length,tgl:d.dibuat?tglWA(isoD(new Date(d.dibuat))):'?',data:d};S.keepY=true;render()}catch(e){toast('File ini bukan cadangan Catatan Cireng')}};fr.readAsText(t.files[0]);t.value='';return}if(t.tagName==='SELECT'&&t.dataset.b!=null&&S.B){S.B[t.dataset.b]=t.value;return}if(t.tagName==='SELECT'&&t.dataset.f)onField(t);if(t.type==='checkbox'&&t.dataset.c!=null&&S.C){setC(t.dataset.c,t.checked);S.keepY=true;render()}});
+document.addEventListener('change',ev=>{const t=ev.target;if(t.id==='restoreFile'&&t.files&&t.files[0]){const fr=new FileReader();fr.onload=()=>{try{const d=JSON.parse(fr.result);if(d.app!=='catatan-cireng'||!Array.isArray(d.E))throw 0;d.E=d.E.filter(e=>e&&typeof e.id==='string'&&typeof e.jenis==='string'&&/^[A-Za-z0-9_\-.:@+~]+$/.test(e.id));S.restore={n:d.E.length,tgl:d.dibuat?tglWA(isoD(new Date(d.dibuat))):'?',data:d};S.keepY=true;render()}catch(e){toast('File ini bukan cadangan Catatan Cireng')}};fr.readAsText(t.files[0]);t.value='';return}if(t.id==='rkSel'){S.rk=t.value;const td=today();if(S.rk==='tgl'&&!S.rkTgl)S.rkTgl=td;if(S.rk==='bln'&&!S.rkBln)S.rkBln=td.slice(0,7);if(S.rk==='rentang'){S.rkDari=S.rkDari||addDays(td,-6);S.rkSampai=S.rkSampai||td}render();return}
+if(t.id==='rkCabSel'){S.rkCab=t.value;render();return}
+if(t.id==='rkBln'){S.rkBln=t.value;render();return}
+if((t.id==='rkTgl'||t.id==='rkDari'||t.id==='rkSampai')&&t.value){S[t.id]=t.value;if(S.rkDari&&S.rkSampai&&S.rkDari>S.rkSampai)[S.rkDari,S.rkSampai]=[S.rkSampai,S.rkDari];render();return}
+if(t.tagName==='SELECT'&&t.dataset.b!=null&&S.B){S.B[t.dataset.b]=t.value;return}if(t.tagName==='SELECT'&&t.dataset.f)onField(t);if(t.type==='checkbox'&&t.dataset.c!=null&&S.C){setC(t.dataset.c,t.checked);S.keepY=true;render()}});
 document.addEventListener('input',ev=>{
   const t=ev.target;if(t.tagName==='SELECT')return;
   if(t.id==='wa'){S.wa=t.value;S.waCtx=null;return}
