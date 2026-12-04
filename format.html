@@ -64,7 +64,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:8px 16px 40px}
   <h1>Cara menulis laporan di grup WA</h1>
   <p>Laporan di grup dibaca otomatis untuk merekap stok dan setoran. Kalau formatnya rapi, tidak ada yang salah hitung dan tidak ada yang perlu ditanya ulang.</p>
   <nav class="nav" aria-label="Lompat ke">
-    <a href="#aturan">Aturan</a><a href="#nama">Nama barang</a><a href="#kuah">Kuah &amp; perlengkapan</a><a href="#kirim">Pengiriman awal</a><a href="#update">Update</a><a href="#tambah">Tambahan</a><a href="#oper">Oper</a><a href="#terima">Terima oper</a><a href="#laporan">Laporan tutup</a><a href="#kalau">Kalau…</a>
+    <a href="#aturan">Aturan</a><a href="#nama">Nama barang</a><a href="#kuah">Kuah &amp; perlengkapan</a><a href="#kirim">Pengiriman awal</a><a href="#update">Update</a><a href="#tambah">Tambahan</a><a href="#oper">Oper</a><a href="#terima">Terima oper</a><a href="#laporan">Laporan tutup</a><a href="#container">Container</a><a href="#kalau">Kalau…</a>
   </nav>
 </div></header>
 <main>
@@ -81,7 +81,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:8px 16px 40px}
     <li>Tulis <b>"Kuah keju"</b> lengkap, jangan cuma "Keju". "Keju" artinya varian cireng.</li>
     <li><b>1 porsi cireng kuah = 1 kuah + 1 ricebowl + 1 chili oil + 1 tutup + 1 sendok.</b> Pembeli tidak boleh diberi lebih apa pun.</li>
     <li><b>1 porsi cireng bojot = 5 pcs cireng kuah tanpa kuah + 1 ricebowl + 1 chili oil + 1 tutup, tanpa sendok.</b> Bojot hanya dijual per porsi dan diambil dari stok cireng kuah. Yang laku ditulis di laporan tutup: <i>Cireng bojot laku 2 porsi</i>.</li>
-    <li>Di pesan Pengiriman, bagian <b>"Sisa kemaren" selalu paling bawah</b>. Semua yang ditulis di bawahnya dianggap sisa.</li>
+    <li>Di pesan Pengiriman, bagian <b>"Sisa kemaren" selalu paling bawah</b>. Semua yang ditulis di bawahnya dianggap sisa. Sisa yang dibawa dari cabang lain ditulis di bagian sendiri: <b>Sisa kemaren dari &lt;cabang&gt;</b> (<a href="#pindah">contoh</a>).</li>
     <li>Memindahkan barang ke cabang lain: kirim pesan <b>Oper stok saat itu juga</b>, hanya selama lapak masih buka (<b>sampai 21.30</b>). Penerima tidak menulisnya sebagai tambahan.</li>
     <li><b>Satu laporan satu pesan.</b> Jangan digabung dengan obrolan lain.</li>
     <li>Salah ketik? <b>Jangan edit pesan lama.</b> Kirim ulang pesan lengkap dengan kata <b>REVISI</b> di baris pertama.</li>
@@ -190,7 +190,66 @@ Sendok 1</pre>
     <li><b>Kuah &amp; perlengkapan</b> yang dibawa wajib ditulis semua (6 barang). Yang tidak dibawa tulis <b>0</b>.</li>
     <li>Bagian <b>Sisa kemaren selalu paling bawah</b>. Semua yang ditulis di bawahnya dianggap sisa semalam, termasuk kuah dan perlengkapan.</li>
     <li>Kalau tidak ada sisa sama sekali, cukup tulis <i>Sisa kemaren habis</i>.</li>
+    <li>Judul kategori boleh diulang sesudah <b>Po baru</b>, misalnya <i>Po lama → Cireng kuah …</i> lalu <i>Po baru → Cireng kuah …</i>. <b>Total</b> cukup ditulis sekali di akhir kategori (Po lama + Po baru).</li>
+    <li>Cireng yang rusak <b>jangan ditulis di dalam sisa</b>, misalnya <i>Jando 1pcs (rijek 3)</i>. Tulis di bagian <b>Reject</b> pada laporan tutup.</li>
   </ul>
+  <h3 id="pindah" style="margin-top:16px">Membawa sisa dari cabang lain (pindah sisa)</h3>
+  <p>Sisa semalam dari cabang yang sepi boleh dibawa ke cabang yang ramai pagi harinya. Ini <b>bukan oper</b>. Malamnya, sisa tetap ditulis di laporan tutup cabang asal. Paginya:</p>
+  <ul class="rules small">
+    <li><b>Di pengiriman cabang tujuan</b>, tambahkan bagian paling bawah <b>Sisa kemaren dari &lt;cabang asal&gt;</b> lalu rinciannya: cireng, kuah &amp; perlengkapan. Sisa cabang sendiri tetap ditulis di bagian <b>Sisa kemaren</b> biasa, walaupun habis.</li>
+    <li><b>Di pengiriman cabang asal</b> (kalau hari itu buka), tulis <b>Sisa kemaren pindah ke &lt;cabang tujuan&gt;</b>. Kalau hanya sebagian yang dibawa, tulis juga <b>Sisa kemaren</b> yang masih ada di cabang asal.</li>
+    <li>Yang membawa barangnya yang menulis. Aplikasi mengurangi stok awal cabang asal dan mengecek angkanya dengan laporan tutup cabang asal.</li>
+  </ul>
+<pre class="wa" id="f-pindah">Pengiriman Unsika (Kia)
+Jumat, 04/12/2026
+
+Cireng biasa
+* Aym pds 24pcs
+* Jando 16pcs
+Total 40pcs
+
+Cireng kuah
+* Keju 30pcs (6 porsi)
+Total 6porsi
+
+Kuah &amp; perlengkapan
+Kuah keju 10
+Creamy 12
+Ricebowl 22
+Chili oil 22
+Tutup 22
+Sendok 22
+
+Sisa kemaren
+Cireng biasa
+* Aym pds 2pcs
+Cireng kuah habis
+Kuah keju habis
+Creamy habis
+Ricebowl habis
+Chili oil habis
+Tutup habis
+Sendok habis
+
+Sisa kemaren dari Taman Ibu
+Cireng biasa
+* Aym ori 4pcs
+* Keju 4pcs
+Total 8pcs
+Cireng kuah
+* Aym pds 10pcs
+* Aym ori 1pcs
+* Jando 1pcs
+Total 12pcs
+Kuah keju 3
+Creamy habis
+Ricebowl 3
+Chili oil 3
+Tutup 3
+Sendok 3</pre>
+  <button class="btn" data-copy="f-pindah">Salin contoh pindah sisa (cabang tujuan)</button>
+  <p style="margin-top:12px">Di pengiriman cabang asal hari itu, bagian paling bawahnya cukup:</p>
+<pre class="wa" id="f-pindah2">Sisa kemaren pindah ke Unsika</pre>
 </section>
 
 <section class="card" id="update">
@@ -378,12 +437,86 @@ Total 3porsi</pre></div>
   </div>
 </section>
 
+<section class="card" id="container">
+  <h2><span class="num">7</span>Laporan tutup container</h2>
+  <div class="meta"><span class="tag">Khusus penjaga container</span><span class="tag">Hitung saat container tutup</span><span class="tag red">Kirim paling lambat 23.00</span></div>
+  <p class="small">Sama seperti laporan tutup biasa, ditambah dua bagian: <b>Online</b> dan <b>Menu laku</b>. Nama menu di contoh ini hanya contoh; pakai nama menu dari daftar pemilik.</p>
+<pre class="wa" id="f-container">Laporan Container (Nama)
+Jumat, 08/01/2027
+
+Pendapatan di luar petty cash
+Cash 650.000
+Qris 300.000
+Total 950.000
+
+Online
+GrabFood 120.000
+GoFood 85.000
+ShopeeFood 0
+Total online 205.000
+
+Pengeluaran
+Es batu 10.000
+Uang makan 10.000
+
+Sisa produk
+Cireng biasa habis
+Cireng kuah
+* Jando 10pcs
+* Keju 15pcs
+Total 5porsi
+
+Cireng bojot laku 2 porsi
+
+Menu laku
+Es teh 12
+Kopi susu 5
+Mie goreng 4
+Air mineral 6
+
+Sisa lain-lain
+Kuah keju 6
+Creamy habis
+Ricebowl 8
+Chili oil 8
+Tutup 8
+Sendok 10
+
+Yang mau habis
+Gelas plastik
+
+Reject
+gak ada</pre>
+  <button class="btn" data-copy="f-container">Salin contoh Laporan container</button>
+  <ul class="rules small">
+    <li><b>Cash dan QRIS</b> hanya uang yang diterima langsung di container. Uang dari pesanan online <b>jangan</b> dimasukkan ke cash atau QRIS.</li>
+    <li><b>Online</b>: tulis omzet kotor tiap platform dari aplikasi merchant (sebelum dipotong komisi), dalam rupiah. <b>Semua platform ditulis</b>, yang tidak ada pesanan tulis 0. Nama platform di awal baris: <i>GoFood 85.000</i>.</li>
+    <li><b>Menu laku</b>: jumlah yang laku hari itu per menu, satu menu satu baris, <b>termasuk yang dipesan lewat online</b>. Tulis jumlahnya, bukan rupiahnya: <i>Es teh 12</i>.</li>
+    <li>Cireng, termasuk yang dijual online, tetap dihitung dari <b>sisa produk</b> seperti biasa.</li>
+    <li>Belanja bahan yang dibayar dari uang jualan (es batu, gas, dll.) ditulis di <b>Pengeluaran</b>.</li>
+  </ul>
+  <div class="cmp">
+    <div class="no"><b>✗ Salah</b><pre>Cash 650.000
+Qris 300.000
+GoFood 85.000
+Es teh 60.000</pre><div style="margin-top:6px">Online dicampur dengan cash/QRIS dan menu ditulis rupiahnya. Uang online dan jumlah es teh tidak bisa dihitung.</div></div>
+    <div class="yes"><b>✓ Benar</b><pre>Cash 650.000
+Qris 300.000
+
+Online
+GoFood 85.000
+
+Menu laku
+Es teh 12</pre></div>
+  </div>
+</section>
+
 <section class="card" id="kalau">
   <h2>Kalau…</h2>
   <details class="faq"><summary>Salah ketik di pesan yang sudah terkirim</summary><p>Jangan edit pesan lama. Kirim ulang <b>pesan lengkap</b> dengan kata <b>REVISI</b> di depan, misalnya <i>REVISI Tambahan stok Unsika (Kia)</i>. Pesan lama otomatis diganti.</p></details>
   <details class="faq"><summary>Lupa melapor oper</summary><p>Kirim pesan Oper stok sekarang juga, lengkap dengan tanggal oper. Kalau lupa variannya, tanyakan ke penerima. Kalau tetap tidak ingat, tulis perkiraan dan beri tahu di grup bahwa variannya perkiraan.</p></details>
-  <details class="faq"><summary>Mau memindahkan sisa setelah lapak tutup</summary><p>Itu bukan oper. Barangnya tetap ditulis sebagai sisa di laporan tutupmu, lalu dipindah lewat pengiriman awal besok.</p></details>
-  <details class="faq"><summary>Ada cireng yang rusak, jatuh, atau dibuang</summary><p>Tulis di bagian <b>Reject</b> pada laporan tutup, lengkap dengan varian dan jumlahnya.</p></details>
+  <details class="faq"><summary>Mau memindahkan sisa setelah lapak tutup</summary><p>Itu bukan oper. Malam ini barangnya tetap ditulis sebagai sisa di laporan tutupmu. Besok pagi, di pengiriman awal cabang tujuan tulis <b>Sisa kemaren dari &lt;cabangmu&gt;</b> + rinciannya, dan di pengiriman cabangmu tulis <b>Sisa kemaren pindah ke &lt;cabang tujuan&gt;</b>. Lihat <a href="#pindah">contoh pindah sisa</a>.</p></details>
+  <details class="faq"><summary>Ada cireng yang rusak, jatuh, atau dibuang</summary><p>Tulis di bagian <b>Reject</b> pada laporan tutup, lengkap dengan varian dan jumlahnya. Jangan ditulis di dalam baris sisa (misalnya <i>Jando 1pcs (rijek 3)</i>), dan jangan ikut dihitung di Total sisa.</p></details>
   <details class="faq"><summary>Ada ricebowl, sendok, atau perlengkapan lain yang rusak atau jatuh</summary><p>Tulis di bagian <b>Reject</b> pada laporan tutup, misalnya <i>Sendok 1 jatuh</i>. Sisanya tetap ditulis sesuai hitungan. Pemakaiannya nanti terlihat lebih 1 dari porsi, dan alasannya sudah jelas.</p></details>
   <details class="faq"><summary>Ada pembeli yang diberi diskon atau gratis</summary><p>Tulis di bagian <b>Pengeluaran</b> pada laporan tutup. <b>Tulis nilai uangnya dulu</b>, baru keterangannya. Contoh: <i>Diskon 5.000</i> atau <i>Gratis 11.000 (1 porsi biasa)</i>. Kalau tidak ditulis, setoran terlihat kurang.</p></details>
   <details class="faq"><summary>Pakai uang jualan untuk keperluan lapak</summary><p>Tulis di <b>Pengeluaran</b> dengan nama dan jumlahnya, misalnya <i>Uang makan 10.000</i> atau <i>Plastik 5.000</i>. Cash yang ditulis adalah sisa uang setelah dipakai.</p></details>
