@@ -7,46 +7,52 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Eczar:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#55190e">
+<link rel="icon" href="icon-192.png">
 <style>
-/* Halaman untuk karyawan: cara menulis laporan di grup WA. Tidak menyimpan data apa pun. */
+/* Halaman untuk karyawan: cara menulis laporan di grup WA. Tidak menyimpan data apa pun.
+   Warna brand Cirengku (6 Des 2026, sama dengan aplikasi): latar kuning #fecf67, band cokelat #55190e, judul Eczar, teks Nunito; merah hanya untuk "Salah". */
 :root{color-scheme:light dark;
---bg:light-dark(#fffdf9,#15100d);--card:light-dark(#ffffff,#211915);--ink:light-dark(#2a1d16,#f7ece3);--mute:light-dark(#7d6b5f,#b9a596);
---line:light-dark(#eee1d4,#3a2d25);--chili:light-dark(#b8321a,#e8603f);--band:light-dark(#b8321a,#8c2311);--gold:#f2b134;--goldsoft:light-dark(#fff3d6,#3a2c12);--soft:light-dark(#fbf3ea,#1c1511);
---okbg:light-dark(#e3f4e7,#16301d);--okink:light-dark(#1d6b34,#8fd6a3);--nobg:light-dark(#fde4dd,#3d1a12)}
+--bg:light-dark(#fecf67,#1e120c);--card:light-dark(#fffaf0,#2b1a12);--ink:light-dark(#55190e,#fbeed6);--mute:light-dark(#7a4a33,#d7b19d);
+--line:light-dark(#e6cda4,#4a3022);--soft:light-dark(#fbefd6,#241610);--goldsoft:light-dark(#fdedc0,#3a2a14);
+--yel:#fecf67;--brown:#55190e;--band:#55190e;--bandink:#fff3dc;--pri:light-dark(#55190e,#fecf67);--onpri:light-dark(#fecf67,#3a1a0c);--gold:light-dark(#b5773f,#d9a05b);
+--chili:light-dark(#a3271b,#ff8a70);--okbg:light-dark(#dff3e4,#16301d);--okink:light-dark(#1d6b34,#8fd6a3);--nobg:light-dark(#fde4dc,#45201a);
+--serif:'Eczar',Georgia,'Noto Serif',serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Plus Jakarta Sans',system-ui,sans-serif}
-.band{background:var(--band);color:#fff;padding:18px max(4vw,16px) 22px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Nunito',system-ui,sans-serif}
+.band{background:var(--band);color:var(--bandink);padding:18px max(4vw,16px) 22px}
 .wrap,main{max-width:720px;margin:auto}
-.brand{font-weight:800;font-size:15px;opacity:.95}
-h1{font-size:clamp(28px,7.5vw,40px);line-height:1.08;margin:10px 0 8px;font-weight:800;text-wrap:balance}
+.brand{font-family:var(--serif);font-weight:600;font-size:18px;color:var(--yel)}
+h1{font-family:var(--serif);font-size:clamp(28px,7.5vw,40px);line-height:1.1;margin:10px 0 8px;font-weight:600;text-wrap:balance;color:var(--yel)}
 .band p{margin:0;opacity:.92}
 .nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.nav a{min-height:40px;display:inline-flex;align-items:center;border-radius:99px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:14px;padding:0 14px;text-decoration:none}
+.nav a{min-height:40px;display:inline-flex;align-items:center;border-radius:99px;border:1px solid rgba(254,207,103,.4);background:rgba(254,207,103,.1);color:var(--bandink);font-weight:700;font-size:14px;padding:0 14px;text-decoration:none}
+.nav a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 main{padding:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 16px;scroll-margin-top:12px}
-h2{font-size:22px;line-height:1.2;margin:0 0 6px}
+h2{font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.2;margin:0 0 6px}
 h3{font-size:17px;margin:14px 0 6px}
 .mute{color:var(--mute)}
 .small{font-size:14.5px}
 ol.rules,ul.rules{margin:8px 0 0;padding-left:22px}
 .rules li{margin:9px 0}
-.rules li::marker{font-weight:800;color:var(--chili)}
+.rules li::marker{font-weight:800;color:var(--gold)}
 .tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--goldsoft);margin:2px 6px 2px 0}
 .tag.red{background:var(--nobg);color:var(--chili)}
-pre.wa{white-space:pre-wrap;background:light-dark(#e7f6dd,#1d2a17);border-radius:12px 12px 12px 4px;padding:14px 16px;font:16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;margin:10px 0;border:1px solid light-dark(#cfe8bf,#2e4424)}
-.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border-radius:12px;border:0;background:var(--chili);color:#fff;font:inherit;font-weight:700;cursor:pointer}
-.btn.done{background:#2e7d4a}
+pre.wa{white-space:pre-wrap;background:light-dark(#e7f6dd,#1d2a17);border-radius:12px 12px 12px 4px;padding:14px 16px;font:16px/1.5 'Nunito',system-ui,sans-serif;margin:10px 0;border:1px solid light-dark(#cfe8bf,#2e4424)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border-radius:12px;border:0;background:var(--pri);color:var(--onpri);font:inherit;font-weight:700;cursor:pointer}
+.btn.done{background:#2e7d4a;color:#fff}
 .cmp{display:grid;gap:10px;margin-top:12px}
 @media(min-width:600px){.cmp{grid-template-columns:1fr 1fr}}
 .no,.yes{border-radius:12px;padding:12px 14px;font-size:15px}
 .no{background:var(--nobg)}.yes{background:var(--okbg)}
 .no b,.yes b{display:block;margin-bottom:4px}
 .no b{color:var(--chili)}.yes b{color:var(--okink)}
-.no pre,.yes pre{margin:0;white-space:pre-wrap;font:15px/1.45 'Plus Jakarta Sans',system-ui,sans-serif}
+.no pre,.yes pre{margin:0;white-space:pre-wrap;font:15px/1.45 'Nunito',system-ui,sans-serif}
 .meta{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 2px}
-.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#3a2300;font-weight:800;font-size:15px;margin-right:8px;vertical-align:2px}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--yel);color:var(--brown);border:2px solid var(--gold);font-weight:800;font-size:15px;margin-right:8px;vertical-align:2px}
 table{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:6px}
 td{padding:8px 6px;border-top:1px dashed var(--line);vertical-align:top}
 td:first-child{font-weight:700;width:38%}
@@ -54,13 +60,13 @@ td:first-child{font-weight:700;width:38%}
 .faq:first-of-type{border-top:0}
 .faq summary{font-weight:700;cursor:pointer}
 .faq p{margin:8px 0 0}
-a{color:var(--chili);font-weight:700}
+a{color:var(--pri);font-weight:700}
 footer{text-align:center;color:var(--mute);font-size:14px;padding:8px 16px 40px}
 </style>
 </head>
 <body>
 <header class="band"><div class="wrap">
-  <div class="brand">Cireng · Grup laporan</div>
+  <div class="brand">Cirengku · Grup laporan</div>
   <h1>Cara menulis laporan di grup WA</h1>
   <p>Laporan di grup dibaca otomatis untuk merekap stok dan setoran. Kalau formatnya rapi, tidak ada yang salah hitung dan tidak ada yang perlu ditanya ulang.</p>
   <nav class="nav" aria-label="Lompat ke">
