@@ -150,7 +150,7 @@ textarea#wa{width:100%;min-height:260px;border:1px solid var(--line);border-radi
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Catatan Cireng">
+<meta name="apple-mobile-web-app-title" content="Cirengku">
 </head>
 <body>
 <div id="app"></div>
@@ -636,7 +636,7 @@ function ringkas(m){const r=CFG.kat.map(k=>{const t=katPcs(m,k);return t?(pp(k)?
 const keluarOf=e=>(e?.pengeluaran||[]).reduce((a,p)=>a+(+p.jumlah||0),0);
 const masukOf=e=>(+e?.cash||0)+(+e?.qris||0);
 /* pengeluaran diambil dari uang jualan: cash yang dilaporkan sudah dipotong, jadi total jualan = cash + QRIS + pengeluaran */
-const APPVER='6 Des 2026 (2) · pilihan tema + daftar setoran';
+const APPVER='6 Des 2026 (3) · nama ikon Cirengku';
 /* tema per HP: Otomatis (ikut HP) / Terang / Gelap. Disimpan di localStorage sendiri, bukan CFG (tidak ikut cadangan). Versi Claude: TEMA=false */
 const TEMA=/*TEMA*/true,TEMAK='cireng-tema';
 function temaNow(){try{const t=localStorage.getItem(TEMAK);return t==='light'||t==='dark'?t:'auto'}catch(e){return'auto'}}

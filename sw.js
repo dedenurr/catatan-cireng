@@ -1,7 +1,7 @@
 /* Catatan Cireng: simpan aplikasi di HP supaya bisa dibuka tanpa sinyal.
    Halaman aplikasi diambil dari internet dulu (supaya versi baru langsung terpakai), dan memakai simpanan kalau tidak ada sinyal.
    Halaman lain (mis. format.html untuk karyawan) disimpan terpisah, tidak menimpa aplikasi. */
-const C='catatan-cireng-v4';
+const C='catatan-cireng-v5';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
