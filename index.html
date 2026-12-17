@@ -340,6 +340,10 @@ function parseWA(text,cfg,fallbackDate){
     if(/^(jam|pukul)\b/.test(L)||/^\d{1,2}[.:]\d{2}$/.test(raw))continue;
     if(/^total\b/.test(L)&&(sec==='online'||/^total (online|ojol)\b/.test(L))){const rv=moneyOf(raw),t=onSum();if(rv&&t&&rv.v!==t)out.warnings.push(`Total online di pesan ${raw.replace(/^total\W*(online|ojol)?\W*/i,'')} tidak sama dengan jumlah per platform (${t.toLocaleString('id-ID')}). Cek lagi angkanya.`);continue}
     if(/^total\b/.test(L)){cekTotal(raw);continue}
+    /* 17 Des: di pengiriman, judul "Sisa lain-lain" (dari format laporan tutup) = sisa kuah & perlengkapan KEMAREN, bukan yang dikirim.
+       Dulu dibaca sebagai bagian "Kuah & perlengkapan" sehingga menimpa angka kiriman (Kp 16 Des, Koramil 11 Des) atau sisa terhitung dua kali (Unsika 16 Des).
+       Kalau sedang di bagian sisa (mis. "Sisa kemaren" atau "Sisa kemaren dari X"), judul ini melanjutkan bagian itu. */
+    if(out.jenis==='kirim'&&/^sisa\b/.test(L)&&/sisa lain|lain lain/.test(L)){if(sec!=='sisa'){sec='sisa';sisaT=null;po='';out.adaSisaAwal=true;out.sisaSendiri=true}kat=null;blk={};bareKuah=false;out.adaSisaLain=true;continue}
     if(/sisa lain|lain lain/.test(L)){sec='lain';kat=null;blk={};bareKuah=false;out.adaSisaLain=true;continue}
     if(isOnHead(L)){sec='online';kat=null;blk={};continue}
     if(isMdHead(L)){sec='mandiri';kat=null;blk={};continue}
@@ -474,6 +478,9 @@ function parseWA(text,cfg,fallbackDate){
   if(out.jenis==='kirim'&&(Object.keys(out.items).length||Object.keys(out.perl).length)){const miss=cfg.perl.filter(pk=>out.perl[pk.id]==null).map(pk=>pk.nama);
     if(miss.length===cfg.perl.length)out.warnings.push('Kuah & perlengkapan yang dikirim tidak ditulis sama sekali. Minta penjaga menulis semuanya (yang tidak dibawa tulis 0).');
     else if(miss.length)out.warnings.push('Pengiriman awal tidak menyebut: '+miss.join(', ')+'. Kalau dibawa, minta penjaga menulis jumlahnya. Kalau tidak dibawa, isi 0.')}
+  /* 17 Des: cireng kuah dikirim, tapi kuah & perlengkapan yang dikirim 0 semua (gejala Kp 16 Des) */
+  if(out.jenis==='kirim'){const kq=cfg.kat.filter(k=>k.pakaiKuah&&+k.isi>0).reduce((a,k)=>a+Object.entries(out.items).filter(([x])=>x.startsWith(k.id+':')).reduce((s,[,v])=>s+(+v||0),0)/k.isi,0),pv=Object.values(out.perl);
+    if(kq>0&&pv.length&&pv.every(v=>!(+v>0)))out.warnings.push('Cireng kuah dikirim '+String(Math.round(kq*10)/10).replace('.',',')+' porsi, tapi kuah & perlengkapan yang dikirim 0 semua. Kalau ada yang dibawa, isi jumlahnya. Kalau memang tidak dibawa karena sisa kemaren masih cukup, abaikan.')}
   if(out.jenis==='laporan'&&!out.adaSisaLain&&!Object.keys(out.perl).length)out.warnings.push('Sisa kuah & perlengkapan (sisa lain-lain) tidak ditulis. Laku per jenis kuah dan pemakaian perlengkapan tidak bisa dihitung. Minta penjaga melengkapi.');
   if(out.jenis==='laporan'&&(out.adaSisaLain||Object.keys(out.perl).length)){const miss=cfg.perl.filter(pk=>!(+pk.harga>0)&&out.perl[pk.id]==null).map(pk=>pk.nama);if(miss.length)out.warnings.push('Sisa '+miss.join(', ')+' tidak ditulis, jadi pemakaiannya tidak bisa dicek. Minta penjaga menulisnya, walaupun habis.')}
   if(out.jenis==='laporan'&&(out.adaSisaLain||Object.keys(out.perl).length))for(const pk of cfg.perl)if(+pk.harga>0&&out.perl[pk.id]==null){out.perl[pk.id]=0;out.warnings.push(pk.nama+' tidak disebut di sisa lain-lain, dianggap habis (0). Ubah kalau salah.')}
@@ -639,7 +646,7 @@ function ringkas(m){const r=CFG.kat.map(k=>{const t=katPcs(m,k);return t?(pp(k)?
 const keluarOf=e=>(e?.pengeluaran||[]).reduce((a,p)=>a+(+p.jumlah||0),0);
 const masukOf=e=>(+e?.cash||0)+(+e?.qris||0);
 /* pengeluaran diambil dari uang jualan: cash yang dilaporkan sudah dipotong, jadi total jualan = cash + QRIS + pengeluaran */
-const APPVER='6 Des 2026 (4) · kiriman PH per hari';
+const APPVER='17 Des 2026 · perbaikan Sisa lain-lain di pengiriman';
 /* tema per HP: Otomatis (ikut HP) / Terang / Gelap. Disimpan di localStorage sendiri, bukan CFG (tidak ikut cadangan). Versi Claude: TEMA=false */
 const TEMA=/*TEMA*/true,TEMAK='cireng-tema';
 function temaNow(){try{const t=localStorage.getItem(TEMAK);return t==='light'||t==='dark'?t:'auto'}catch(e){return'auto'}}
@@ -2066,7 +2073,12 @@ function cekTambahan(r){
     const g=operGroups(r.tanggal).find(x=>x.asal===(r.jenis==='oper'?r.cabang:r.lawan)&&x.tujuan===tuj);
     if(g&&r.jenis==='terima'&&g.kirim.length){const sm=srtMap(g.kI)===srtMap(r.items)&&srtMap(g.kP)===srtMap(r.perl);W.push(sm?'Cocok dengan laporan oper dari pengirim.':'Beda dengan laporan oper dari pengirim. Setelah disimpan, aplikasi memakai angka penerima dan menandainya di Hari ini.')}
   }
-  if(r.jenis==='kirim'){normPindah(r);if(r.sisaHabisSemua)for(const p of CFG.perl)r.sisaAwalPerl[p.id]=0;r.wSisa=cekSisaKirim(r);r.tebak=tebakPindah(r)}
+  if(r.jenis==='kirim'){normPindah(r);if(r.sisaHabisSemua)for(const p of CFG.perl)r.sisaAwalPerl[p.id]=0;r.wSisa=cekSisaKirim(r);r.tebak=tebakPindah(r);
+    /* 17 Des: kuah & perlengkapan yang dikirim sama persis dengan sisa kemaren (yang ditulis, atau sisa laporan semalam yang nanti diisi otomatis) = kemungkinan sisa ditulis dua kali */
+    const ref=Object.keys(r.sisaAwalPerl||{}).length?r.sisaAwalPerl:((prevLap(r.tanggal,r.cabang)||{}).perl||{}),pe=Object.entries(r.perl||{});
+    if(pe.some(([,v])=>+v>0)&&pe.every(([k,v])=>ref[k]!=null&&+ref[k]===+v))W.push('Kuah & perlengkapan yang dikirim ('+plTxt(r.perl)+') sama persis dengan sisa kemaren. Kemungkinan sisa ditulis dua kali. Kalau hari ini tidak ada kuah & perlengkapan yang dikirim, isi 0 di bagian yang dikirim; sisa kemaren cukup di bagian sisa.')}
+  /* 17 Des: oper dengan cabang asal = tujuan (mis. "Bazar ke Kp" padahal di Atur ada Bazar 1 dan Bazar 2) */
+  if(OPJ.includes(r.jenis)&&r.lawan&&r.lawan===r.cabang&&!W.some(w=>/asal dan tujuan sama/.test(w)))W.push('Cabang asal dan tujuan oper sama ('+cabNm(r.cabang)+'). Kemungkinan nama salah satu cabang di pesan tidak dikenali. Pilih cabang yang benar di form sebelum menyimpan.');
   if(r.jenis==='laporan'||r.jenis==='update'){const d=dayData(r.tanggal,r.cabang);
     if(d.known){const lebih=keysOf().map(x=>{const st=(+d.awal[x.key]||0)+(d.masuk[x.key]||0)+(d.opIn[x.key]||0)-(d.opOut[x.key]||0),si=(+r.items[x.key]||0)+(+(r.reject||{})[x.key]||0);return{...x,st,si}}).filter(x=>x.si>x.st);
       if(lebih.length)W.push('Sisa lebih banyak dari stok yang tercatat: '+lebih.map(x=>short(x.k).toLowerCase()+' '+x.v.nama.toLowerCase()+' sisa '+x.si+', stok '+x.st).join('; ')+'. Kemungkinan ada kiriman, tambahan, atau oper masuk yang belum dicatat, atau salah hitung.')}}
