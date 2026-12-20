@@ -37,14 +37,12 @@ button,input,select,textarea{font:inherit;color:inherit}
 h1{font-family:var(--serif);font-size:clamp(28px,7vw,40px);line-height:1.08;margin:12px 0 4px;font-weight:600;text-wrap:balance}.band h1{color:var(--yel)}
 .band p{margin:0;opacity:.9}
 .dnav{display:flex;align-items:center;gap:10px;margin-top:6px}
-.dnav button,.chip{min-height:44px;border-radius:12px;border:1px solid rgba(254,207,103,.38);background:rgba(254,207,103,.1);color:var(--bandink);font-weight:700;padding:0 14px}
+.dnav button{min-height:44px;border-radius:12px;border:1px solid rgba(254,207,103,.38);background:rgba(254,207,103,.1);color:var(--bandink);font-weight:700;padding:0 14px}
 .rkf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.rkf.one{grid-template-columns:1fr}
 .rkf label{display:block;font-size:13px;font-weight:600;opacity:.92}
 .rkf select,.rkf input{display:block;width:100%;margin-top:4px;height:44px;border-radius:12px;border:1px solid rgba(254,207,103,.38);background:rgba(254,207,103,.1);color:var(--bandink);padding:0 10px;font-size:16px;color-scheme:dark}
 .rkf option{color:#222;background:#fff}
 .dnav input{height:44px;border-radius:12px;border:1px solid rgba(254,207,103,.38);background:rgba(254,207,103,.1);color:var(--bandink);padding:0 10px;font-size:16px;color-scheme:dark}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chip[aria-pressed=true]{background:var(--yel);color:var(--brown);border-color:var(--yel)}
 .track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:18px;position:relative}
 .track:before{content:'';position:absolute;left:12.5%;right:12.5%;top:14px;height:3px;background:rgba(183,135,95,.55)}
 .track div{text-align:center;font-size:12.5px;font-weight:600;position:relative}
@@ -65,7 +63,7 @@ main{max-width:720px;margin:auto;padding:16px}
 .btn.ghost{background:transparent;color:var(--pri);border:1px solid var(--line)}
 .btn.gold{background:var(--yel);color:var(--brown);border:1px solid var(--gold)}
 .btn.wide{width:100%}
-.btn:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.nav button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.nav button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 0;border-top:1px dashed var(--line)}
 .kath+.row{border-top:0}
 .nm{font-weight:600}.nm em{display:block;font-style:normal;font-size:13px;color:var(--mute);font-weight:500;min-height:1em}
@@ -646,7 +644,7 @@ function ringkas(m){const r=CFG.kat.map(k=>{const t=katPcs(m,k);return t?(pp(k)?
 const keluarOf=e=>(e?.pengeluaran||[]).reduce((a,p)=>a+(+p.jumlah||0),0);
 const masukOf=e=>(+e?.cash||0)+(+e?.qris||0);
 /* pengeluaran diambil dari uang jualan: cash yang dilaporkan sudah dipotong, jadi total jualan = cash + QRIS + pengeluaran */
-const APPVER='17 Des 2026 · perbaikan Sisa lain-lain di pengiriman';
+const APPVER='20 Des 2026 · pilih cabang lewat daftar';
 /* tema per HP: Otomatis (ikut HP) / Terang / Gelap. Disimpan di localStorage sendiri, bukan CFG (tidak ikut cadangan). Versi Claude: TEMA=false */
 const TEMA=/*TEMA*/true,TEMAK='cireng-tema';
 function temaNow(){try{const t=localStorage.getItem(TEMAK);return t==='light'||t==='dark'?t:'auto'}catch(e){return'auto'}}
@@ -916,7 +914,8 @@ function vHari(){
   const c=cab(S.cab),d=dayData(S.tgl,S.cab);
   const lists={kirim:d.kirim,update:d.upd,tambah:d.tambah,laporan:d.lap?[d.lap]:[]};
   const SHORT={kirim:'Kiriman',update:'Update',tambah:'Tambah',laporan:'Laporan'};const track=STEPS.map(([j,t],i)=>`<div class="${lists[j].length?'on':''}"><i>${lists[j].length?CHECK:i+1}</i>${esc(SHORT[j]||t.split(' ')[0])}</div>`).join('');
-  const chips=CFG.cabang.length>1?`<div class="chips">${CFG.cabang.map(x=>`<button class="chip" data-cab="${esc(x.id)}" aria-pressed="${x.id===S.cab}">${esc(x.nama)}</button>`).join('')}</div>`:'';
+  /* 20 Des: cabang dipilih lewat daftar (select) seperti di Rekap, bukan tombol per cabang (masukan istri: 8 cabang memakan 3 baris) */
+  const chips=CFG.cabang.length>1?`<div class="rkf one"><label>Cabang<select id="cabSel">${CFG.cabang.map(x=>`<option value="${esc(x.id)}"${x.id===S.cab?' selected':''}>${esc(x.nama)}</option>`).join('')}</select></label></div>`:'';
   let h=band(`<h1>${esc(c.nama)}${d.penjaga?' · '+esc(pjNm(d.penjaga)):''}</h1><p>${c.lengkap?esc(c.lengkap)+' · ':''}${esc(tglPjg(S.tgl))}${S.tgl===today()?' · hari ini':''}</p>
    <div class="dnav"><button data-act="prev" aria-label="Hari sebelumnya">‹</button><input type="date" id="tgl" value="${S.tgl}" aria-label="Pilih tanggal"><button data-act="next" aria-label="Hari berikutnya">›</button></div>${chips}<div class="track">${track}</div>`);
   h+='<main>'+(readOnly?'':`<button class="btn cta wide" data-view="wa"><svg class="ic" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9zM9 11h6M9 15h4"/></svg>Tempel chat dari grup WA</button>`)+overview();
@@ -1005,7 +1004,7 @@ function pindahCard(d){
       if(ps||gb){W.push('Sisa kemarin di pengiriman '+T+' sepertinya sudah termasuk sisa dari '+[...new Set(gT.map(y=>cabNm(y.asal)))].join(' dan ')+'. Barang yang sama terhitung dua kali.');fx+=btn(kt.id,'tujuan:'+x.tujuan,ps?'tujuan-persis':'tujuan','Betulkan: sisa kemarin '+T+' = sisa '+T+' sendiri')}}
     return `<div class="opg"><div class="oph"><b>${keluar?'Keluar ke '+esc(T):'Masuk dari '+esc(A)}</b><span class="stt ${cls}">${esc(lbl)}</span></div><p class="mute">Dipakai: ${esc(pinTxt(x.I,x.P))} <small>(${esc(src)})</small>. ${esc(keluar?'Sudah dikurangi dari stok awal '+A+'.':'Sudah termasuk di stok awal '+T+'.')}</p>${W.map(w=>`<div class="cek kurang" style="margin-top:8px">${esc(w)}</div>`).join('')}${fx}</div>`};
   let h='';
-  if(tb)h+=`<div class="warn" style="margin-top:8px"><b>${esc(tebakTxt(tb,c))}</b><div>Apakah sisa ini dipindah dari ${esc(tebakNm(tb))}? ${esc(tebakSesudah(tb,c))}</div>${readOnly?'':`<div class="gap"><button class="btn" data-act="tebakyaE" data-id="${esc(ke.id)}">Ya, dari ${esc(tebakNm(tb))}</button><button class="btn ghost" data-act="tebaktdkE" data-id="${esc(ke.id)}">Bukan</button></div>`}</div>`;
+  if(tb)h+=`<div class="warn" style="margin-top:8px"><b>${esc(tebakTxt(tb,c))}</b><div>Apakah sisa ini dipindah dari ${esc(tebakNm(tb))}? ${esc(tebakSesudah(tb,c))}</div>${(()=>{const a=tebakAwas(tb,c,S.tgl);return a?`<div class="awas" style="margin-top:6px"><b>${esc(a)}</b></div>`:''})()}${readOnly?'':`<div class="gap"><button class="btn" data-act="tebakyaE" data-id="${esc(ke.id)}">Ya, dari ${esc(tebakNm(tb))}</button><button class="btn ghost" data-act="tebaktdkE" data-id="${esc(ke.id)}">Bukan</button></div>`}</div>`;
   h+=d.pg.map(grp).join('');
   const pl=prevLap(S.tgl,c);if(ke&&d.pgIn.length&&!pinTulis(ke)&&pl&&adaPin(pl.items))h+=`<p class="mute" style="margin-top:8px">Sisa ${esc(C)} sendiri tidak ditulis di pengiriman, jadi dianggap masih ada di ${esc(C)} (laporan ${esc(tglPdk(pl.tanggal))}: ${esc(vkTxt(pl.items))}).</p>`;
   return `<section class="card"><h2>Pindah sisa</h2><p class="mute">Sisa semalam yang dibawa antar cabang lewat pengiriman awal. Penjualan dan pembelian ke PH tercatat di cabang tempat barang terjual.</p>${h}</section>`}
@@ -1024,7 +1023,8 @@ function lakuCard(d){
   if(!rows.length)return `<section class="card nota"><h2>Laku hari ini</h2>${mdH}</section>`;
   const cek=l.cocok==null?(l.kuah&&!l.kuah.lengkap?`<p class="mute" style="margin-top:8px">Isi sisa ${esc(kuahList().map(p=>p.nama).join(' dan '))} di laporan tutup supaya laku per jenis kuah bisa dihitung.</p>`:(!d.terjual?'<p class="mute" style="margin-top:8px">Total cireng kuah dan cireng biasa muncul kalau ada catatan pengiriman awal hari ini.</p>':'')):l.cocok?`<div class="cek">Kuah terpakai${l.menu.length?' + '+esc(l.menu.map(x=>x.m.nama.toLowerCase()).join(' + ')):''} cocok dengan porsi cireng kuah yang terjual.</div>`:(()=>{const mp=l.menuPorsi,df=Math.round((l.kuahPorsi-l.kuah.total-mp)*10)/10,pc=perlCek(d),rb=pc&&pc.rows.find(x=>x.p.id==='ricebowl'),sd=pc&&pc.rows.find(x=>x.p.id==='sendok'),gap=rb&&sd&&rb.pakai!=null&&sd.pakai!=null?rb.pakai-sd.pakai-mp:0,mnm=(CFG.menu||[]).filter(m=>m.perl.includes('ricebowl')&&!m.perl.includes('sendok')).map(m=>m.nama.toLowerCase()).join(' atau ');
     return`<div class="cek kurang"><b>Kuah tidak cocok dengan stok: ${df>0?'stok lebih '+esc(fmtP(df))+' porsi':'kuah lebih '+esc(fmtP(-df))+' cup'}</b><br>Kuah terpakai ${l.kuah.total} cup${mp?' + '+esc(l.menu.map(x=>x.m.nama.toLowerCase()+' '+fmtP(x.porsi)).join(' + '))+' porsi':''}, cireng kuah terjual menurut stok ${esc(fmtP(l.kuahPorsi))} porsi. ${df>0?(gap>0&&mnm&&Math.abs(gap-df)<0.5?'Ricebowl terpakai lebih banyak '+fmtP(gap)+' dari sendok: kemungkinan ada '+fmtP(gap)+' porsi '+esc(mnm)+' yang belum ditulis di laporan.':'Kemungkinan ada cireng kuah sisa yang tidak ditulis di laporan, '+(mnm?esc(mnm)+' yang belum ditulis, ':'')+'atau kuah tambahan yang tidak dicatat.'):'Kemungkinan ada kuah di kiriman atau tambahan yang tidak dicatat, sisa kuah salah hitung'+(mp?', atau '+esc(l.menu.map(x=>x.m.nama.toLowerCase()).join(' + '))+' ditulis terlalu banyak':'')+'.'}</div>`})();
-  return `<section class="card nota"><h2>Laku hari ini</h2>${rows.map(([a,b])=>`<div class="ln"><span>${esc(a)}</span><i></i><b>${esc(b)}</b></div>`).join('')}${cek}${perlCekHtml(d)}${mdH}${(()=>{const nt=[...(l.kuah&&l.kuah.notes||[])];if(d.terjual&&d.lap.habisKat)for(const k of CFG.kat)if(!d.lap.habisKat[k.id]&&!Object.keys(d.lap.items||{}).some(x=>x.startsWith(k.id+':')&&+d.lap.items[x]>0))nt.push('laporan tidak menulis sisa '+k.nama.toLowerCase()+', jadi dianggap habis semua');return nt.length?`<p class="mute" style="margin-top:8px">Catatan: ${esc(nt.join('; '))}.</p>`:''})()}</section>`;
+  const pcB=perlCek(d),spH=(l.cocok===false||(pcB&&pcB.beda.length))?(()=>{const k=d.kirim.find(k=>k.sisaHabisSemua||(k.sisaAwalPerl&&Object.keys(k.sisaAwalPerl).length))||d.kirim[0],X=k?cekSisaPerl(k):[];return X.length?`<div class="warn sisaw" style="margin-top:8px"><b>Kemungkinan penyebab</b>${X.map(x=>`<div>${esc(sisaPerlTxt(x,S.cab,'hari'))}</div>`).join('')}</div>`:''})():'';
+  return `<section class="card nota"><h2>Laku hari ini</h2>${rows.map(([a,b])=>`<div class="ln"><span>${esc(a)}</span><i></i><b>${esc(b)}</b></div>`).join('')}${cek}${perlCekHtml(d)}${spH}${mdH}${(()=>{const nt=[...(l.kuah&&l.kuah.notes||[])];if(d.terjual&&d.lap.habisKat)for(const k of CFG.kat)if(!d.lap.habisKat[k.id]&&!Object.keys(d.lap.items||{}).some(x=>x.startsWith(k.id+':')&&+d.lap.items[x]>0))nt.push('laporan tidak menulis sisa '+k.nama.toLowerCase()+', jadi dianggap habis semua');return nt.length?`<p class="mute" style="margin-top:8px">Catatan: ${esc(nt.join('; '))}.</p>`:''})()}</section>`;
 }
 function uangCard(d){
   const l=d.lap;if(!l)return'';
@@ -1062,7 +1062,7 @@ function vForm(){
   let h=`<main><div class="fhead"><button class="back" data-act="back">‹ Kembali</button><h2>${esc(TITLE[j])}</h2></div>`;
   if(F.dupOf&&E[F.dupOf])h+=`<div class="warn bad"><b>${F.dupMsg?esc(F.dupMsg):'Catatan ini sama persis dengan '+esc(TITLE[j].toLowerCase())+' yang sudah tersimpan'+(jam(E[F.dupOf].waktu)?' jam '+esc(jam(E[F.dupOf].waktu)):'')+'.'}</b><div>Kalau disimpan, stok terhitung dua kali.</div><div class="gap"><button class="btn" data-act="dupcancel">Jangan simpan</button><button class="btn ghost" data-act="dupok">Tetap simpan (memang ada 2 kali)</button></div></div>`;
   const isOp=OPJ.includes(j);
-  if(F.tebak)h+=`<div class="warn"><b>${esc(tebakTxt(F.tebak,F.cabang))}</b><div>Apakah sisa ini dipindah dari ${esc(tebakNm(F.tebak))}? ${esc(tebakSesudah(F.tebak,F.cabang))}</div><div class="gap"><button class="btn" data-act="tebakya">Ya, dari ${esc(tebakNm(F.tebak))}</button><button class="btn ghost" data-act="tebaktdk">Bukan</button></div></div>`;
+  if(F.tebak)h+=`<div class="warn"><b>${esc(tebakTxt(F.tebak,F.cabang))}</b><div>Apakah sisa ini dipindah dari ${esc(tebakNm(F.tebak))}? ${esc(tebakSesudah(F.tebak,F.cabang))}</div>${(()=>{const a=tebakAwas(F.tebak,F.cabang,F.tanggal);return a?`<div class="awas" style="margin-top:6px"><b>${esc(a)}</b></div>`:''})()}<div class="gap"><button class="btn" data-act="tebakya">Ya, dari ${esc(tebakNm(F.tebak))}</button><button class="btn ghost" data-act="tebaktdk">Bukan</button></div></div>`;
   if(F.fromWA)h+=`<div class="warn"><b>Terbaca dari chat: ${esc(TITLE[j])} · ${esc(cab(F.cabang).nama)}${F.penjaga?' ('+esc(pjNm(F.penjaga))+')':''}${isOp?(j==='oper'?' → ':' ← ')+esc(F.lawan?cabNm(F.lawan):'?'):''} · ${esc(tglWA(F.tanggal))}${F.jam?' · '+esc(F.jam.replace(':','.')):''}</b>${(()=>{const ws=[...(F.warnings||[]),...(F.wSisa||[])];return ws.length?'<ul>'+ws.map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul>':'<div>Semua baris dikenali. Cek sekilas lalu simpan.</div>'})()}</div>`;
 
   const cabSel=(f,v,ph)=>`<select data-f="${f}">${ph?`<option value="">${ph}</option>`:''}${CFG.cabang.map(c=>`<option value="${esc(c.id)}" ${c.id===v?'selected':''}>${esc(c.nama)}</option>`).join('')}</select>`;
@@ -1085,7 +1085,7 @@ function vForm(){
     h+=`<section class="card"><h3>${j==='update'?'Sisa sekarang di cabang':j==='tambah'?'Tambahan yang dikirim':j==='oper'?'Barang yang dioper':j==='terima'?'Barang yang diterima (hitungan penerima)':'Yang dikirim'}</h3>${j==='update'?'<p class="mute">Kosongkan kategori yang tidak dihitung.</p>':''}${grid('items')}</section>`;
     if(j==='kirim'||j==='tambah')h+=`<details class="card" ${Object.keys(F.poLama||{}).length?'open':''}><summary>Dari Po lama · ${esc(ringkas(F.poLama))}</summary><p class="mute" style="margin:6px 0 10px">Bagian dari kiriman di atas yang berasal dari stok lama (Po lama). Tidak menambah jumlah kiriman.</p>${grid('poLama')}</details>`;
     if(j!=='update')h+=`<section class="card"><h3>Kuah &amp; perlengkapan</h3><p class="mute">${isOp?'Kuah keju, creamy, ricebowl, dan lainnya yang ikut dioper.':'Kuah keju, creamy, dan lainnya yang ikut dikirim.'} Kuah dipakai untuk menghitung nilai jual cireng kuah.</p>${perlGrid()}</section>`;
-    if(j==='kirim'){const p=prevLap(F.tanggal,F.cabang);h+=`<details class="card" ${Object.keys(F.sisaAwal||{}).length?'':'open'}><summary>Sisa kemarin · ${esc(ringkas(F.sisaAwal))}</summary><p class="mute" style="margin:6px 0 10px">${p?'Terisi otomatis dari laporan '+esc(tglPdk(p.tanggal))+'. Ubah kalau beda.':'Belum ada laporan sebelumnya. Isi manual kalau ada sisa.'}</p>${grid('sisaAwal')}<h3 style="margin-top:12px">Sisa kuah &amp; perlengkapan kemarin</h3><p class="mute">Dipakai sebagai stok awal hari ini, bukan kiriman.</p>${perlGrid('sisaAwalPerl')}</details>`+pindahForm(F)}
+    if(j==='kirim'){const p=prevLap(F.tanggal,F.cabang),spw=sisaPerlFormHtml(F);h+=`<details class="card" ${Object.keys(F.sisaAwal||{}).length&&!spw?'':'open'}><summary>Sisa kemarin · ${esc(ringkas(F.sisaAwal))}</summary><p class="mute" style="margin:6px 0 10px">${p?'Terisi otomatis dari laporan '+esc(tglPdk(p.tanggal))+'. Ubah kalau beda.':'Belum ada laporan sebelumnya. Isi manual kalau ada sisa.'}</p>${grid('sisaAwal')}<h3 style="margin-top:12px">Sisa kuah &amp; perlengkapan kemarin</h3><p class="mute">Dipakai sebagai stok awal hari ini, bukan kiriman.</p>${perlGrid('sisaAwalPerl')}<div id="sisaPerlW">${spw}</div></details>`+pindahForm(F)}
   }
   h+=`<section class="card"><label class="f">Catatan (opsional)<textarea data-f="catatan" rows="2">${esc(F.catatan)}</textarea></label></section></main>
   <div class="savebar"><div class="wrap">${F.id&&E[F.id]?'<button class="btn ghost" data-act="delete" style="flex:0 0 auto">Hapus</button>':''}<button class="btn" data-act="save">Simpan & buat teks WA</button></div></div>`;
@@ -1184,6 +1184,8 @@ function vPanduan(){
     ['Kotak merah "sama persis"','Catatan ini sudah pernah disimpan. Hampir selalu pilih Jangan simpan.'],
     ['"Sisa lebih banyak dari stok"','Ada barang masuk yang belum dicatat (kiriman, tambahan, atau oper), atau sisanya salah hitung.'],
     ['"Angka pengirim dan penerima beda"','Hitungan oper tidak sama. Tanyakan ke keduanya, lalu pilih angka yang benar.'],
+    ['"Sisa kemaren … diambil dari laporan tutup"','Penjaga tidak menulis sisa kuah & perlengkapan kemaren (semua atau sebagian), jadi aplikasi memakai angka laporan tutup terakhir cabang itu, juga kalau laporannya beberapa hari lalu. Kalau barangnya sudah dibawa ke cabang lain, dikembalikan ke PH, atau habis, isi 0 di pengiriman awal.'],
+    ['"Hati-hati" di pertanyaan sisa pindahan','Kalau dijawab Ya, sisa cabang ini sendiri tetap dihitung di cabang ini. Kalau sisa dua cabang ditukar, pilih Bukan.'],
     ['"Setoran kurang"','Total jualan lebih kecil dari nilai barang yang laku. Cek dulu: oper yang belum dicatat, sisa yang tidak ditulis, diskon, atau salah kembalian.'],
     ['Rekap: "kurang di 3 laporan · lebih di 2 laporan"','Satu laporan = laporan tutup satu cabang satu hari (kalau satu cabang dipilih, ditulis per hari). Kurang dan lebih dijumlah terpisah, tidak saling menutup: "kurang Rp59.800 · lebih Rp47.000" artinya ada laporan yang kurang total Rp59.800 dan laporan lain yang lebih total Rp47.000, bukan kurang bersih Rp12.800. Daftarnya ada di kartu <b>Setoran kurang/lebih</b> di bawah Nota periode: ketuk barisnya untuk membuka Hari ini, lalu tandai <b>Sudah dicek</b> setelah ditanyakan.'],
     ['↔ Kemungkinan pergeseran','Di kartu Setoran kurang/lebih: kurang di satu laporan lalu lebih di laporan berikutnya cabang yang sama dengan penjaga yang sama. Biasanya sisa malam salah hitung atau uang baru disetor besok. Boleh saling menutup sesudah dicek: tanyakan ke penjaga, lalu tandai keduanya <b>Sudah dicek</b> dengan catatan. Angka kurang dan lebih di Rekap tetap dijumlah terpisah.'],
@@ -2039,6 +2041,38 @@ function cekSisaKirim(r){
     if(kt&&!(kt.pindahMasuk||[]).some(q=>q.dari===c))W.push('Pengiriman '+K+' hari ini tidak menyebut "Sisa kemaren dari '+C+'". Sisa yang dipindah tetap dihitung masuk ke '+K+'. Cek pengiriman '+K+': kalau sisa ini ditulis sebagai sisa '+K+' sendiri, barangnya terhitung dua kali.')}
   if(pk.length>1&&!pkAda&&!lain.length)W.push('Sisa ditulis pindah ke lebih dari satu cabang tanpa rincian. Isi rinciannya di pengiriman cabang tujuan ("Sisa kemaren dari '+C+'").');
   return W}
+/* 17 Des (2): sisa kemaren kuah & perlengkapan yang dipakai tanpa ditulis penjaga. Hanya peringatan, hitungan tidak berubah.
+   lama = sama dengan laporan tutup beberapa hari lalu (cabang tidak punya laporan di antaranya); nol = sisa cireng ditulis 0 tapi kuah &
+   perlengkapan masih angka laporan; kosong = sebagian barang tidak ditulis, jadi diambil dari laporan; cirLama = sisa cireng dari laporan lama. */
+function cekSisaPerl(k){
+  if(!k||k.jenis!=='kirim'||k.sisaHabisSemua||(k.pindahKe||[]).length)return[];
+  const t=k.tanggal,c=k.cabang,pl=t&&c?prevLap(t,c):null;if(!pl)return[];
+  const pk=pinKeluar(c,pl.tanggal,t),lp=pl.perl||{},sp=k.sisaAwalPerl||{},ada=Object.keys(sp).length>0,n=Math.round((toD(t)-toD(pl.tanggal))/864e5),X=[];
+  const base=pk.gs.length?kurangMap(lp,pk.P):lp,baseI=pk.gs.length?kurangMap(pl.items||{},pk.I):(pl.items||{});
+  const dariLap=adaPin(base)&&(!ada||srtMap(sp)===srtMap(lp)||srtMap(sp)===srtMap(base));
+  const cirTulis=!!k.adaSisaAwal||Object.keys(k.sisaAwal||{}).length>0,cirNol=adaPin(baseI)&&cirTulis&&!adaPin(k.sisaAwal);
+  const cirAuto=adaPin(baseI)&&!pinTulis(k)&&(!Object.keys(k.sisaAwal||{}).length||srtMap(k.sisaAwal)===srtMap(pl.items||{})||srtMap(k.sisaAwal)===srtMap(baseI));
+  if(dariLap&&(n>1||cirNol))X.push({tipe:cirNol?'nol':'lama',tgl:pl.tanggal,n,perl:base,cir:!cirNol&&n>1&&cirAuto?baseI:null});
+  else if(ada){const miss=CFG.perl.filter(p=>sp[p.id]==null&&+lp[p.id]>0).map(p=>({p,v:+lp[p.id]}));if(miss.length)X.push({tipe:'kosong',tgl:pl.tanggal,n,miss})}
+  if(n>1&&cirAuto&&!X.some(x=>x.cir))X.push({tipe:'cirLama',tgl:pl.tanggal,n,cir:baseI});
+  return X}
+/* teks peringatan; di = 'tempel' (kotak kuning saat tempel), 'hari' (Hari ini), 'form' (di dalam bagian Sisa kemarin) */
+function sisaPerlTxt(x,c,di){
+  const C=cabNm(c),L='laporan tutup '+tglPdk(x.tgl),N=x.n>1?', '+x.n+' hari sebelumnya ('+C+' tidak punya laporan tutup di antaranya)':'';
+  const ke=di==='form'?' di bagian ini.':di==='hari'?' di Pengiriman awal → Ubah → Sisa kemarin → Sisa kuah & perlengkapan kemarin.':' di form (Sisa kemarin → Sisa kuah & perlengkapan kemarin).';
+  const keC=di==='form'?' di bagian ini.':di==='hari'?' di Pengiriman awal → Ubah → Sisa kemarin.':' di form (Sisa kemarin).';
+  if(x.tipe==='kosong')return 'Sisa kemaren '+x.miss.map(m=>m.p.nama.toLowerCase()).join(', ')+' tidak ditulis, jadi dipakai '+x.miss.map(m=>m.p.nama.toLowerCase()+' '+m.v).join(', ')+' dari '+L+N+'. Kalau sudah habis, isi 0'+ke;
+  if(x.tipe==='cirLama')return 'Sisa cireng kemaren ('+vkTxt(x.cir)+') diambil dari '+L+N+'. Pastikan barangnya masih ada di gerobak. Kalau sudah dibawa ke cabang lain atau dikembalikan ke PH, ubah'+keC;
+  return 'Sisa kuah & perlengkapan kemaren ('+plTxt(x.perl)+') diambil dari '+L+N+(x.tipe==='nol'?', padahal sisa cireng kemaren ditulis 0':x.cir?'. Sisa cireng ('+vkTxt(x.cir)+') juga':'')+'. Kalau barang itu sudah dibawa ke cabang lain, dikembalikan ke PH, atau habis, isi 0'+(x.cir?' untuk sisa cireng dan sisa kuah & perlengkapan'+keC:ke)}
+/* 17 Des (2): tebakan mode persis menganggap sisa cabang ini sendiri masih ada di cabang ini. Peringatkan, terutama kalau sisa itu
+   kelihatannya ditukar: pengiriman cabang asal hari ini menulis sisa kemaren yang mirip sisa cabang ini semalam. */
+function tebakAwas(h,c,t){
+  if(!h||h.mode!=='persis'||!adaPin(h.ownItems))return'';
+  const C=cabNm(c),own=h.ownItems,tot=keysOf().reduce((a,x)=>a+(+own[x.key]||0),0);
+  for(const s of h.sumber||[{dari:h.dari}]){const ka=E['kirim_'+s.dari+'_'+t],la=prevLap(t,s.dari);if(!ka||!adaPin(ka.sisaAwal)||(la&&srtMap(ka.sisaAwal)===srtMap(la.items)))continue;
+    const ov=keysOf().reduce((a,x)=>a+Math.min(+own[x.key]||0,+(ka.sisaAwal[x.key])||0),0);
+    if(ov>=0.7*tot){const A=cabNm(s.dari);return 'Hati-hati: pengiriman '+A+' hari ini menulis sisa kemaren '+vkTxt(ka.sisaAwal)+', mirip sisa '+C+' semalam ('+vkTxt(own)+'). Kemungkinan sisa kedua cabang ditukar. Kalau benar, pilih Bukan: dengan Ya, sisa '+C+' sendiri ikut dihitung lagi di '+C+' dan setoran '+C+' terlihat kurang.'}}
+  return 'Hati-hati: dengan Ya, sisa '+C+' sendiri ('+vkTxt(own)+') ikut dihitung sebagai stok '+C+'. Kalau sisa itu sudah tidak ada di '+C+' (ikut dibawa ke cabang lain, dikembalikan, atau dibuang), setoran '+C+' akan terlihat kurang. Tanyakan ke penjaga dulu kalau ragu.'}
 /* "dari <cabang>" lupa ditulis: sisa kemarin di pengiriman sama persis dengan sisa laporan tutup kemarin dari satu atau beberapa cabang lain
    (mode persis), atau dengan gabungan sisa sendiri + cabang lain (mode gabung). Dipakai hanya kalau tepat satu kemungkinan dengan jumlah cabang paling sedikit. */
 function tebakPindah(e){
@@ -2074,6 +2108,7 @@ function cekTambahan(r){
     if(g&&r.jenis==='terima'&&g.kirim.length){const sm=srtMap(g.kI)===srtMap(r.items)&&srtMap(g.kP)===srtMap(r.perl);W.push(sm?'Cocok dengan laporan oper dari pengirim.':'Beda dengan laporan oper dari pengirim. Setelah disimpan, aplikasi memakai angka penerima dan menandainya di Hari ini.')}
   }
   if(r.jenis==='kirim'){normPindah(r);if(r.sisaHabisSemua)for(const p of CFG.perl)r.sisaAwalPerl[p.id]=0;r.wSisa=cekSisaKirim(r);r.tebak=tebakPindah(r);
+    for(const x of cekSisaPerl(r))W.push(sisaPerlTxt(x,r.cabang,'tempel'));
     /* 17 Des: kuah & perlengkapan yang dikirim sama persis dengan sisa kemaren (yang ditulis, atau sisa laporan semalam yang nanti diisi otomatis) = kemungkinan sisa ditulis dua kali */
     const ref=Object.keys(r.sisaAwalPerl||{}).length?r.sisaAwalPerl:((prevLap(r.tanggal,r.cabang)||{}).perl||{}),pe=Object.entries(r.perl||{});
     if(pe.some(([,v])=>+v>0)&&pe.every(([k,v])=>ref[k]!=null&&+ref[k]===+v))W.push('Kuah & perlengkapan yang dikirim ('+plTxt(r.perl)+') sama persis dengan sisa kemaren. Kemungkinan sisa ditulis dua kali. Kalau hari ini tidak ada kuah & perlengkapan yang dikirim, isi 0 di bagian yang dikirim; sisa kemaren cukup di bagian sisa.')}
@@ -2142,6 +2177,7 @@ async function doSave0(){
   S.doneFromWA=!!S.F.fromWA;S.doneE=e;S.waLast='';S.tgl=e.tanggal;S.cab=e.cabang;S.doneText=waText(e);S.F=null;S.view='done';render();window.scrollTo(0,0);
 }
 function updHints(map,key){const k=CFG.kat.find(x=>key.startsWith(x.id+':'));if(!k)return;const m=getMap(map)||{};const po=document.querySelector(`[data-po="${map}|${key}"]`);if(po)po.textContent=hint(m[key],k);const sb=document.querySelector(`[data-sub="${map}|${k.id}"]`);if(sb)sb.textContent=subTxt(m,k)}
+function sisaPerlFormHtml(F){const X=cekSisaPerl({...F,jenis:'kirim'});return X.length?`<div class="warn" style="margin-top:10px">${X.map(x=>`<div>${esc(sisaPerlTxt(x,F.cabang,'form'))}</div>`).join('')}</div>`:''}
 function updMoney(){const a=$('#totMasuk'),b=$('#totKeluar'),c=$('#totOnline');if(a)a.textContent='Total '+rp(masukOf(S.F));if(b)b.textContent='Total '+rp(keluarOf(S.F));if(c)c.textContent='Total online '+rp(onOf(S.F))}
 /* nama/singkatan menu mandiri dan platform dibaca dari AWAL baris laporan, jadi tidak boleh sama dengan (atau jadi awalan dari) nama cireng, kuah, perlengkapan, menu cireng, atau kata laporan */
 function cekBentrok(C){const W=o=>[o.nama,...String(o.alias||'').split(',')].map(nrm).filter(Boolean),awal=(a,b)=>a===b||(b+' ').startsWith(a+' ');
@@ -2161,6 +2197,7 @@ function setC(path,val){const p=path.split('.');let o=S.C;for(let i=0;i<p.length
 document.addEventListener('change',ev=>{const t=ev.target;if(t.id==='restoreFile'&&t.files&&t.files[0]){const fr=new FileReader();fr.onload=()=>{try{const d=JSON.parse(fr.result);if(d.app!=='catatan-cireng'||!Array.isArray(d.E))throw 0;d.E=d.E.filter(e=>e&&typeof e.id==='string'&&typeof e.jenis==='string'&&/^[A-Za-z0-9_\-.:@+~]+$/.test(e.id));S.restore={n:d.E.length,tgl:d.dibuat?tglWA(isoD(new Date(d.dibuat))):'?',data:d};S.keepY=true;render()}catch(e){toast('File ini bukan cadangan Catatan Cireng')}};fr.readAsText(t.files[0]);t.value='';return}if(t.id==='pinTiapCb'){try{localStorage.setItem(PINT,t.checked?'1':'0');if(t.checked){sessionStorage.setItem(PINK,PINH);localStorage.removeItem(PINK)}else localStorage.setItem(PINK,PINH)}catch(e){}toast(t.checked?'PIN akan diminta setiap kali aplikasi dibuka':'PIN cukup sekali di HP ini');return}
 if(t.id==='rkSel'){S.rk=t.value;const td=today();if(S.rk==='tgl'&&!S.rkTgl)S.rkTgl=td;if(S.rk==='bln'&&!S.rkBln)S.rkBln=td.slice(0,7);if(S.rk==='rentang'){S.rkDari=S.rkDari||addDays(td,-6);S.rkSampai=S.rkSampai||td}render();return}
 if(t.id==='rkCabSel'){S.rkCab=t.value;render();return}
+if(t.id==='cabSel'){S.cab=t.value;render();return}
 if(t.id==='rkBln'){S.rkBln=t.value;render();return}
 if((t.id==='rkTgl'||t.id==='rkDari'||t.id==='rkSampai')&&t.value){S[t.id]=t.value;if(S.rkDari&&S.rkSampai&&S.rkDari>S.rkSampai)[S.rkDari,S.rkSampai]=[S.rkSampai,S.rkDari];render();return}
 if(t.tagName==='SELECT'&&t.dataset.b!=null&&S.B){S.B[t.dataset.b]=t.value;return}if(t.tagName==='SELECT'&&S.F&&(t.dataset.pm!=null||t.dataset.pk!=null)){const x=t.dataset.pm!=null?S.F.pindahMasuk[+t.dataset.pm]:S.F.pindahKe[+t.dataset.pk];if(x){x[t.dataset.pm!=null?'dari':'ke']=t.value;S.F.wSisa=cekSisaKirim(S.F)}S.keepY=true;render();return}if(t.tagName==='SELECT'&&t.dataset.f)onField(t);if(t.type==='checkbox'&&t.dataset.c!=null&&S.C){setC(t.dataset.c,t.checked);S.keepY=true;render()}if(t.type==='checkbox'&&t.dataset.cm!=null&&S.C){const m=S.C.menu[+t.dataset.cm];if(m){const l=new Set(m.perl||[]);if(t.checked)l.add(t.dataset.p);else l.delete(t.dataset.p);m.perl=S.C.perl.map(p=>p.id).filter(id=>l.has(id))}}});
@@ -2173,7 +2210,7 @@ document.addEventListener('input',ev=>{
   if(t.id==='tgl'&&t.value){S.tgl=t.value;render();return}
   if(t.dataset.c!=null&&S.C){const f=t.dataset.c;if(t.type==='checkbox')return;if(/\.(isi|harga|hargaSatuan|hpp|hppPcs|saldoAwal|on_[a-z0-9]+)$/.test(f)){t.value=t.value.replace(/\D/g,'');setC(f,+t.value||0)}else if(/\.komisi$/.test(f)){t.value=t.value.replace(/[^\d.,]/g,'');setC(f,Math.min(100,parseFloat(t.value.replace(',','.'))||0))}else if(/\.varian$/.test(f)||f==='perl')setC(f+'__txt',t.value);else if(f==='kInti'||f==='kCad')S.C[f]=t.value;else setC(f,t.value);return}
   if(!S.F)return;
-  if(t.dataset.map){const v=t.value.replace(/\D/g,'');if(v!==t.value)t.value=v;const m=getMap(t.dataset.map,true);if(v==='')delete m[t.dataset.key];else m[t.dataset.key]=+v;updHints(t.dataset.map,t.dataset.key);if(t.dataset.map==='online')updMoney();return}
+  if(t.dataset.map){const v=t.value.replace(/\D/g,'');if(v!==t.value)t.value=v;const m=getMap(t.dataset.map,true);if(v==='')delete m[t.dataset.key];else m[t.dataset.key]=+v;updHints(t.dataset.map,t.dataset.key);if(t.dataset.map==='online')updMoney();if((t.dataset.map==='sisaAwalPerl'||t.dataset.map==='sisaAwal')&&S.F&&S.F.jenis==='kirim'){const w=$('#sisaPerlW');if(w)w.innerHTML=sisaPerlFormHtml(S.F)}return}
   if(t.dataset.pg!=null){const p=S.F.pengeluaran[+t.dataset.pg];if(!p)return;if(t.dataset.pf==='jumlah'){t.value=t.value.replace(/\D/g,'');p.jumlah=+t.value||0}else p.nama=t.value;updMoney();return}
   if(t.dataset.f)onField(t);
 });
