@@ -121,7 +121,7 @@ const JENIS={
 const LKN={id:'Cabang dan yang jaga',sisa:'Sisa kemaren',cireng:'Cireng yang dikirim',perl:'Kuah & perlengkapan',sisacir:'Sisa cireng',sisaperl:'Sisa kuah & perlengkapan',lain:'Reject, bojot, yang mau habis',uang:'Pengeluaran, cash, QRIS',update:'Sisa cireng sekarang',operbrg:'Cireng yang dioper',periksa:'Periksa, lalu kirim'};
 
 /* ---- simpanan di HP ---- */
-const VER='versi 5';let JEDA=450;
+const VER='versi 7';let JEDA=450;
 let simpanOK=true;
 const ambil=(k,d)=>{try{return JSON.parse(localStorage.getItem('coba-form-'+k))??d}catch(e){return d}};
 const taruh=(k,v)=>{try{localStorage.setItem('coba-form-'+k,JSON.stringify(v));simpanOK=true}catch(e){simpanOK=false}};
@@ -184,6 +184,16 @@ const lapSebelum=(t,c)=>CAT.filter(e=>e.jenis==='laporan'&&e.cabang===c&&e.tangg
 /* sisa yang ada di cabang ini pagi itu: sisa sendiri saja, dan sisa sendiri + yang dibawa dari cabang lain */
 const sisaDi=(F,k)=>{if(F.jenis!=='kirim')return[0];const a=N(F.sisa[k]);return[a,a+(F.adaDari==='ya'?F.dari.reduce((t,d)=>t+N(d.items[k]),0):0)]};
 
+/* ---- cek setoran: karyawan hanya tahu KURANG, tanpa jumlahnya (pemilik, 26 Des 08.55), juga di teks hasil uji yang bisa ia baca. Setoran lebih tidak pernah ditulis di layar maupun di hasil uji.
+   Rumusnya sama dengan nilai paling rendah di aplikasi istri (nilaiDay.mn), harga berlaku untuk semua cabang (pemilik, 26 Des). */
+const HARGA={biasa:11000,satuan:3000,kuahkeju:15000,creamy:12000,bojot:11000};
+function kurangS(F){
+  const s=stok(F.tanggal,F.cabang);if(!s)return null;
+  const R=F.adaReject==='ya'?F.reject:{},laku=k=>N(s.I[k])-N(F.items[k])-N(R[k]),pcs=k=>KEYS(k).reduce((a,x)=>a+Math.max(0,laku(x)),0);
+  const cup=k=>Math.max(0,N(s.P[k])-N(F.perl[k])),bj=F.adaBojot==='ya'?N(F.bojot):0,por=KEYS(KAT[1]).reduce((a,x)=>a+laku(x),0)/5;
+  const mk=Math.min(HARGA.kuahkeju,HARGA.creamy)/5;
+  const nk=Math.abs(por-(cup('kuahkeju')+cup('creamy')+bj))<.5?cup('kuahkeju')*HARGA.kuahkeju+cup('creamy')*HARGA.creamy+bj*HARGA.bojot:pcs(KAT[1])*mk+bj*(HARGA.bojot-5*mk);
+  return Math.max(0,Math.round(pcs(KAT[0])*Math.min(HARGA.biasa/4,HARGA.satuan)+nk-(cashN(F)+N(F.qris)+keluarT(F))))}
 /* kiriman digabung sisa kemaren (sendiri + dibawa dari cabang lain), supaya karyawan tidak menghitung sendiri */
 const sisaPagi=F=>F.jenis==='kirim'?plus(F.sisa,...(F.adaDari==='ya'?F.dari.map(d=>d.items):[])):{};
 const pj=(n,k)=>k.id==='kuah'?porsi(n,5):n+' pcs';
@@ -292,6 +302,8 @@ function hasil0(e){
   r.push(e.tanya.length?'Pertanyaan yang muncul:\n- '+e.tanya.map(q=>q.t+' ['+(q.ya?'dijawab sudah benar':'hilang sesudah dibetulkan')+']').join('\n- '):'Tidak ada pertanyaan yang muncul');
   if(e.diubah.length)r.push('Angka diubah sesudah ditanya:\n- '+e.diubah.join('\n- '));
   if(e.versi.length)r.push('Dibetulkan '+e.versi.length+' kali:\n- '+e.versi.map(v=>jam(v.waktu)+': '+(v.beda.join('; ')||'tidak ada angka berubah')).join('\n- '));
+  if(e.jenis==='laporan'&&e.cekS)r.push(e.cekS==='tidak bisa'?'Setoran: tidak bisa dicek, pengiriman awal tidak ada di HP ini':!e.kur?'Setoran: tidak kurang':!e.kur.jawab.length?'Setoran: kurang, belum dijawab kenapa':
+    'Setoran: kurang\nDitanya kenapa, dijawab: '+e.kur.jawab.join(', lalu diganti: ')+(e.versi.length>N(e.kur.v0)?'\nSesudah dibetulkan: '+(e.kur.kini>0?'masih kurang':'tidak kurang lagi'):''));
   if(e.nilai)r.push('Dibanding ketik WA: '+e.nilai);
   if(e.bingung)r.push('Yang bikin bingung: '+e.bingung);
   return r.join('\n')}
@@ -403,6 +415,7 @@ function kirim(){
   F.tanya.forEach(q=>{q.ya=!!F.betul[q.t]&&qs.some(x=>x.t===q.t)});
   F.diubah=[...(F.diubah||[]),...(F.snap?ubahan(F.snap,rata(F)):[])];
   if(F.jenis==='kirim'){if(F.hit1){const a={jenis:'kirim',...F.hit1,adaDari:''},b={jenis:'kirim',sisa:F.sisa,sisaP:F.sisaP,adaDari:''};F.hitungan1=ubahan(rata(a),rata(b))}if(F.adaDari!=='ya')F.dari=[];if(F.keLain==='tidak'||F.keLain==='habis')F.ke=[]}
+  if(F.jenis==='laporan'){const k=kurangS(F);F.cekS=k===null?'tidak bisa':'sudah';if(F.kur)F.kur.kini=N(k);else if(k>0)F.kur={awal:k,kini:k,jawab:[]}}
   if(F.rev&&CAT.some(e=>e.id===F.rev)){const o=CAT.findIndex(e=>e.id===F.rev),l=CAT[o];F.versi=[...l.versi,{waktu:new Date().toISOString(),beda:ubahan(rata(l),rata(F)),isi:rata(l)}];const k=kunci(F);F.waktu=l.waktu;delete F.rev;CAT[o]=F;delete DRAF[k]}
   else{delete DRAF[kunci(F)];delete F.rev;F.waktu=new Date().toISOString();CAT.push(F)}
   delete F.snap;taruh('catatan',CAT);taruh('draf',DRAF);
@@ -501,6 +514,11 @@ const stepperBojot=()=>`<div class="stp"><button type="button" data-st="-1" aria
 
 const kepala=(j,p,x)=>`<header class="band"><div class="wrap"><h1>${j}</h1>${p?`<p>${p}</p>`:''}${x||''}</div></header>`;
 const infoUji='<div class="uji"><b>Ini uji coba.</b> Laporan ke grup WA tetap dikirim seperti biasa. Isian di sini hanya tersimpan di HP ini.</div>';
+const belumJ=e=>!!e.kur&&!e.kur.jawab.length;
+function kurK(e){const k=e.kur;if(!k)return'';
+  if(belumJ(e)||S.gantiJ)return`<section class="card q${L_('q:kur')}"><h3>Setoran malam ini kurang. Kira-kira kenapa?</h3><label class="f">Tulis apa adanya.<textarea rows="3" data-kt="1" maxlength="300">${esc(S.kurT||'')}</textarea></label><div class="gap"><button type="button" class="btn sm" data-a="jawab">Kirim jawaban</button><button type="button" class="btn gh sm" data-a="jawab" data-v="Tidak tahu">Tidak tahu</button></div></section>`;
+  const b=e.versi.length>N(k.v0),beres=b&&!k.kini;
+  return`<section class="card"><h3>${b&&k.kini?'Setorannya masih kurang.':'Terima kasih, jawabannya tercatat.'}</h3><p class="mute" style="margin-bottom:10px;white-space:pre-line">Jawaban kamu: ${esc(k.jawab[k.jawab.length-1])}</p>${beres?'':`${bolehBetul(e)?'<p style="margin:0 0 10px">Kalau ada angka yang salah tulis, betulkan sekarang. Kalau sudah benar semua, biarkan saja.</p>':''}<div class="gap">${bolehBetul(e)?`<button type="button" class="btn sm" data-a="betulK">Cek lagi laporannya</button>`:''}<button type="button" class="btn gh sm" data-a="gantiK">Ubah jawaban</button></div>`}</section>`}
 const VIEW={
  saya:()=>kepala('Uji coba form Cirengku','Isi sekali saja, di HP kamu sendiri.')+`<main class="wrap">${infoUji}<section class="card"><label class="f">Nama kamu<select id="nm"><option value="">Pilih</option>${ORANG.map(o=>`<option${SAYA&&SAYA.nama===o?' selected':''}>${o}</option>`).join('')}</select></label><label class="f">Biasanya jaga di<select id="cb">${opsi(SAYA?SAYA.cabang:'')}</select></label></section></main><div class="bar"><div class="wrap"><div class="msg" role="status">${esc(S.msg)}</div><div class="in">${SAYA?'<button class="btn gh" data-a="mundur">Batal</button>':''}<button class="btn" data-a="saya">${SAYA?'Simpan':'Mulai'}</button></div></div></div>`,
  depan(){
@@ -528,8 +546,9 @@ const VIEW={
   +`<main class="wrap">${LAYAR[L]()}${S.i===0||F.rev?`<button type="button" class="btn gh sm" data-a="buang" style="background:var(--card);margin-bottom:14px">${S.hapus?'Ketuk lagi untuk menghapus isian ini':F.rev?'Batal membetulkan':'Hapus isian ini'}</button>`:''}</main>
   <div class="bar"><div class="wrap"><div class="msg" role="status">${esc(S.msg)}</div><div class="in"><button class="btn gh" data-a="mundur">Kembali</button><button class="btn" data-a="lanjut">${L==='periksa'?'Kirim':L==='id'&&!S.dariPeriksa&&F.cabang?'Betul, jaga di '+esc(cab(F.cabang)):S.dariPeriksa?'Selesai, periksa lagi':'Lanjut'}</button></div></div></div>`},
  selesai(){const e=CAT.find(x=>x.id===S.done);
-  return kepala(JENIS[e.jenis].judul,esc(cab(e.cabang))+', '+tgl(e.tanggal))+`<main class="wrap"><section class="card done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Terkirim</h2><p class="mute">Ini uji coba. Jangan lupa kirim laporan ke grup WA seperti biasa.</p></section>
-  ${e.jenis==='laporan'?`<section class="card q${L_('q:nilai')}"><h3>Seharian ini, isi form dibanding ketik di WA?</h3><div class="seg">${['Lebih cepat','Sama saja','Lebih lama'].map(x=>`<button type="button" data-a="nilai" data-v="${x}" aria-pressed="${e.nilai===x}">${x}</button>`).join('')}</div><label class="f">Bagian mana yang bikin bingung?<small>Boleh kosong.</small><textarea rows="2" data-bg="1">${esc(e.bingung||'')}</textarea></label></section>`:''}</main>
+  return kepala(JENIS[e.jenis].judul,esc(cab(e.cabang))+', '+tgl(e.tanggal))+`<main class="wrap"><section class="card done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Terkirim</h2><p class="mute">Ini uji coba. Jangan lupa kirim laporan ke grup WA seperti biasa.${e.versi.length&&e.versi[e.versi.length-1].beda.length?' <b>Kalau WA-nya sudah terkirim, betulkan juga di grup.</b>':''}</p></section>
+  ${kurK(e)}
+  ${e.jenis==='laporan'&&!belumJ(e)?`<section class="card q${L_('q:nilai')}"><h3>Seharian ini, isi form dibanding ketik di WA?</h3><div class="seg">${['Lebih cepat','Sama saja','Lebih lama'].map(x=>`<button type="button" data-a="nilai" data-v="${x}" aria-pressed="${e.nilai===x}">${x}</button>`).join('')}</div><label class="f">Bagian mana yang bikin bingung?<small>Boleh kosong.</small><textarea rows="2" data-bg="1">${esc(e.bingung||'')}</textarea></label></section>`:''}</main>
   <div class="bar"><div class="wrap"><div class="msg" role="status">${esc(S.msg)}</div><div class="in"><button class="btn" data-a="${S.balik?'balik':'usai'}">${S.balik?'Lanjut laporan tutup':'Ke halaman depan'}</button></div></div></div>`},
  lama(){const j=S.lihat,d=DRAF[j];return kepala(JENIS[j].judul,'Ada isian lama yang belum dikirim')+`<main class="wrap"><section class="card"><h2>Isian ${tgl(d.tanggal)} belum dikirim</h2><p class="mute">${esc(cab(d.cabang))}, berhenti di langkah ${(d.i||0)+1} dari ${JENIS[j].langkah.length}. Mau isi yang mana?</p><div class="gap"><button class="btn gh w" data-a="lamaBaru">Isi yang baru, ${tgl(tglBawaan(j))}</button><button class="btn gh w" data-a="lamaTerus">Lanjutkan yang ${tgl(d.tanggal)}</button></div><p class="mute" style="margin-top:12px">Kalau pilih yang baru, isian ${tgl(d.tanggal)} dihapus.</p></section></main><div class="bar"><div class="wrap"><div class="in"><button class="btn gh" data-a="mundur">Ke halaman depan</button></div></div></div>`},
  lihat(){const e=CAT.find(x=>x.id===S.lihat),w=e.jenis==='kirim'||e.jenis==='laporan';return kepala(JENIS[e.jenis].judul,'Sudah terkirim, '+esc(cab(e.cabang))+', '+tgl(e.tanggal))+`<main class="wrap"><div class="gap" style="margin:0 0 14px">${bolehBetul(e)?`<button class="btn" data-a="rev" data-v="${e.id}">Betulkan isian ini</button>`:''}${w&&S.dariTombol&&!DRAF[e.jenis]?`<button class="btn gh" style="background:var(--card)" data-a="baruL" data-v="${e.jenis}">Isi untuk cabang lain</button>`:''}</div><section class="card">${tblSalin(e)}<pre>${esc(hasil(e))}</pre></section></main><div class="bar"><div class="wrap"><div class="in"><button class="btn" data-a="mundur">Ke halaman depan</button></div></div></div>`}
@@ -586,10 +605,14 @@ const AKSI={
  'ke-l'(d){catatDi(S.F,'mundur','ubah '+nmL(S.F.jenis,d.l));S.dariPeriksa=true;S.i=JENIS[S.F.jenis].langkah.indexOf(d.l);S.msg='';S.lost.clear();gambar(1)},
  susul(d){simpanDraf();S.balik=kunci(S.F);const f=S.F,n=(x=>x&&x.tanggal===f.tanggal&&x.cabang===f.cabang?x:null)(DRAF[d.v])||{...baru(d.v),tanggal:f.tanggal,cabang:f.cabang,kasir:f.kasir,ikut:[...f.ikut]};f.belum='';simpanDraf();buka(n)},
  balik(){const b=S.balik;S.balik=null;S.done=null;S.salin='';mulaiLagi(b)},
- usai(){const e=CAT.find(x=>x.id===S.done);if(e&&e.jenis==='laporan'&&!e.nilai){S.msg='Pilih dulu: lebih cepat, sama saja, atau lebih lama.';S.lost=new Set(['q:nilai']);return gambar()}S.salin='';mundur()},
+ jawab(d){segar();const e=CAT.find(x=>x.id===S.done),j=e.kur.jawab,t=(d.v||S.kurT||'').trim();if(!t){S.msg='Tulis dulu jawabannya, atau ketuk Tidak tahu.';S.lost=new Set(['q:kur']);return gambar()}
+  if(!j.length)e.kur.v0=e.versi.length;if(j[j.length-1]!==t)j.push(t);S.gantiJ=false;S.kurT='';S.msg='';S.salin='';S.lost.clear();taruh('catatan',CAT);gambar(1)},
+ gantiK(){const j=CAT.find(x=>x.id===S.done).kur.jawab,t=j[j.length-1];S.kurT=t==='Tidak tahu'?'':t;S.gantiJ=true;gambar()},
+ betulK(){betulkan(S.done)},
+ usai(){const e=CAT.find(x=>x.id===S.done);S.gantiJ=false;if(e&&belumJ(e)){S.msg='Jawab dulu kira-kira kenapa. Boleh Tidak tahu.';S.lost=new Set(['q:kur']);return gambar()}if(e&&e.jenis==='laporan'&&!e.nilai){S.msg='Pilih dulu: lebih cepat, sama saja, atau lebih lama.';S.lost=new Set(['q:nilai']);return gambar()}S.salin='';mundur()},
  nilai(d){segar();const e=CAT.find(x=>x.id===S.done);e.nilai=d.v;S.salin='';S.msg='';S.lost.clear();taruh('catatan',CAT);gambar()},
  salin:d=>salin(hasil(CAT.find(x=>x.id===d.v)),d.v),
- salinS(){const b=CAT.filter(e=>e.jenis==='laporan'&&!e.nilai).slice(-1)[0];if(b){S.balik=null;S.done=b.id;S.v='selesai';S.msg='Jawab ini dulu, baru salin hasil uji.';S.lost=new Set(['q:nilai']);return gambar(1)}
+ salinS(){const b=CAT.filter(e=>e.jenis==='laporan'&&(!e.nilai||belumJ(e))).slice(-1)[0];if(b){S.balik=null;S.done=b.id;S.v='selesai';S.msg='Jawab ini dulu, baru salin hasil uji.';S.lost=new Set(['q:nilai']);return gambar(1)}
   salin([...CAT].sort((a,b)=>a.waktu<b.waktu?-1:1).map(hasil).join('\n\n----------\n\n'),'semua')}
 };
 const segarUang=F=>{document.getElementById('totU').textContent=totU(F);const e=document.getElementById('ptg');if(e)e.textContent=ptgTxt(F)};
@@ -605,6 +628,7 @@ document.addEventListener('input',ev=>{sentuh=Date.now();const t=ev.target,d=t.d
   const ang=()=>{const c=t.value.replace(/\D/g,'').slice(0,4);if(c!==t.value)t.value=c;return c===''?'':+c};
   const uangv=()=>{const c=t.value.replace(/\D/g,'').slice(0,9),ek=t.value.length-(t.selectionStart??t.value.length);t.value=c===''?'':(+c).toLocaleString('id-ID');const po=Math.max(0,t.value.length-ek);try{t.setSelectionRange(po,po)}catch(e){}return c===''?'':+c};
   if(d.bg){segar();const e=CAT.find(x=>x.id===S.done);e.bingung=t.value;taruh('catatan',CAT);return}
+  if(d.kt){S.kurT=t.value;return}
   if(!F)return;
   if(d.m){map(d.m,1)[d.k]=ang();segarkan(d.m,d.k)}
   else if(d.bj)F.bojot=ang();
