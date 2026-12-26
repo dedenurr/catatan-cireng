@@ -60,8 +60,10 @@ h3{font-size:16px;font-weight:800;margin:0}
 .stp input{width:64px;height:46px;text-align:center;border:1px solid var(--gold);border-width:1px 0;background:var(--card);font-weight:800;font-size:18px;border-radius:0}
 .lost .stp input,.lost.f input,.lost.f select{background:var(--warnbg);box-shadow:inset 0 0 0 2px var(--warnline)}
 .lost.q{box-shadow:0 0 0 3px var(--warnline)}
-.ck{border:1px solid var(--gold);border-radius:8px;background:var(--card);min-height:40px;padding:4px 12px;font-weight:700;font-size:14.5px;margin-top:4px}
-.ck.on{background:var(--okbg);color:var(--okink);border-color:transparent}
+.ck{display:inline-block;border-radius:8px;background:var(--okbg);color:var(--okink);padding:2px 10px;font-weight:700;font-size:14.5px;margin-top:4px}
+.ck[hidden],.kos[hidden]{display:none}
+.kos.on{background:var(--warnbg);box-shadow:inset 0 0 0 2px var(--warnline);border-radius:12px;padding:12px}
+.kos p{margin:0 0 10px}.kos:not(.on) p{display:none}
 .tot{border-top:2px solid var(--line);padding-top:8px;font-weight:800;margin-bottom:10px}
 [hidden]{display:none!important}
 .alur{list-style:none;margin:0 0 18px;padding:0}
@@ -119,7 +121,7 @@ const JENIS={
 const LKN={id:'Cabang dan yang jaga',sisa:'Sisa kemaren',cireng:'Cireng yang dikirim',perl:'Kuah & perlengkapan',sisacir:'Sisa cireng',sisaperl:'Sisa kuah & perlengkapan',lain:'Reject, bojot, yang mau habis',uang:'Pengeluaran, cash, QRIS',update:'Sisa cireng sekarang',operbrg:'Cireng yang dioper',periksa:'Periksa, lalu kirim'};
 
 /* ---- simpanan di HP ---- */
-const VER='versi 4';let JEDA=450;
+const VER='versi 5';let JEDA=450;
 let simpanOK=true;
 const ambil=(k,d)=>{try{return JSON.parse(localStorage.getItem('coba-form-'+k))??d}catch(e){return d}};
 const taruh=(k,v)=>{try{localStorage.setItem('coba-form-'+k,JSON.stringify(v));simpanOK=true}catch(e){simpanOK=false}};
@@ -182,6 +184,10 @@ const lapSebelum=(t,c)=>CAT.filter(e=>e.jenis==='laporan'&&e.cabang===c&&e.tangg
 /* sisa yang ada di cabang ini pagi itu: sisa sendiri saja, dan sisa sendiri + yang dibawa dari cabang lain */
 const sisaDi=(F,k)=>{if(F.jenis!=='kirim')return[0];const a=N(F.sisa[k]);return[a,a+(F.adaDari==='ya'?F.dari.reduce((t,d)=>t+N(d.items[k]),0):0)]};
 
+/* kiriman digabung sisa kemaren (sendiri + dibawa dari cabang lain), supaya karyawan tidak menghitung sendiri */
+const sisaPagi=F=>F.jenis==='kirim'?plus(F.sisa,...(F.adaDari==='ya'?F.dari.map(d=>d.items):[])):{};
+const pj=(n,k)=>k.id==='kuah'?porsi(n,5):n+' pcs';
+const gabung=(F,k)=>{const o=jml(sisaPagi(F),k),b=jml(barang(F),k);return k.nama+': kiriman '+pj(b,k)+' + sisa '+pj(o,k)+' = '+pj(o+b,k)};
 /* ---- pertanyaan sebelum kirim: hanya soal barang dan salah ketik, tidak pernah menyebut setoran ---- */
 function tanya(F){
   const q=[],T=(x,ke)=>q.push({t:x,ke});
@@ -245,7 +251,8 @@ function bagian(F){
     if(F.adaDari==='ya')F.dari.forEach(d=>A('sisa','Sisa dari '+cab(d.cabang),[rinci(d.items),rinciP(d.perl)].filter(Boolean).join('\n')))}
   if(j==='kirim'||j==='tambah'){
     A('cireng',F.adaLama==='ya'?'Po baru':j==='tambah'?'Cireng tambahan':'Cireng yang dikirim',rinci(F.baru,j==='kirim'?'tidak ada':'')||'Tidak ada');
-    if(F.adaLama==='ya'){A('cireng','Po lama',rinci(F.lama)||'Tidak ada');A('cireng','Total kiriman',KAT.map(k=>k.nama+' '+totTxt(barang(F),k)).join('\n'))}}
+    if(F.adaLama==='ya'){A('cireng','Po lama',rinci(F.lama)||'Tidak ada');A('cireng','Total kiriman',KAT.map(k=>k.nama+' '+totTxt(barang(F),k)).join('\n'))}
+    if(ada(sisaPagi(F)))A('cireng','Kiriman + sisa kemaren',KAT.map(k=>gabung(F,k)).join('\n'))}
   if(j==='oper'||j==='terima')A('operbrg',(j==='oper'?'Dioper ke ':'Diterima dari ')+cab(F.lawan),rinci(F.items)||'Tidak ada cireng');
   if(j==='update')A('update','Sisa sekarang',rinci(F.items,'habis'));
   if(j==='laporan'){
@@ -275,9 +282,12 @@ function hasil0(e){
   const r=['HASIL UJI COBA FORM (bukan laporan, jangan ditempel ke aplikasi)',JENIS[e.jenis].judul+', diisi '+e.oleh+', dikirim '+tgl(iso(new Date(e.waktu)))+' jam '+jam(e.waktu)+', form '+(e.ver||VER),''];
   bagian(e).forEach(b=>r.push(b.j+':\n'+b.t));
   r.push('','Lama mengisi: '+fmtDur(e.dur));
+  if(e.durL&&JENIS[e.jenis].langkah.length>2)r.push(...JENIS[e.jenis].langkah.filter(x=>e.durL[x]).map(x=>'- '+nmL(e.jenis,x)+' '+fmtDur(e.durL[x])));
+  if(e.durRev)r.push('Lama membetulkan: '+fmtDur(e.durRev));
   const di=(n,a,t)=>r.push(t+' '+n+' kali'+(a&&a.length?':\n- '+a.join('\n- '):''));
   di(e.mundur,e.mundurDi,'Mundur');di(e.tahan,e.tahanDi,'Tertahan');
   if(e.jenis==='kirim')r.push('Sisa kemaren: '+({habis:'dijawab habis',semua:'dijawab dibawa semua',sebagian:'dijawab dibawa sebagian, yang tertinggal dihitung dari kosong'}[e.keLain]||(e.seed?'masih ada, terisi dari laporan lalu dicocokkan':'masih ada, dihitung dari kosong')));
+  if(e.jenis==='kirim'&&e.seed&&e.keLain==='tidak')r.push('Dibanding laporan semalam:\n- '+[['sisa','biasa'],['sisa','kuah'],['sisaP','perl']].map(([p,g])=>{const sm=p==='sisa'?e.seed.I:e.seed.P,u=keysG(g).filter(k=>N(e[p][k])!==N(sm[k])).map(k=>nmKey(k).replace(/ (kuah|biasa)$/,'')+' '+N(sm[k])+' → '+N(e[p][k]));return nmG(g)+': '+(u.length?'diubah '+u.join(', '):'semua cocok')}).join('\n- '));
   if(e.hitungan1&&e.hitungan1.length)r.push('Sisa diubah sesudah hitungan pertama:\n- '+e.hitungan1.join('\n- '));
   r.push(e.tanya.length?'Pertanyaan yang muncul:\n- '+e.tanya.map(q=>q.t+' ['+(q.ya?'dijawab sudah benar':'hilang sesudah dibetulkan')+']').join('\n- '):'Tidak ada pertanyaan yang muncul');
   if(e.diubah.length)r.push('Angka diubah sesudah ditanya:\n- '+e.diubah.join('\n- '));
@@ -352,12 +362,19 @@ function kurang(L,F){
   return r}
 const catatDi=(F,j,x)=>{(F[j+'Di']=F[j+'Di']||[]).push(x);F[j]++};
 const nmKini=()=>langkah()==='periksa'?'Periksa':nmL(S.F.jenis,langkah());
-function pesan(r){const n=r.filter(x=>x.m==='kotak').length,l=r.find(x=>x.m!=='kotak');return l?l.m:n?(sd(S.F)&&langkah()==='sisa'?n+' barang belum dicocokkan.':n+' kotak masih kosong.'):''}
+const grupKey=x=>{const [p,k]=x.sel.split('|');return p+'|'+(k.includes(':')?k.split(':')[0]:'perl')};
+function pesan(r){const l=r.find(x=>x.m!=='kotak'),kt=r.filter(x=>x.m==='kotak');if(l)return l.m;if(!kt.length)return'';
+  const g=[...new Set(kt.map(grupKey))];
+  if(sd(S.F)&&langkah()==='sisa')return'Belum dicek: '+daftar(g.map(x=>nmG(x.split('|')[1])))+'. Ketuk tombol di bawah kelompoknya.';
+  return kt.length>6?kt.length+' barang belum diisi, ditandai kuning.':'Belum diisi: '+daftar(kt.map(x=>nmKey(x.sel.split('|')[1])))+'.'}
+/* teks untuk hasil uji, bentuknya sama dengan versi 4 supaya bisa dibandingkan */
+const catatPesan=r=>r.every(x=>x.m==='kotak')?r.length+(sd(S.F)&&langkah()==='sisa'?' barang belum dicocokkan':' kotak masih kosong')+' ('+[...new Set(r.map(x=>nmKey(x.sel.split('|')[1])))].slice(0,6).join(', ')+(r.length>6?', dst.':'')+')':S.msg.replace(/\.$/,'');
 const langkah=()=>JENIS[S.F.jenis].langkah[S.i];
 
 function lanjut(){
   const F=S.F,L=langkah(),r=kurang(L,F);
-  if(r.length){S.msg=pesan(r);catatDi(F,'tahan',nmKini()+': '+(r.every(x=>x.m==='kotak')?S.msg.replace(/\.$/,'')+' ('+[...new Set(r.map(x=>nmKey(x.sel.split('|')[1])))].slice(0,6).join(', ')+(r.length>6?', dst.':'')+')':S.msg.replace(/\.$/,'')));S.lost=new Set(r.map(x=>x.sel));gambar();const el=document.querySelector('.lost');if(el)el.scrollIntoView({block:'center'});return}
+  if(r.length){S.msg=pesan(r);catatDi(F,'tahan',nmKini()+': '+catatPesan(r));S.lost=new Set(r.map(x=>x.sel));gambar();
+    const k=r.find(x=>x.m!=='kotak')?null:grupKey(r[0]).split('|'),el=(k&&(document.querySelector(`[data-a=semua][data-p="${k[0]}"][data-g="${k[1]}"]`)||document.querySelector(`[data-kos="${k[0]}|${k[1]}"]`)))||document.querySelector('.lost');if(el)el.scrollIntoView({block:'center'});return}
   if(L==='id'&&F.jenis==='kirim')isiSisa(F);
   if(L==='sisa'&&(F.keLain==='semua'||F.keLain==='habis')){F.sisa={};F.sisaP={};SEMUA.forEach(k=>F.sisa[k]=0);PERL.forEach(([k])=>F.sisaP[k]=0)}
   if(L==='sisa'&&!F.hit1)F.hit1={sisa:{...F.sisa},sisaP:{...F.sisaP}};
@@ -398,12 +415,22 @@ function stepper(p,k,st,nm){const v=map(p)[k];return `<div class="stp"><button t
 const ketBaru=k=>{const F=S.F,b=N(F.baru[k]),o=F.jenis==='kirim'?Math.max(...sisaDi(F,k)):0,h=k.startsWith('kuah:')&&b>=5?porsi(b,5):'';return[h,o?(b?'dengan sisa '+o+' jadi '+(o+b):'sisa kemaren '+o):''].filter(Boolean).join(', ')};
 function baris(p,k,nm,st,seed,ref){
   const v=map(p)[k],c=seed&&S.F.cocok[p+'|'+k],rf=seed||ref,sm=rf?(p==='sisa'?rf.I:rf.P)[k]:0,h=p==='baru'?ketBaru(k):k.startsWith('kuah:')&&N(v)>=5?porsi(N(v),5):'';
-  return `<div class="row${L_(p+'|'+k)}" data-r="${p}|${k}"><div class="nm">${esc(nm)}<em data-h="${p}|${k}"${p==='perl'?` class="${ketPerl(S.F,k)[0]}"`:''}>${rf?semalam(rf.tanggal)+' '+sm:p==='perl'?ketPerl(S.F,k)[1]:h}</em>${seed&&(sm||c)?`<button type="button" class="ck${c?' on':''}" data-a="cocok" data-p="${p}" data-k="${k}">${c?(N(v)===sm?'Cocok':'Diubah'):'Cocok'+' '+N(v)+'?'}</button>`:''}</div>${stepper(p,k,st,nm)}</div>`}
+  return `<div class="row${L_(p+'|'+k)}" data-r="${p}|${k}"><div class="nm">${esc(nm)}<em data-h="${p}|${k}"${p==='perl'?` class="${ketPerl(S.F,k)[0]}"`:''}>${rf?semalam(rf.tanggal)+' '+sm:p==='perl'?ketPerl(S.F,k)[1]:h}</em>${seed?`<span class="ck" data-ck="${p}|${k}"${c?'':' hidden'}>${N(v)===sm?'Cocok ✓':'Diubah'}</span>`:''}</div>${stepper(p,k,st,nm)}</div>`}
 /* nol: kata untuk barang yang tidak ada (habis / tidak dikirim). Tombolnya menyebut barang yang masih kosong, supaya yang lupa diisi kelihatan */
 const keysG=g=>g==='perl'?PERL.map(p=>p[0]):KEYS(KAT.find(k=>k.id===g));
-function nolTxt(p,g,nol,seed){const m=map(p),ks=keysG(g),a=ks.filter(k=>seed?N(m[k])===0&&!S.F.cocok[p+'|'+k]:!isi(m[k])),nm=a.map(k=>nmKey(k).replace(/ (kuah|biasa)$/,''));
-  return !a.length?'':(a.length===ks.length?'Semua ':daftar(nm)+' ')+(seed?'memang ':'')+nol}
-const tblNol=(p,g,nol,seed)=>{if(!nol)return'';const t=nolTxt(p,g,nol,seed);return `<button type="button" class="btn gh sm w" data-a="nol" data-p="${p}" data-g="${g}" data-n="${nol}"${t?'':' hidden'}>${t}</button>`};
+function nolTxt(p,g,nol){const m=map(p),ks=keysG(g),a=ks.filter(k=>!isi(m[k])),nm=a.map(k=>nmKey(k).replace(/ (kuah|biasa)$/,''));
+  return !a.length?'':(a.length===ks.length?'Semua ':daftar(nm)+' ')+nol}
+/* kelompok: nama untuk pesan */
+const nmG=g=>g==='perl'?'Kuah & perlengkapan':KAT.find(k=>k.id===g).nama;
+const belumG=(p,g)=>keysG(g).filter(k=>!isi(map(p)[k])).map(k=>nmKey(k).replace(/ (kuah|biasa)$/,''));
+const kosTxt=(p,g)=>`<b>${daftar(belumG(p,g))} belum diisi.</b> Kalau ada barangnya, isi angkanya di atas.`;
+/* sisa hari biasa: satu ketukan per kelompok; yang beda diubah angkanya */
+function cocokTxt(p,g){const F=S.F,ks=keysG(g),sm=p==='sisa'?F.seed.I:F.seed.P,ub=ks.some(k=>F.cocok[p+'|'+k]&&N(map(p)[k])!==sm[k]);
+  return ks.every(k=>F.cocok[p+'|'+k])?'':ub?'Yang lain sudah dihitung, cocok':ks.every(k=>!sm[k])?'Sudah dicek, memang habis semua':'Sudah dihitung, semua cocok'}
+const tblCocok=(p,g)=>{const t=cocokTxt(p,g);return `<button type="button" class="btn w" data-a="semua" data-p="${p}" data-g="${g}"${t?'':' hidden'}>${t}</button>`};
+const tblNol=(p,g,nol,seed)=>{if(!nol)return'';if(seed)return tblCocok(p,g);
+  const t=nolTxt(p,g,nol),on=t&&keysG(g).some(k=>S.lost.has(p+'|'+k));
+  return `<div class="kos${on?' on':''}" data-kos="${p}|${g}"${t?'':' hidden'}><p>${t?kosTxt(p,g):''}</p><button type="button" class="btn gh${on?'':' sm'} w" data-a="nol" data-p="${p}" data-g="${g}" data-n="${nol}">${t}</button></div>`};
 function grid(p,nol,seed,ref){const satu=p==='reject';return KAT.map(k=>`<section class="card"><div class="kath"><h3>${k.nama}</h3><span>${k.id==='kuah'?'isi dalam pcs, 5 pcs = 1 porsi':'isi dalam pcs'}</span></div>${RASA.map(r=>baris(p,k.id+':'+r[0],r[1],satu?1:k.step,seed,ref)).join('')}<div class="tot" data-t="${p}|${k.id}">Total ${totTxt(map(p),k)}</div>${tblNol(p,k.id,nol,seed)}</section>`).join('')}
 function gridP(p,judul,nol,seed,ref){return `<section class="card"><div class="kath"><h3>${judul}</h3></div>${PERL.map(r=>baris(p,r[0],r[1],1,seed,ref)).join('')}${nol?`<div style="height:8px"></div>`+tblNol(p,'perl',nol,seed):''}</section>`}
 const yt=(f,tdk,ya)=>`<div class="seg"><button type="button" data-a="yt" data-f="${f}" data-v="tidak" aria-pressed="${S.F[f]==='tidak'}">${tdk}</button><button type="button" data-a="yt" data-f="${f}" data-v="ya" aria-pressed="${S.F[f]==='ya'}">${ya}</button></div>`;
@@ -423,7 +450,7 @@ const stokLihat=()=>{const s=stok(S.F.tanggal,S.F.cabang);return s?`<details cla
 /* pencocokan langsung saat mengisi perlengkapan yang dibawa. Tidak dipakai di laporan tutup: di sana jawabannya tidak boleh diperlihatkan */
 const porKuah=F=>jml(barang(F),KAT[1])/5;
 function cocokP(F){const po=porKuah(F);
-  return po?`<h3>Cireng kuah: ${porsi(po*5,5)}</h3><p class="mute">1 porsi = 1 kuah, 1 ricebowl, 1 chili oil, 1 tutup, 1 sendok. Kalau yang datang memang beda, isi jumlah yang datang.</p>`
+  return po?`<h3>Cireng kuah: ${porsi(po*5,5)}</h3><p class="mute">1 porsi = 1 kuah, 1 ricebowl, 1 chili oil, 1 tutup, 1 sendok. Kalau yang datang memang beda, isi jumlah yang datang.${jml(sisaPagi(F),KAT[1])?' Digabung sisa kemaren jadi '+porsi(po*5+jml(sisaPagi(F),KAT[1]),5)+'.':''}</p>`
     :`<h3>Tidak ada cireng kuah yang ${F.jenis==='kirim'?'dikirim':'dibawa'}</h3><p class="mute">Kalau kuah atau perlengkapannya tetap ada, isi saja jumlahnya.</p>`}
 /* keterangan tiap baris: [kelas, teks] */
 function ketPerl(F,k){const m=F.perl,po=porKuah(F);if(F.jenis==='laporan'||!po)return['',''];
@@ -440,14 +467,15 @@ const LAYAR={
   +`<section class="card q${L_('q:keLain')}"><h3>Sisa kemaren di ${esc(cab(F.cabang))} gimana?</h3>${s&&!ada(s.I)&&!ada(s.P)?`<p class="mute">Di laporan tutup ${tgl(s.tanggal)} sisanya 0 semua.</p>`:''}<div class="seg">${[['tidak','Masih ada di sini'],['habis','Habis, tidak ada sisa'],['semua','Dibawa semua ke cabang lain'],['sebagian','Dibawa sebagian ke cabang lain']].map(([v,t])=>`<button type="button" data-a="bawa" data-v="${v}" aria-pressed="${F.keLain===v}" style="flex:1 1 100%">${t}</button>`).join('')}</div>${F.keLain==='semua'||F.keLain==='sebagian'?`<h3 style="margin-top:14px">Dibawa ke mana?</h3><div class="seg">${CABANG.filter(c=>c[0]!==F.cabang).map(c=>`<button type="button" data-a="ke" data-v="${c[0]}" aria-pressed="${F.ke.includes(c[0])}" style="flex:0 1 auto">${c[1]}</button>`).join('')}</div>`:''}</section>`
   +(F.keLain==='semua'||F.keLain==='habis'?`<div class="info">Sisa di ${esc(cab(F.cabang))} dicatat 0 semua${F.keLain==='semua'?', karena dibawa':''}. Tidak ada angka yang perlu diisi.</div>`:'')
   +(F.keLain==='sebagian'?`<h2>Yang masih ada di ${esc(cab(F.cabang))}</h2><p class="mute" style="margin-bottom:12px">Isi yang tertinggal saja. Yang dibawa jangan dihitung.</p>`:'')
-  +(sd(F)?`<div class="uji">Angkanya terisi dari laporan tutup ${tgl(s.tanggal)}. Hitung barangnya, lalu ketuk Cocok atau betulkan angkanya.</div>`:'')
+  +(sd(F)?`<div class="uji">Angkanya terisi dari laporan tutup ${tgl(s.tanggal)}. Hitung barangnya, betulkan yang beda, lalu ketuk tombol di bawah tiap kelompok.</div>`:'')
   +(F.keLain==='tidak'||F.keLain==='sebagian'?grid('sisa','habis',sd(F),s)+gridP('sisaP',F.keLain==='sebagian'?'Kuah & perlengkapan yang masih ada':'Sisa kuah & perlengkapan','habis',sd(F),s):'')
   +soal('adaDari','Ada sisa dari cabang lain yang kamu bawa ke '+esc(cab(F.cabang))+'?','Tidak ada','Ada','Misalnya sisa semalam di Taman Ibu. Bukan kiriman pusat.')
   +(F.adaDari==='ya'?F.dari.map((d,i)=>`<section class="card${L_('dari:'+i)} q"><label class="f">Sisa dari cabang<select data-dari="${i}">${opsi(d.cabang,F.cabang)}</select></label><p class="mute">Isi yang dibawa ke ${esc(cab(F.cabang))} saja, yang lain biarkan kosong.</p>${F.dari.length>1?`<button type="button" class="btn gh sm" data-a="dariX" data-i="${i}" style="margin-top:8px">Hapus cabang ini</button>`:''}</section>`+(d.cabang?`<h2 style="margin:4px 0 10px">Sisa dari ${esc(cab(d.cabang))}</h2>`+grid('dari.'+i+'.items')+gridP('dari.'+i+'.perl','Kuah & perlengkapan dari '+esc(cab(d.cabang))):'')).join('')+`<button type="button" class="btn gh w" data-a="dariT" style="margin-bottom:14px;background:var(--card)">Tambah cabang asal lain</button>`:'')},
  cireng(){const F=S.F,k=F.jenis==='kirim',y=F.adaLama==='ya';return `<h2>${k?'Cireng yang dikirim':'Cireng tambahan'}</h2><p class="mute" style="margin-bottom:12px">Dari pusat saja.${k?' Isi yang datang hari ini saja. Misalnya sisa Jando 3 dan yang datang 1, isi 1.':' Barang dari cabang lain dicatat di Terima oper. Kalau yang ditambah cuma kuah atau perlengkapan, biarkan kosong.'}</p>`+(k?'':idRingkas())
   +soal('adaLama',k?'Di kiriman ini ada Po lama?':'Di tambahan ini ada Po lama?','Tidak ada','Ada','Stok lama yang baru dikeluarkan sekarang.')
   +(!F.adaLama?'':(y?'<h2 style="margin:4px 0 10px">Po baru</h2>':'')+grid('baru',k?'tidak dikirim':''))
-  +(y?`<h2 style="margin:4px 0 2px">Po lama</h2><p class="mute" style="margin-bottom:10px">Isi yang ada saja. Aplikasi yang menjumlah dengan Po baru.</p>`+grid('lama')+`<section class="card"><h3>Total kiriman</h3>${KAT.map(x=>`<div data-tk="${x.id}">${x.nama} ${totTxt(barang(F),x)}</div>`).join('')}</section>`:'')},
+  +(y?`<h2 style="margin:4px 0 2px">Po lama</h2><p class="mute" style="margin-bottom:10px">Isi yang ada saja. Aplikasi yang menjumlah dengan Po baru.</p>`+grid('lama')+`<section class="card"><h3>Total kiriman</h3>${KAT.map(x=>`<div data-tk="${x.id}">${x.nama} ${totTxt(barang(F),x)}</div>`).join('')}</section>`:'')
+  +(F.adaLama&&ada(sisaPagi(F))?`<section class="card"><h3>Kiriman + sisa kemaren</h3>${KAT.map(x=>`<div data-ts="${x.id}">${gabung(F,x)}</div>`).join('')}</section>`:'')},
  operbrg(){const F=S.F,o=F.jenis==='oper';return `<h2>${o?'Oper ke cabang mana?':'Barang dari cabang mana?'}</h2><p class="mute" style="margin-bottom:12px">${o?'Isi sebelum barangnya diserahkan.':'Hitung sendiri barang yang sampai, jangan menyalin angka pengirim.'}</p>${idRingkas()}<section class="card"><label class="f${L_('f:lawan')}">${o?'Dioper ke':'Diterima dari'}<select data-f="lawan">${opsi(F.lawan,F.cabang)}</select></label></section>`+grid('items')},
  perl(){const F=S.F,k=F.jenis==='kirim';return `<h2>Kuah & perlengkapan</h2><p class="mute" style="margin-bottom:12px">${k?'Yang dikirim hari ini saja. Sisa kemaren sudah dicatat.':'Yang ikut dibawa. Biarkan kosong kalau tidak ada.'}</p>`+`<section class="card" id="cocokP">${cocokP(F)}</section>`+gridP('perl',k?'Yang dikirim':F.jenis==='tambah'?'Yang ikut dikirim':'Yang ikut dioper',k?'tidak dikirim':'')+cat()},
  update:()=>`<h2>Sisa cireng sekarang</h2><p class="mute" style="margin-bottom:12px">Hitung yang masih ada di lapak.</p>`+idRingkas()+grid('items','habis'),
@@ -518,13 +546,14 @@ function gambar(atas){if(atas)ganti=Date.now();
   if(atas){scrollTo(0,0)}else{document.querySelectorAll('details').forEach((d,i)=>{if(op[i])d.open=true});scrollTo(0,y)}
   if(S.v==='form')simpanDraf()}
 function segarkan(p,k){const F=S.F,m=map(p),r=`${p}|${k}`,e=document.querySelector(`[data-h="${r}"]`),seed=sd(F)&&(p==='sisa'||p==='sisaP');
-  document.querySelectorAll(`[data-a=nol][data-p="${p}"]`).forEach(b=>{const t=nolTxt(p,b.dataset.g,b.dataset.n,seed);b.textContent=t;b.hidden=!t});
+  document.querySelectorAll(`[data-a=nol][data-p="${p}"]`).forEach(b=>{const t=nolTxt(p,b.dataset.g,b.dataset.n),w=b.parentElement;b.textContent=t;w.hidden=!t;w.firstElementChild.innerHTML=t?kosTxt(p,b.dataset.g):''});
   if(e&&!seed&&p!=='perl'&&!(F.seed&&p.startsWith('sisa')))e.textContent=k.startsWith('kuah:')&&N(m[k])>=5?porsi(N(m[k]),5):'';
-  if(seed){F.cocok[r]=isi(m[k]);const b=document.querySelector(`.ck[data-p="${p}"][data-k="${k}"]`);if(b){b.classList.toggle('on',F.cocok[r]);b.textContent=N(m[k])===(p==='sisa'?F.seed.I:F.seed.P)[k]?'Cocok':'Diubah'}}
+  if(seed){F.cocok[r]=isi(m[k]);const b=document.querySelector(`[data-ck="${r}"]`);if(b){b.hidden=!F.cocok[r];b.textContent=N(m[k])===(p==='sisa'?F.seed.I:F.seed.P)[k]?'Cocok ✓':'Diubah'}
+    document.querySelectorAll(`[data-a=semua][data-p="${p}"]`).forEach(b=>{const t=cocokTxt(p,b.dataset.g);b.textContent=t;b.hidden=!t})}
   if(p==='perl')PERL.forEach(([x])=>{const el=document.querySelector(`[data-h="perl|${x}"]`),[c,t]=ketPerl(F,x);if(el){el.className=c;el.textContent=t}});
   if(p==='baru'&&e)e.textContent=ketBaru(k);
   const kt=KAT.find(x=>k.startsWith(x.id+':'));
-  if(kt){const t=document.querySelector(`[data-t="${p}|${kt.id}"]`);if(t)t.textContent='Total '+totTxt(m,kt);const tk=document.querySelector(`[data-tk="${kt.id}"]`);if(tk)tk.textContent=kt.nama+' '+totTxt(barang(F),kt)}
+  if(kt){const t=document.querySelector(`[data-t="${p}|${kt.id}"]`);if(t)t.textContent='Total '+totTxt(m,kt);const tk=document.querySelector(`[data-tk="${kt.id}"]`);if(tk)tk.textContent=kt.nama+' '+totTxt(barang(F),kt);const ts=document.querySelector(`[data-ts="${kt.id}"]`);if(ts)ts.textContent=gabung(F,kt)}
   const rw=document.querySelector(`[data-r="${r}"]`);if(rw&&isi(m[k])){rw.classList.remove('lost');S.lost.delete(r)}}
 async function salin(t,k){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch(e){}a.remove()}
   S.salin=ok?k:'gagal'+k;gambar()}
@@ -550,9 +579,9 @@ const AKSI={
  yt(d){const F=S.F;F[d.f]=d.v;S.lost.delete('q:'+d.f);S.msg='';if(d.v==='ya'){if(d.f==='adaDari'&&!F.dari.length)F.dari.push({cabang:'',items:{},perl:{}});if(d.f==='adaKeluar'&&!F.keluar.length)F.keluar.push({nama:'',jumlah:''})}gambar()},
  dariT(){S.F.dari.push({cabang:'',items:{},perl:{}});gambar()},dariX(d){S.F.dari.splice(+d.i,1);gambar()},
  pgT(){S.F.keluar.push({nama:'',jumlah:''});gambar();const a=document.querySelectorAll('[data-pf=nama]');a[a.length-1].focus()},pgX(d){S.F.keluar.splice(+d.i,1);gambar()},
- nol(d){const F=S.F,m=map(d.p,1),ks=keysG(d.g),seed=sd(F)&&(d.p==='sisa'||d.p==='sisaP');
-  ks.forEach(k=>{if(!isi(m[k]))m[k]=0;if(seed&&N(m[k])===0)F.cocok[d.p+'|'+k]=true;S.lost.delete(d.p+'|'+k)});S.msg='';gambar()},
- cocok(d){S.F.cocok[d.p+'|'+d.k]=true;S.lost.delete(d.p+'|'+d.k);S.msg='';gambar()},
+ nol(d){const m=map(d.p,1);keysG(d.g).forEach(k=>{if(!isi(m[k]))m[k]=0;S.lost.delete(d.p+'|'+k)});S.msg='';gambar()},
+ /* yang sudah diubah tidak disentuh; kotak yang dikosongkan kembali ke angka semalam, karena jawabannya "cocok" */
+ semua(d){const F=S.F,m=map(d.p,1),sm=d.p==='sisa'?F.seed.I:F.seed.P;keysG(d.g).forEach(k=>{if(!isi(m[k]))m[k]=sm[k];F.cocok[d.p+'|'+k]=true;S.lost.delete(d.p+'|'+k)});S.msg='';gambar()},
  betul(d){const q=tanya(S.F)[+d.i];S.F.betul[q.t]=!S.F.betul[q.t];S.msg='';gambar()},
  'ke-l'(d){catatDi(S.F,'mundur','ubah '+nmL(S.F.jenis,d.l));S.dariPeriksa=true;S.i=JENIS[S.F.jenis].langkah.indexOf(d.l);S.msg='';S.lost.clear();gambar(1)},
  susul(d){simpanDraf();S.balik=kunci(S.F);const f=S.F,n=(x=>x&&x.tanggal===f.tanggal&&x.cabang===f.cabang?x:null)(DRAF[d.v])||{...baru(d.v),tanggal:f.tanggal,cabang:f.cabang,kasir:f.kasir,ikut:[...f.ikut]};f.belum='';simpanDraf();buka(n)},
@@ -587,7 +616,7 @@ document.addEventListener('input',ev=>{sentuh=Date.now();const t=ev.target,d=t.d
 document.addEventListener('focusin',ev=>{if(ev.target.matches('.stp input'))ev.target.select()});
 document.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.matches('input')){ev.preventDefault();const a=[...document.querySelectorAll('main input')],n=a[a.indexOf(ev.target)+1];n?n.focus():ev.target.blur()}});
 /* lama mengisi: hanya dihitung saat layar terbuka dan disentuh dalam 2 menit terakhir */
-setInterval(()=>{if(S.F&&!document.hidden&&Date.now()-sentuh<120000){S.F.dur++;if(S.F.dur%10===0)simpanDraf()}},1000);
+setInterval(()=>{if(S.F&&!document.hidden&&Date.now()-sentuh<120000){const F=S.F;if(F.rev)F.durRev=N(F.durRev)+1;else{F.dur++;F.durL=F.durL||{};F.durL[langkah()]=N(F.durL[langkah()])+1}if((F.dur+N(F.durRev))%10===0)simpanDraf()}},1000);
 /* layar dibuka lagi: baca simpanan terbaru, dan jangan lanjutkan isian hari kemarin tanpa bertanya */
 function bangun(){segar();const F=S.F;
   if(S.v==='form'&&F){if(!F.rev&&CAT.some(e=>e.id===F.id)){S.F=null;S.v='depan';return gambar(1)}
