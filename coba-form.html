@@ -121,7 +121,7 @@ const JENIS={
 const LKN={id:'Cabang dan yang jaga',sisa:'Sisa kemaren',cireng:'Cireng yang dikirim',perl:'Kuah & perlengkapan',sisacir:'Sisa cireng',sisaperl:'Sisa kuah & perlengkapan',lain:'Reject, bojot, yang mau habis',uang:'Pengeluaran, cash, QRIS',update:'Sisa cireng sekarang',operbrg:'Cireng yang dioper',periksa:'Periksa, lalu kirim'};
 
 /* ---- simpanan di HP ---- */
-const VER='versi 7';let JEDA=450;
+const VER='versi 8';let JEDA=450;
 let simpanOK=true;
 const ambil=(k,d)=>{try{return JSON.parse(localStorage.getItem('coba-form-'+k))??d}catch(e){return d}};
 const taruh=(k,v)=>{try{localStorage.setItem('coba-form-'+k,JSON.stringify(v));simpanOK=true}catch(e){simpanOK=false}};
@@ -516,7 +516,7 @@ const kepala=(j,p,x)=>`<header class="band"><div class="wrap"><h1>${j}</h1>${p?`
 const infoUji='<div class="uji"><b>Ini uji coba.</b> Laporan ke grup WA tetap dikirim seperti biasa. Isian di sini hanya tersimpan di HP ini.</div>';
 const belumJ=e=>!!e.kur&&!e.kur.jawab.length;
 function kurK(e){const k=e.kur;if(!k)return'';
-  if(belumJ(e)||S.gantiJ)return`<section class="card q${L_('q:kur')}"><h3>Setoran malam ini kurang. Kira-kira kenapa?</h3><label class="f">Tulis apa adanya.<textarea rows="3" data-kt="1" maxlength="300">${esc(S.kurT||'')}</textarea></label><div class="gap"><button type="button" class="btn sm" data-a="jawab">Kirim jawaban</button><button type="button" class="btn gh sm" data-a="jawab" data-v="Tidak tahu">Tidak tahu</button></div></section>`;
+  if(belumJ(e)||S.gantiJ)return`<section class="card q${L_('q:kur')}"><h3>Setoran malam ini kurang. Kira-kira kenapa?</h3><label class="f">Tulis apa adanya.<textarea rows="3" data-kt="1" maxlength="300">${esc(S.kurT||'')}</textarea></label><div class="gap"><button type="button" class="btn sm" data-a="jawab">Kirim jawaban</button></div></section>`;
   const b=e.versi.length>N(k.v0),beres=b&&!k.kini;
   return`<section class="card"><h3>${b&&k.kini?'Setorannya masih kurang.':'Terima kasih, jawabannya tercatat.'}</h3><p class="mute" style="margin-bottom:10px;white-space:pre-line">Jawaban kamu: ${esc(k.jawab[k.jawab.length-1])}</p>${beres?'':`${bolehBetul(e)?'<p style="margin:0 0 10px">Kalau ada angka yang salah tulis, betulkan sekarang. Kalau sudah benar semua, biarkan saja.</p>':''}<div class="gap">${bolehBetul(e)?`<button type="button" class="btn sm" data-a="betulK">Cek lagi laporannya</button>`:''}<button type="button" class="btn gh sm" data-a="gantiK">Ubah jawaban</button></div>`}</section>`}
 const VIEW={
@@ -605,11 +605,11 @@ const AKSI={
  'ke-l'(d){catatDi(S.F,'mundur','ubah '+nmL(S.F.jenis,d.l));S.dariPeriksa=true;S.i=JENIS[S.F.jenis].langkah.indexOf(d.l);S.msg='';S.lost.clear();gambar(1)},
  susul(d){simpanDraf();S.balik=kunci(S.F);const f=S.F,n=(x=>x&&x.tanggal===f.tanggal&&x.cabang===f.cabang?x:null)(DRAF[d.v])||{...baru(d.v),tanggal:f.tanggal,cabang:f.cabang,kasir:f.kasir,ikut:[...f.ikut]};f.belum='';simpanDraf();buka(n)},
  balik(){const b=S.balik;S.balik=null;S.done=null;S.salin='';mulaiLagi(b)},
- jawab(d){segar();const e=CAT.find(x=>x.id===S.done),j=e.kur.jawab,t=(d.v||S.kurT||'').trim();if(!t){S.msg='Tulis dulu jawabannya, atau ketuk Tidak tahu.';S.lost=new Set(['q:kur']);return gambar()}
+ jawab(){segar();const e=CAT.find(x=>x.id===S.done),j=e.kur.jawab,t=(S.kurT||'').trim();if(!t){S.msg='Tulis dulu jawabannya.';S.lost=new Set(['q:kur']);return gambar()}
   if(!j.length)e.kur.v0=e.versi.length;if(j[j.length-1]!==t)j.push(t);S.gantiJ=false;S.kurT='';S.msg='';S.salin='';S.lost.clear();taruh('catatan',CAT);gambar(1)},
- gantiK(){const j=CAT.find(x=>x.id===S.done).kur.jawab,t=j[j.length-1];S.kurT=t==='Tidak tahu'?'':t;S.gantiJ=true;gambar()},
+ gantiK(){const j=CAT.find(x=>x.id===S.done).kur.jawab,t=j[j.length-1];S.kurT=t;S.gantiJ=true;gambar()},
  betulK(){betulkan(S.done)},
- usai(){const e=CAT.find(x=>x.id===S.done);S.gantiJ=false;if(e&&belumJ(e)){S.msg='Jawab dulu kira-kira kenapa. Boleh Tidak tahu.';S.lost=new Set(['q:kur']);return gambar()}if(e&&e.jenis==='laporan'&&!e.nilai){S.msg='Pilih dulu: lebih cepat, sama saja, atau lebih lama.';S.lost=new Set(['q:nilai']);return gambar()}S.salin='';mundur()},
+ usai(){const e=CAT.find(x=>x.id===S.done);S.gantiJ=false;if(e&&belumJ(e)){S.msg='Jawab dulu kira-kira kenapa.';S.lost=new Set(['q:kur']);return gambar()}if(e&&e.jenis==='laporan'&&!e.nilai){S.msg='Pilih dulu: lebih cepat, sama saja, atau lebih lama.';S.lost=new Set(['q:nilai']);return gambar()}S.salin='';mundur()},
  nilai(d){segar();const e=CAT.find(x=>x.id===S.done);e.nilai=d.v;S.salin='';S.msg='';S.lost.clear();taruh('catatan',CAT);gambar()},
  salin:d=>salin(hasil(CAT.find(x=>x.id===d.v)),d.v),
  salinS(){const b=CAT.filter(e=>e.jenis==='laporan'&&(!e.nilai||belumJ(e))).slice(-1)[0];if(b){S.balik=null;S.done=b.id;S.v='selesai';S.msg='Jawab ini dulu, baru salin hasil uji.';S.lost=new Set(['q:nilai']);return gambar(1)}
